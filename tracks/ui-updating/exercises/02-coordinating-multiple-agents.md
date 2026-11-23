@@ -140,8 +140,8 @@ coordinated sessions, orders them by their dependencies, and tracks the results.
       image (role img with a label), a "5G + eSIM" badge, name as h2, price, StorageSelector, a
       Plan select listing only plans the phone supports ("GOAT Plus, $45.00 / month"), one Add to
       cart button that is a sticky bar on mobile, and the stock line "In stock: N units.". Header
-      gets the wordmark and a nav with Phones and Cart. PhoneList shows ProductCards. App.tsx
-      shows the product page, then the phone list.
+      gets the wordmark and a nav with Phones and Cart. PhoneList shows ProductCards. Delete the
+      old PhoneCard and its test. App.tsx shows the product page, then the phone list.
    2. After the product page: checkout (frontend-developer). CheckoutForm shows "Step 2 of 3",
       Customer ID, Email with the error "Enter an email like name@example.com" linked by
       aria-describedby and aria-invalid, a Use autopay checkbox, and Place order. Add an

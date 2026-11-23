@@ -117,6 +117,11 @@ export function validateTrack(id) {
         errors.push(`${id}: exercise ${ex.n} shared skill not found: ${skill}`);
       }
     }
+    for (const rel of ex.remove ?? []) {
+      if (path.isAbsolute(rel) || rel.split(/[\\/]/).includes("..")) {
+        errors.push(`${id}: exercise ${ex.n} remove path must stay inside the app: ${rel}`);
+      }
+    }
   });
   let sawBranch = false;
   for (const step of manifest.scenario) {
@@ -313,6 +318,10 @@ function cmdCatchUp(id, n, flags) {
     for (const skill of ex.sharedSkills ?? []) {
       console.log(`Installing shared skill ${skill}`);
       copyTree(path.join(SHARED_SKILLS, skill), path.join(app, ".github", "skills", skill));
+    }
+    for (const rel of ex.remove ?? []) {
+      console.log(`Removing ${rel}`);
+      fs.rmSync(path.join(app, rel), { recursive: true, force: true });
     }
   }
   console.log(`\nDone. In ${app}, review with 'git status', then commit and push.`);

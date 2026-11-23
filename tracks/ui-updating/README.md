@@ -53,7 +53,7 @@ The React storefront is new in goat-app. The guides and reference files use this
 | Path | Contents |
 |---|---|
 | `web/` | Vite + React + TypeScript app. `npm run build` writes `web/dist/`, which the API serves. |
-| `web/src/components/` | `App`, `Header`, `PhoneList`, `PhoneCard`, `CheckoutForm`, `OrderConfirmation` |
+| `web/src/components/` | `App`, `Header`, `PhoneList`, `PhoneCard` (replaced by `ProductCard` in Exercise 2), `CheckoutForm`, `OrderConfirmation` |
 | `web/src/api.ts`, `money.ts`, `types.ts` | API client, cent formatting, shared types |
 | `web/src/**/*.test.tsx` | Component tests (Vitest and Testing Library), run by `npm test` |
 | `e2e/*.spec.ts`, `playwright.config.ts` | Playwright browser tests, run by `npm run test:e2e` |

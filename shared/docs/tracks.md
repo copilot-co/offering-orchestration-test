@@ -41,7 +41,7 @@ Shared material lives in `shared/`: the setup guide, the Exercise 5 design templ
 | `repoSettings` | no | `actions` and `issues` booleans the learner repository needs enabled. |
 | `labels` | no | Labels created during setup (`name`, six digit `color`, `description`). |
 | `scenario` | yes | Ordered setup steps. See below. |
-| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, `solution` and optional `sharedSkills`. |
+| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, `solution`, optional `sharedSkills`, and optional `remove` (app paths that catch-up deletes after copying the solution). |
 | `catchUp.exclude` | no | Paths in solutions that catch-up never copies. A pattern ending in `/` matches a folder. |
 | `fix` | no | Reference repair applied in Exercise 5. `from` is a folder, `onto` is `main` or `branch-pr`. |
 

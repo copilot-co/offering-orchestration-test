@@ -74,7 +74,7 @@ node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up <track> 3   # bring main to the
 git add -A && git commit -m "Catch up to exercise 3" && git push
 ```
 
-Copilot Automations are configured in GitHub, not in files, so Exercise 3C has a spec to follow
+Copilot automations are configured in GitHub, not in files, so Exercise 3C has a spec to follow
 instead.
 
 `goat.mjs` looks for your goat-app copy in this order: `--app <path>`, the `GOAT_APP_DIR`

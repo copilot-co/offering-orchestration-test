@@ -17,7 +17,13 @@ This is the wrap-up. You write down the system you built, then use it end to end
 
 ## Step 1: Write the design
 
-1. Open [`docs/AGENT-SYSTEM.md`](../docs/AGENT-SYSTEM.md). It follows the three boxes on the slide.
+1. Copy the design template from the exercises repository into your goat-app copy and open it. It
+   follows the three boxes on the slide.
+
+   ```bash
+   mkdir -p docs && cp "$GOAT_EXERCISES/docs/AGENT-SYSTEM.md" docs/
+   ```
+
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:
 
    ```text
@@ -107,10 +113,10 @@ flowchart LR
 
 ## Catch up
 
-On `main`:
+Inside your goat-app copy, on `main`:
 
 ```bash
-scripts/catch-up.sh 5
+"$GOAT_EXERCISES/scripts/catch-up.sh" 5
 git add -A && git commit -m "Catch up to exercise 5" && git push
 ```
 
@@ -119,7 +125,7 @@ On the PR #42 branch, apply the reference fix:
 ```bash
 gh pr checkout 42
 git merge main
-cp -R scenarios/pr-42/fix/. .
+cp -R "$GOAT_EXERCISES/scenarios/pr-42/fix/." .
 npm run check
 git add -A && git commit -m "Fix checkout refactor consumers" && git push
 ```

@@ -166,8 +166,8 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 ## Catch up
 
 ```bash
-scripts/catch-up.sh 3
-mkdir -p automations && cp solutions/exercise-3/automations/*.md automations/
+"$GOAT_EXERCISES/scripts/catch-up.sh" 3
+mkdir -p automations && cp "$GOAT_EXERCISES"/solutions/exercise-3/automations/*.md automations/
 git add -A && git commit -m "Catch up to exercise 3" && git push
 gh aw secrets bootstrap
 ```

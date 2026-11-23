@@ -199,7 +199,7 @@ Reference: [`solutions/exercise-4/.github/extensions/ci-triage/extension.mjs`](.
 ## Catch up
 
 ```bash
-scripts/catch-up.sh 4
+"$GOAT_EXERCISES/scripts/catch-up.sh" 4
 git add -A && git commit -m "Catch up to exercise 4" && git push
 ```
 

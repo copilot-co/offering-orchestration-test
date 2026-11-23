@@ -32,7 +32,7 @@ that any agent can load. You will create both.
 | `.github/agents/pr-42-coordinator.agent.md` | Delegates to the three investigators and reconciles results |
 | `.github/skills/failed-build-brief/SKILL.md` | The brief and report format every investigator uses |
 
-1. Start a Copilot session on `main` in this repository (Copilot app or `copilot` in a terminal).
+1. Start a Copilot session on `main` in your goat-app copy (Copilot app or `copilot` in a terminal).
 2. Create the skill first. Paste this prompt:
 
    ```text
@@ -148,10 +148,11 @@ Exercise 5.
 
 ## Catch up
 
-If you fell behind, copy the reference files and commit them:
+If you fell behind, copy the reference files into your goat-app copy and commit them. Run this
+inside your copy:
 
 ```bash
-scripts/catch-up.sh 1
+"$GOAT_EXERCISES/scripts/catch-up.sh" 1
 git add .github && git commit -m "Catch up to exercise 1" && git push
 ```
 

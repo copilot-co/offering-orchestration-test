@@ -1,0 +1,8 @@
+{
+  "tracks": [
+    { "id": "broken-build", "title": "Broken build", "default": true },
+    { "id": "launch-day", "title": "Launch day" },
+    { "id": "customer-fire-drill", "title": "Customer fire drill" },
+    { "id": "ui-updating", "title": "UI updating" }
+  ]
+}

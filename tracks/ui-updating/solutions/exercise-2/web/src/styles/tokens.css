@@ -1,0 +1,42 @@
+/* GOAT design tokens, from design/goat-redesign-board.png (written out in design/README.md).
+   This is the only file in web/src with raw color and size values. */
+:root {
+  --color-brand: #1f6f4a;
+  --color-brand-strong: #155238;
+  --color-accent: #f2b84b;
+  --color-ink: #0f172a;
+  --color-muted: #5b6474;
+  --color-border: #d9dde3;
+  --color-canvas: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-danger: #b42318;
+  --color-focus: #2563eb;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --text-display: 700 2rem / 2.5rem var(--font-sans);
+  --text-heading: 600 1.5rem / 2rem var(--font-sans);
+  --text-title: 600 1.125rem / 1.75rem var(--font-sans);
+  --text-body: 400 1rem / 1.5rem var(--font-sans);
+  --text-small: 400 0.875rem / 1.25rem var(--font-sans);
+  --text-caption: 400 0.75rem / 1rem var(--font-sans);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow: 0 1px 3px rgb(15 23 42 / 12%);
+
+  --content-max: 1200px;
+  --target-min: 44px;
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 2px;
+}

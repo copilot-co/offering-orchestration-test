@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>GOAT storefront redesign board: product page and checkout</title>
+  <desc>Design tokens, components, states, and desktop and mobile layouts for the GOAT phone product page and checkout.</desc>
+  <defs>
+    <style>
+      .h { font-weight: 700; fill: #0F172A; }
+      .label { font-size: 13px; font-weight: 600; fill: #5B6474; letter-spacing: 0.06em; }
+      .t { fill: #0F172A; }
+      .m { fill: #5B6474; }
+      .note { font-size: 12px; fill: #5B6474; }
+      .panel { fill: #FFFFFF; stroke: #D9DDE3; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#F5F3EE"/>
+
+  <!-- Header -->
+  <text x="48" y="64" class="h" font-size="32">GOAT storefront redesign</text>
+  <text x="48" y="92" class="m" font-size="16">Product page and checkout. Board v1. Values on this board are the source of truth for tokens.</text>
+
+  <!-- ============ Tokens column ============ -->
+  <rect x="48" y="120" width="360" height="1040" rx="12" class="panel"/>
+  <text x="72" y="152" class="label">COLOR</text>
+  <g font-size="12">
+    <rect x="72" y="166" width="48" height="48" rx="6" fill="#1F6F4A"/><text x="132" y="184" class="t" font-weight="600">brand</text><text x="132" y="202" class="m">#1F6F4A</text>
+    <rect x="240" y="166" width="48" height="48" rx="6" fill="#155238"/><text x="300" y="184" class="t" font-weight="600">brand-strong</text><text x="300" y="202" class="m">#155238</text>
+    <rect x="72" y="226" width="48" height="48" rx="6" fill="#F2B84B"/><text x="132" y="244" class="t" font-weight="600">accent</text><text x="132" y="262" class="m">#F2B84B</text>
+    <rect x="240" y="226" width="48" height="48" rx="6" fill="#0F172A"/><text x="300" y="244" class="t" font-weight="600">ink</text><text x="300" y="262" class="m">#0F172A</text>
+    <rect x="72" y="286" width="48" height="48" rx="6" fill="#5B6474"/><text x="132" y="304" class="t" font-weight="600">muted</text><text x="132" y="322" class="m">#5B6474</text>
+    <rect x="240" y="286" width="48" height="48" rx="6" fill="#D9DDE3"/><text x="300" y="304" class="t" font-weight="600">border</text><text x="300" y="322" class="m">#D9DDE3</text>
+    <rect x="72" y="346" width="48" height="48" rx="6" fill="#F5F3EE" stroke="#D9DDE3"/><text x="132" y="364" class="t" font-weight="600">canvas</text><text x="132" y="382" class="m">#F5F3EE</text>
+    <rect x="240" y="346" width="48" height="48" rx="6" fill="#FFFFFF" stroke="#D9DDE3"/><text x="300" y="364" class="t" font-weight="600">surface</text><text x="300" y="382" class="m">#FFFFFF</text>
+    <rect x="72" y="406" width="48" height="48" rx="6" fill="#B42318"/><text x="132" y="424" class="t" font-weight="600">danger</text><text x="132" y="442" class="m">#B42318</text>
+    <rect x="240" y="406" width="48" height="48" rx="6" fill="#2563EB"/><text x="300" y="424" class="t" font-weight="600">focus</text><text x="300" y="442" class="m">#2563EB</text>
+  </g>
+
+  <text x="72" y="496" class="label">TYPE (Inter, fallback system-ui)</text>
+  <text x="72" y="532" class="t" font-size="32" font-weight="700">Display 32/40</text>
+  <text x="72" y="566" class="t" font-size="24" font-weight="600">Heading 24/32</text>
+  <text x="72" y="594" class="t" font-size="18" font-weight="600">Title 18/28</text>
+  <text x="72" y="620" class="t" font-size="16">Body 16/24 regular</text>
+  <text x="72" y="644" class="m" font-size="14">Small 14/20 regular</text>
+  <text x="72" y="664" class="m" font-size="12">Caption 12/16 regular</text>
+
+  <text x="72" y="708" class="label">SPACING (4 px base)</text>
+  <g fill="#1F6F4A">
+    <rect x="72" y="722" width="4" height="16"/><rect x="92" y="722" width="8" height="16"/><rect x="116" y="722" width="12" height="16"/>
+    <rect x="144" y="722" width="16" height="16"/><rect x="176" y="722" width="24" height="16"/><rect x="216" y="722" width="32" height="16"/>
+    <rect x="264" y="722" width="48" height="16"/>
+  </g>
+  <text x="72" y="756" class="note">4  8  12  16  24  32  48  (space-1 to space-7)</text>
+
+  <text x="72" y="800" class="label">RADIUS</text>
+  <rect x="72" y="814" width="48" height="36" rx="6" fill="#FFFFFF" stroke="#0F172A"/>
+  <rect x="136" y="814" width="48" height="36" rx="12" fill="#FFFFFF" stroke="#0F172A"/>
+  <rect x="200" y="814" width="48" height="36" rx="20" fill="#FFFFFF" stroke="#0F172A"/>
+  <rect x="264" y="814" width="72" height="36" rx="18" fill="#FFFFFF" stroke="#0F172A"/>
+  <text x="72" y="868" class="note">sm 6   md 12   lg 20   pill 999</text>
+
+  <text x="72" y="912" class="label">BREAKPOINTS</text>
+  <text x="72" y="936" class="t" font-size="14">mobile: below 640 px, 1 column</text>
+  <text x="72" y="958" class="t" font-size="14">tablet: 640 to 1023 px, 2 columns</text>
+  <text x="72" y="980" class="t" font-size="14">desktop: 1024 px and up, max width 1200</text>
+
+  <text x="72" y="1024" class="label">RULES</text>
+  <text x="72" y="1048" class="t" font-size="14">Text contrast at least 4.5:1</text>
+  <text x="72" y="1070" class="t" font-size="14">Focus ring: 2 px focus, 2 px offset</text>
+  <text x="72" y="1092" class="t" font-size="14">Touch targets at least 44 x 44 px</text>
+  <text x="72" y="1114" class="t" font-size="14">Prices from cents, formatted $1,099.00</text>
+  <text x="72" y="1136" class="t" font-size="14">Elevation: one shadow, 0 1 3 / 12%</text>
+
+  <!-- ============ Product page desktop ============ -->
+  <text x="440" y="140" class="label">PRODUCT PAGE, DESKTOP 1280</text>
+  <rect x="440" y="152" width="720" height="500" rx="12" class="panel"/>
+  <!-- header bar -->
+  <rect x="440" y="152" width="720" height="56" rx="12" fill="#0F172A"/>
+  <rect x="440" y="190" width="720" height="18" fill="#0F172A"/>
+  <text x="464" y="187" fill="#FFFFFF" font-size="20" font-weight="700">GOAT</text>
+  <text x="900" y="186" fill="#FFFFFF" font-size="14">Phones</text>
+  <text x="966" y="186" fill="#FFFFFF" font-size="14">Plans</text>
+  <text x="1024" y="186" fill="#FFFFFF" font-size="14">Support</text>
+  <rect x="1092" y="168" width="48" height="24" rx="12" fill="#F2B84B"/><text x="1104" y="185" fill="#0F172A" font-size="12" font-weight="700">Cart</text>
+  <!-- image -->
+  <rect x="472" y="232" width="300" height="380" rx="20" fill="#F5F3EE"/>
+  <rect x="567" y="282" width="110" height="220" rx="18" fill="#0F172A"/>
+  <rect x="577" y="294" width="90" height="196" rx="12" fill="#1F6F4A"/>
+  <text x="532" y="590" class="note">Product image, 4:5, alt text required</text>
+  <!-- details -->
+  <rect x="800" y="236" width="82" height="22" rx="11" fill="#1F6F4A"/><text x="812" y="252" fill="#FFFFFF" font-size="12" font-weight="600">5G + eSIM</text>
+  <text x="800" y="298" class="t" font-size="32" font-weight="700">GOAT X1</text>
+  <text x="800" y="326" class="m" font-size="16">Our flagship phone with all-day battery.</text>
+  <text x="800" y="370" class="t" font-size="24" font-weight="600">$799.00</text>
+  <text x="800" y="410" class="label">STORAGE</text>
+  <rect x="800" y="422" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#1F6F4A" stroke-width="2"/><text x="826" y="449" class="t" font-size="14" font-weight="600">128 GB</text>
+  <rect x="916" y="422" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="942" y="449" class="t" font-size="14">256 GB</text>
+  <text x="800" y="498" class="label">PLAN</text>
+  <rect x="800" y="510" width="324" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="816" y="537" class="t" font-size="14">GOAT Plus, $45.00 / month</text><text x="1100" y="537" class="m" font-size="14">v</text>
+  <rect x="800" y="572" width="324" height="48" rx="24" fill="#1F6F4A"/><text x="912" y="602" fill="#FFFFFF" font-size="16" font-weight="600">Add to cart</text>
+  <text x="800" y="640" class="note">In stock: 240 units. Ships in 2 days.</text>
+
+  <!-- ============ Checkout desktop ============ -->
+  <text x="440" y="688" class="label">CHECKOUT, DESKTOP 1280</text>
+  <rect x="440" y="700" width="720" height="460" rx="12" class="panel"/>
+  <text x="472" y="748" class="t" font-size="24" font-weight="600">Checkout</text>
+  <text x="472" y="772" class="m" font-size="14">Step 2 of 3: details</text>
+  <rect x="472" y="784" width="380" height="6" rx="3" fill="#D9DDE3"/><rect x="472" y="784" width="253" height="6" rx="3" fill="#1F6F4A"/>
+  <text x="472" y="824" class="t" font-size="14" font-weight="600">Customer ID</text>
+  <rect x="472" y="834" width="380" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="488" y="861" class="m" font-size="14">cust-1001</text>
+  <text x="472" y="906" class="t" font-size="14" font-weight="600">Email</text>
+  <rect x="472" y="916" width="380" height="44" rx="12" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/><text x="488" y="943" class="t" font-size="14">sam@example</text>
+  <text x="472" y="980" fill="#B42318" font-size="13">Enter an email like name@example.com</text>
+  <rect x="472" y="1004" width="20" height="20" rx="4" fill="#1F6F4A"/><path d="M477 1014 l4 4 l7 -8" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+  <text x="504" y="1019" class="t" font-size="14">Use autopay</text>
+  <rect x="472" y="1048" width="380" height="48" rx="24" fill="#1F6F4A"/><text x="606" y="1078" fill="#FFFFFF" font-size="16" font-weight="600">Place order</text>
+  <text x="472" y="1124" class="note">Labels above fields. Errors below the field, linked with aria-describedby.</text>
+  <!-- summary -->
+  <rect x="884" y="736" width="244" height="300" rx="12" fill="#F5F3EE"/>
+  <text x="904" y="768" class="t" font-size="18" font-weight="600">Order summary</text>
+  <text x="904" y="800" class="t" font-size="14">GOAT X1 128GB x 1</text><text x="1108" y="800" class="t" font-size="14" text-anchor="end">$799.00</text>
+  <text x="904" y="826" class="m" font-size="14">Subtotal</text><text x="1108" y="826" class="t" font-size="14" text-anchor="end">$799.00</text>
+  <text x="904" y="850" class="m" font-size="14">Tax (8%)</text><text x="1108" y="850" class="t" font-size="14" text-anchor="end">$63.92</text>
+  <line x1="904" y1="866" x2="1108" y2="866" stroke="#D9DDE3"/>
+  <text x="904" y="892" class="t" font-size="16" font-weight="700">Total today</text><text x="1108" y="892" class="t" font-size="16" font-weight="700" text-anchor="end">$862.92</text>
+  <text x="904" y="924" class="m" font-size="14">GOAT Plus</text><text x="1108" y="924" class="t" font-size="14" text-anchor="end">$45.00 / mo</text>
+  <text x="904" y="1000" class="note">Sticky on desktop.</text>
+  <text x="904" y="1018" class="note">Below the form on mobile.</text>
+
+  <!-- ============ Mobile product page ============ -->
+  <text x="1192" y="140" class="label">PRODUCT PAGE, MOBILE 375</text>
+  <rect x="1192" y="152" width="200" height="420" rx="20" class="panel"/>
+  <rect x="1192" y="152" width="200" height="40" rx="20" fill="#0F172A"/><rect x="1192" y="172" width="200" height="20" fill="#0F172A"/>
+  <text x="1208" y="178" fill="#FFFFFF" font-size="14" font-weight="700">GOAT</text>
+  <rect x="1340" y="166" width="12" height="2" fill="#FFFFFF"/><rect x="1340" y="171" width="12" height="2" fill="#FFFFFF"/><rect x="1340" y="176" width="12" height="2" fill="#FFFFFF"/>
+  <rect x="1208" y="204" width="168" height="150" rx="12" fill="#F5F3EE"/>
+  <rect x="1270" y="220" width="44" height="118" rx="8" fill="#0F172A"/>
+  <text x="1208" y="382" class="t" font-size="18" font-weight="700">GOAT X1</text>
+  <text x="1208" y="404" class="t" font-size="16" font-weight="600">$799.00</text>
+  <rect x="1208" y="418" width="80" height="44" rx="12" fill="#FFFFFF" stroke="#1F6F4A" stroke-width="2"/><text x="1224" y="445" class="t" font-size="13" font-weight="600">128 GB</text>
+  <rect x="1296" y="418" width="80" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="1312" y="445" class="t" font-size="13">256 GB</text>
+  <rect x="1208" y="476" width="168" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="1220" y="503" class="t" font-size="13">GOAT Plus</text>
+  <rect x="1192" y="528" width="200" height="44" fill="#FFFFFF" stroke="#D9DDE3"/>
+  <rect x="1208" y="534" width="168" height="32" rx="16" fill="#1F6F4A"/><text x="1255" y="555" fill="#FFFFFF" font-size="13" font-weight="600">Add to cart</text>
+  <text x="1408" y="548" class="note">Sticky</text><text x="1408" y="564" class="note">action bar</text>
+
+  <!-- ============ Components and states ============ -->
+  <text x="1192" y="612" class="label">COMPONENTS</text>
+  <rect x="1192" y="624" width="360" height="536" rx="12" class="panel"/>
+  <!-- ProductCard -->
+  <text x="1212" y="652" class="t" font-size="14" font-weight="600">ProductCard</text>
+  <rect x="1212" y="664" width="150" height="190" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/>
+  <rect x="1224" y="676" width="126" height="96" rx="8" fill="#F5F3EE"/>
+  <text x="1224" y="794" class="t" font-size="14" font-weight="600">GOAT Fold</text>
+  <text x="1224" y="814" class="t" font-size="14">$1,599.00</text>
+  <text x="1224" y="836" class="m" font-size="12">512 GB. 5G. eSIM</text>
+  <!-- ProductCard out of stock -->
+  <rect x="1382" y="664" width="150" height="190" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/>
+  <rect x="1394" y="676" width="126" height="96" rx="8" fill="#F5F3EE" opacity="0.5"/>
+  <rect x="1394" y="684" width="86" height="20" rx="10" fill="#0F172A"/><text x="1402" y="698" fill="#FFFFFF" font-size="11" font-weight="600">Out of stock</text>
+  <text x="1394" y="794" class="t" font-size="14" font-weight="600">GOAT Lite</text>
+  <text x="1394" y="814" class="m" font-size="14">$349.00</text>
+  <text x="1394" y="836" class="m" font-size="12">Not available</text>
+  <!-- Buttons -->
+  <text x="1212" y="884" class="t" font-size="14" font-weight="600">Button states</text>
+  <rect x="1212" y="896" width="100" height="40" rx="20" fill="#1F6F4A"/><text x="1240" y="921" fill="#FFFFFF" font-size="13" font-weight="600">Default</text>
+  <rect x="1322" y="896" width="100" height="40" rx="20" fill="#155238"/><text x="1354" y="921" fill="#FFFFFF" font-size="13" font-weight="600">Hover</text>
+  <rect x="1428" y="892" width="108" height="48" rx="24" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <rect x="1432" y="896" width="100" height="40" rx="20" fill="#1F6F4A"/><text x="1462" y="921" fill="#FFFFFF" font-size="13" font-weight="600">Focus</text>
+  <rect x="1212" y="948" width="100" height="40" rx="20" fill="#D9DDE3"/><text x="1234" y="973" class="m" font-size="13" font-weight="600">Disabled</text>
+  <rect x="1322" y="948" width="100" height="40" rx="20" fill="#FFFFFF" stroke="#1F6F4A" stroke-width="2"/><text x="1344" y="973" fill="#1F6F4A" font-size="13" font-weight="600">Secondary</text>
+  <!-- StorageSelector -->
+  <text x="1212" y="1018" class="t" font-size="14" font-weight="600">StorageSelector (radio group)</text>
+  <rect x="1212" y="1030" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#1F6F4A" stroke-width="2"/><text x="1234" y="1057" class="t" font-size="13" font-weight="600">128 GB</text>
+  <rect x="1316" y="1030" width="96" height="44" rx="12" fill="#FFFFFF" stroke="#D9DDE3"/><text x="1338" y="1057" class="t" font-size="13">256 GB</text>
+  <text x="1212" y="1096" class="note">Arrow keys move selection. Selected has a 2 px brand border.</text>
+  <!-- Loading and error -->
+  <text x="1212" y="1124" class="t" font-size="14" font-weight="600">Loading</text>
+  <rect x="1276" y="1112" width="80" height="12" rx="6" fill="#D9DDE3"/><rect x="1364" y="1112" width="48" height="12" rx="6" fill="#D9DDE3"/>
+  <text x="1212" y="1148" fill="#B42318" font-size="13">Error: Could not load phones. Try again.</text>
+</svg>

@@ -1,13 +1,28 @@
 #!/usr/bin/env bash
-# Creates the "Checkout refactor" branch for the PR #42 storyline and opens the pull request.
+# Creates the "Checkout refactor" branch in your goat-app checkout and opens PR #42.
 #
-#   scripts/open-pr-42.sh           create the branch, push it, and open the PR with gh
-#   scripts/open-pr-42.sh --local   create the branch locally only (no push, no PR)
+#   <exercises>/scripts/open-pr-42.sh                 run from inside your goat-app clone
+#   <exercises>/scripts/open-pr-42.sh --local         create the branch locally only (no push, no PR)
+#   <exercises>/scripts/open-pr-42.sh --app ~/goat    point at the clone explicitly
+#
+# GOAT_APP_DIR can also hold the path.
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
+LOCAL=false
+APP_ARG=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --local) LOCAL=true; shift ;;
+    --app) APP_ARG="${2:-}"; shift 2 ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+
+resolve_app_root "$APP_ARG"
+SCENARIO="$EXERCISES_ROOT/scenarios/pr-42"
 BRANCH="scenario/pr-42-checkout-refactor"
-ROOT="$(git rev-parse --show-toplevel)"
-cd "$ROOT"
+cd "$APP_ROOT"
 
 if [[ -n "$(git status --porcelain)" ]]; then
   echo "Commit or stash your changes first so the scenario starts from a clean tree." >&2
@@ -16,13 +31,13 @@ fi
 
 BASE="$(git rev-parse --abbrev-ref HEAD)"
 git switch -c "$BRANCH"
-cp -R scenarios/pr-42/files/. .
+cp -R "$SCENARIO/files/." .
 git add src/orders/orders.ts tests/orders.test.ts
 git commit -m "Checkout refactor: represent order totals as Money" \
   -m "Replaces Order.totalCents with Order.total so checkout can carry a currency."
 
-if [[ "${1:-}" == "--local" ]]; then
-  echo "Created $BRANCH locally. Run 'npm run typecheck' to see the failure."
+if [[ "$LOCAL" == true ]]; then
+  echo "Created $BRANCH locally in $APP_ROOT. Run 'npm run typecheck' to see the failure."
   exit 0
 fi
 
@@ -31,7 +46,7 @@ gh pr create \
   --base "$BASE" \
   --head "$BRANCH" \
   --title "Checkout refactor" \
-  --body "$(cat scenarios/pr-42/PR_BODY.md)"
+  --body-file "$SCENARIO/PR_BODY.md"
 
 echo
 echo "This is your 'PR #42'. GitHub may assign a different number; use the number printed above."

@@ -14,20 +14,46 @@ investigates: PR #42, "Checkout refactor".
 | Copilot Automations access | Exercise 3C | Automations tab in the Copilot app |
 | Usage-based billing | Dynamic workflows in Exercises 3B and 4C | Ask your admin |
 
+## Two repositories
+
+| Repository | What it holds | Where you work |
+|---|---|---|
+| [copilot-co/goat-app](https://github.com/copilot-co/goat-app) | The GOAT store app and its CI | Your own copy. Every exercise changes it. |
+| This repository | Guides, the PR #42 scenario, reference solutions, and scripts | Clone it next to your copy and read from it. You do not change it. |
+
+The scripts in `scripts/` act on your goat-app copy. Run them from inside your copy, or pass
+`--app <path>`.
+
 ## Steps
 
-1. Create your own copy of this repository on GitHub (**Use this template**, or fork it) so you
-   can push branches, open pull requests, and run Actions. Make sure Actions is enabled.
-2. Clone it and install:
+1. Clone this exercises repository and remember where it is:
 
    ```bash
-   gh repo clone <you>/<your-copy>
-   cd <your-copy>
+   gh repo clone copilot-co/offering-orchestration-test goat-exercises
+   export GOAT_EXERCISES="$PWD/goat-exercises"
+   ```
+
+   Add the `export` line to your shell profile, or run it again in each new terminal. The guides
+   use `$GOAT_EXERCISES` to reach the scripts and reference files.
+2. Create your own copy of goat-app on GitHub so you can push branches, open pull requests, and run
+   Actions:
+
+   ```bash
+   gh repo clone copilot-co/goat-app goat
+   cd goat
+   git remote rename origin upstream
+   gh repo create <you>/goat --private --source . --remote origin --push
+   ```
+
+   Make sure Actions is enabled on the new repository. Then install and check it:
+
+   ```bash
    npm ci
    npm run check
    ```
 
-   `npm run check` runs the TypeScript check, the tests, and the build. It should pass.
+   `npm run check` runs the TypeScript check, the tests, and the build. It should pass. From here
+   on, every command in the guides runs inside this `goat` directory unless it says otherwise.
 3. Run the store:
 
    ```bash
@@ -40,10 +66,11 @@ investigates: PR #42, "Checkout refactor".
 4. Open PR #42:
 
    ```bash
-   scripts/open-pr-42.sh
+   "$GOAT_EXERCISES/scripts/open-pr-42.sh"
    ```
 
-   The script creates the `scenario/pr-42-checkout-refactor` branch, pushes it, and opens the
+   The script copies the change from `scenarios/pr-42` in the exercises repository into your copy.
+   It creates the `scenario/pr-42-checkout-refactor` branch, pushes it, and opens the
    "Checkout refactor" pull request. GitHub assigns its own number. **Write it down.** The guides
    call it PR #42; use your number wherever you see `42`.
 5. Watch CI fail:
@@ -70,13 +97,14 @@ investigates: PR #42, "Checkout refactor".
 
 ## You should now have
 
-- [ ] Your own copy of the repo, with `npm run check` passing on `main`
+- [ ] The exercises repository cloned, with `$GOAT_EXERCISES` set
+- [ ] Your own copy of goat-app, with `npm run check` passing on `main`
 - [ ] PR #42 open, with **CI / Build** failing at the TypeScript step
 - [ ] Your PR number written down
 
 ## Catch up
 
-If you cannot push or open a PR, run `scripts/open-pr-42.sh --local` and then
+If you cannot push or open a PR, run `"$GOAT_EXERCISES/scripts/open-pr-42.sh" --local` and then
 `npm run typecheck` on the branch to see the same error. Exercises that read CI logs will need a
 real pull request.
 

@@ -71,7 +71,7 @@ flowchart LR
 `/orchestrate` is a built-in skill in the GitHub Copilot app. It splits the work, creates
 coordinated sessions, orders them by their dependencies, and tracks the results.
 
-1. In the Copilot app, start a session in this repository on `main`.
+1. In the Copilot app, start a session in your goat-app copy on `main`.
 2. Paste this prompt:
 
    ```text
@@ -117,7 +117,7 @@ results.
 ## Catch up
 
 ```bash
-scripts/catch-up.sh 2
+"$GOAT_EXERCISES/scripts/catch-up.sh" 2
 npm run check
 git add -A && git commit -m "Catch up to exercise 2" && git push
 ```

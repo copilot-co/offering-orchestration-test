@@ -11,6 +11,10 @@ person approving the plan.
 Each exercise builds on the one before it. At the end you have a working agent system around a
 working app.
 
+The app lives in its own repository, [copilot-co/goat-app](https://github.com/copilot-co/goat-app),
+so it can be reused for other demos and courses. This repository holds the guides, the PR #42
+scenario, reference solutions, and the scripts that apply them to your copy of goat-app.
+
 ## Exercises
 
 | # | Exercise | Deck section | You build |
@@ -34,36 +38,44 @@ flowchart LR
 ## Quick start
 
 ```bash
+gh repo clone copilot-co/offering-orchestration-test goat-exercises
+export GOAT_EXERCISES="$PWD/goat-exercises"
+
+gh repo clone copilot-co/goat-app goat
+cd goat
 npm ci
 npm run check      # typecheck, tests, build
-npm run build && npm start   # http://localhost:3000
 ```
+
+[Exercise 0](exercises/00-setup.md) turns that clone into your own GitHub repository and opens
+PR #42.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `src/`, `public/`, `tests/` | The GOAT app: Express API, storefront, and Vitest tests |
-| `.github/workflows/ci.yml` | The **CI** workflow that fails on PR #42 |
 | `.github/copilot-instructions.md` | Repository instructions for Copilot |
 | `exercises/` | The exercise guides |
 | `scenarios/pr-42/` | The PR #42 change, its description, and a reference fix |
-| `solutions/exercise-N/` | Reference files for each exercise |
-| `scripts/open-pr-42.sh` | Opens PR #42 |
-| `scripts/catch-up.sh N` | Copies the reference files for exercises 1 to N into the repo |
+| `solutions/exercise-N/` | Reference files for each exercise, laid out like a goat-app checkout |
+| `scripts/open-pr-42.sh` | Opens PR #42 in your goat-app copy |
+| `scripts/catch-up.sh N` | Copies the reference files for exercises 1 to N into your goat-app copy |
 | `docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
 
 ## Falling behind
 
-Every guide ends with a **Catch up** section. In short:
+Every guide ends with a **Catch up** section. In short, inside your goat-app copy:
 
 ```bash
-scripts/catch-up.sh 3   # bring main to the end of Exercise 3
+"$GOAT_EXERCISES/scripts/catch-up.sh" 3   # bring main to the end of Exercise 3
 git add -A && git commit -m "Catch up to exercise 3" && git push
 ```
 
 Copilot Automations are configured in GitHub, not in files, so Exercise 3C has a spec to follow
 instead.
+
+The scripts look for your goat-app copy in this order: `--app <path>`, the `GOAT_APP_DIR`
+environment variable, then the current directory.
 
 ## Feature references
 

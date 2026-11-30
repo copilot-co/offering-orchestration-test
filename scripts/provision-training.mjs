@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+// Provision a reviewed issue request. Run only with a trusted repository-creation token.
+
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadTrack, missingRequirements, trackIds, validateTrack } from "./goat.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ENVIRONMENTS = ["codespaces", "docker", "fork"];
+
+export function parseRequest(issue) {
+  if (issue.pull_request || issue.state !== "open" || !issue.title?.startsWith("Training request:")) {
+    throw new Error("The request must be an open training request issue.");
+  }
+  const fields = new Map();
+  for (const match of (issue.body ?? "").matchAll(/^### ([^\n]+)\r?\n+([^\n]+)\s*$/gm)) {
+    const name = match[1].trim();
+    if (fields.has(name)) throw new Error(`Duplicate request field: ${name}`);
+    fields.set(name, match[2].trim());
+  }
+  const track = fields.get("Track");
+  const environment = fields.get("Environment");
+  const count = fields.get("Number of attendees");
+  if (!trackIds().includes(track)) throw new Error("Choose a valid track.");
+  if (!ENVIRONMENTS.includes(environment)) throw new Error("Choose a valid environment.");
+  if (!/^[1-9][0-9]*$/.test(count ?? "") || Number(count) > 100) {
+    throw new Error("Number of attendees must be a whole number from 1 to 100.");
+  }
+  const errors = validateTrack(track);
+  if (errors.length) throw new Error(errors.join("\n"));
+  const { manifest } = loadTrack(track);
+  if (!manifest.environments.includes(environment)) {
+    throw new Error(`${track} does not support ${environment}.`);
+  }
+  return { track, environment, attendees: Number(count), issueNumber: issue.number };
+}
+
+function run(command, args, cwd) {
+  return execFileSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "inherit"],
+  }).trim();
+}
+
+export function writeTraining(app, request) {
+  const { manifest, dir } = loadTrack(request.track);
+  const training = path.join(app, "training");
+  if (fs.existsSync(training)) throw new Error("goat-app already has a training directory.");
+  if (request.environment !== "fork" && !fs.existsSync(path.join(app, ".devcontainer", "devcontainer.json"))) {
+    throw new Error("goat-app needs .devcontainer/devcontainer.json for Codespaces and Docker.");
+  }
+
+  fs.mkdirSync(path.join(training, "tracks"), { recursive: true });
+  fs.cpSync(dir, path.join(training, "tracks", request.track), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "tracks", "track.schema.json"), path.join(training, "tracks", "track.schema.json"));
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", "index.json"), "utf8"));
+  const selected = index.tracks.find((track) => track.id === request.track);
+  fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ tracks: [selected] }, null, 2)}\n`);
+  fs.cpSync(path.join(ROOT, "shared"), path.join(training, "shared"), { recursive: true });
+  fs.mkdirSync(path.join(training, "scripts"));
+  for (const file of ["goat.mjs", "catch-up.sh", "open-pr-42.sh"]) {
+    fs.copyFileSync(path.join(ROOT, "scripts", file), path.join(training, "scripts", file));
+  }
+
+  const note = [
+    "<!-- provisioned-note -->",
+    "> This repository includes the exercises, scripts, and reference files in `training/`.",
+    "> Run the commands in this guide from the repository root.",
+    "<!-- provisioned-note -->",
+  ].join("\n");
+  for (const exercise of manifest.exercises) {
+    const file = path.join(training, "tracks", request.track, exercise.guide);
+    const text = fs.readFileSync(file, "utf8")
+      .replace(/<!-- provisioned-note -->[\s\S]*?<!-- provisioned-note -->/, note)
+      .replaceAll("$GOAT_EXERCISES", "$PWD/training");
+    fs.writeFileSync(file, text);
+  }
+
+  const needsFork = request.environment !== "codespaces";
+  const scenarioInstructions = needsFork
+    ? `After forking this repository and cloning your fork, enable Issues and GitHub Actions in
+your fork's settings. Then run the following from the repository root. This creates the scenario
+in your fork, including any issues or pull requests:
+
+\`\`\`bash
+node training/scripts/goat.mjs setup ${request.track}
+\`\`\``
+    : "Your trainer has already applied the scenario to this repository. Do not run setup again.";
+  const environmentInstructions = request.environment === "codespaces"
+    ? "Open this repository in your own Codespace. The dev container installs the app dependencies."
+    : request.environment === "docker"
+      ? "Fork and clone this repository, then open the clone in a Dev Container with Docker running."
+      : "Fork and clone this repository to your computer.";
+  const firstGuide = manifest.exercises[0].guide;
+  const start = `# Start the ${manifest.title} exercises
+
+${environmentInstructions}
+
+The trainer must first grant you access. Codespaces attendees need write access to their assigned
+repository. Private forks also depend on the organization's fork policy.
+
+## Set up
+
+Check that Node.js 20 or later, Git, GitHub CLI, and Copilot CLI are available. Sign in with
+\`gh auth login\` if needed. Other account features and tools are listed in
+[\`track.json\`](tracks/${request.track}/track.json); some are needed only in later exercises.
+
+${scenarioInstructions}
+
+Run \`npm ci\` if your environment has not already installed dependencies, then run
+\`npm run check\` on \`main\`. For the broken-build track, the scenario pull request is expected
+to fail its build; use its actual number instead of 42.
+
+## Exercises
+
+Start with [Exercise 1](tracks/${request.track}/${firstGuide}). All five guides and their
+reference files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
+
+To catch up, run \`node training/scripts/goat.mjs catch-up ${request.track} N\`, then review,
+commit, and push the changes. Exercise 3 requires your own GitHub authentication and secrets;
+the provisioning workflow does not install a Copilot token.
+`;
+  fs.writeFileSync(path.join(training, "README.md"), start);
+  fs.writeFileSync(path.join(training, "shared", "exercises", "00-setup.md"),
+    `# Exercise 0: Setup\n\nFollow the [training start guide](../../README.md), then start Exercise 1.\n`);
+
+  const trackReadme = path.join(training, "tracks", request.track, manifest.readme ?? "README.md");
+  const trackText = fs.readFileSync(trackReadme, "utf8")
+    .replace(/## Setup\n[\s\S]*?(?=## Exercises)/, "## Setup\n\nFollow the [training start guide](../../README.md).\n\n")
+    .replaceAll("$GOAT_EXERCISES", "$PWD/training");
+  fs.writeFileSync(trackReadme, trackText);
+}
+
+function writeReport(file, request, repositories, complete) {
+  const title = complete ? "Training repositories are ready." : "Provisioning is in progress or stopped.";
+  const lines = [
+    title,
+    "",
+    `Track: \`${request.track}\` | Environment: \`${request.environment}\` | Attendees: ${request.attendees}`,
+    "",
+    ...repositories.map((repo) => repo.ready
+      ? `- [${repo.name}](${repo.url}) ([start guide](${repo.url}/blob/main/training/README.md))`
+      : `- [${repo.name}](${repo.url}) (setup incomplete)`),
+    "",
+    "These repositories are private. The trainer must grant attendee access separately.",
+    request.environment === "codespaces"
+      ? "Assign one repository to each attendee and grant write access. Each attendee creates their own Codespace."
+      : "Attendees need permission to fork the shared repository and must run the setup command in their own fork.",
+    "Repository names and links in this comment are visible to anyone who can read this issue.",
+  ];
+  fs.writeFileSync(file, `${lines.join("\n")}\n`);
+}
+
+export function provision(issue, options) {
+  const request = parseRequest(issue);
+  if (!Number.isSafeInteger(request.issueNumber) || request.issueNumber < 1 ||
+      String(request.issueNumber) !== options.issueNumber) {
+    throw new Error("The issue number does not match the request.");
+  }
+  if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,38})$/.test(options.owner)) {
+    throw new Error("Invalid destination organization.");
+  }
+  if (request.track !== options.approvedTrack ||
+      request.environment !== options.approvedEnvironment ||
+      String(request.attendees) !== options.approvedAttendees) {
+    throw new Error("The request does not match the trainer's approved track, environment, and attendee count.");
+  }
+  const { manifest } = loadTrack(request.track);
+  const repositories = [];
+  const total = request.environment === "codespaces" ? request.attendees : 1;
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "goat-training-"));
+  writeReport(options.reportFile, request, repositories, false);
+  try {
+    const source = path.join(temporary, "source");
+    run("gh", ["repo", "clone", manifest.goatApp.repo, source, "--", "--branch", manifest.goatApp.ref, "--single-branch"]);
+    const missing = missingRequirements(manifest, source);
+    if (missing.length) throw new Error(`The ${request.track} track needs goat-app with: ${missing.join(", ")}.`);
+    for (let i = 1; i <= total; i++) {
+      const name = `goat-training-${request.issueNumber}${total > 1 ? `-${String(i).padStart(3, "0")}` : ""}`;
+      const fullName = `${options.owner}/${name}`;
+      const app = path.join(temporary, `app-${i}`);
+      run("git", ["clone", "--quiet", source, app]);
+      run("git", ["switch", "--quiet", "-C", "main"], app);
+      writeTraining(app, request);
+      run("git", ["add", "training"], app);
+      run("git", ["commit", "--quiet", "-m", "Add training guides", "-m",
+        "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"], app);
+      run("git", ["remote", "remove", "origin"], app);
+      run("gh", ["repo", "create", fullName, "--private", "--disable-wiki"]);
+      const repo = { name: fullName, url: `https://github.com/${fullName}`, ready: false };
+      repositories.push(repo);
+      writeReport(options.reportFile, request, repositories, false);
+      console.log(`Created ${repo.url}`);
+      if (request.environment !== "codespaces") {
+        const settings = JSON.parse(run("gh", ["api", "--method", "PATCH", `repos/${fullName}`, "-F", "allow_forking=true"]));
+        if (!settings.allow_forking) throw new Error(`Private forking is not enabled for ${fullName}. Check organization policy.`);
+      }
+      run("git", ["remote", "add", "origin", `${repo.url}.git`], app);
+      run("git", ["push", "--quiet", "--set-upstream", "origin", "main"], app);
+      if (request.environment === "codespaces") {
+        run("node", [path.join(ROOT, "scripts", "goat.mjs"), "setup", request.track, "--app", app]);
+      }
+      repo.ready = true;
+      writeReport(options.reportFile, request, repositories, false);
+    }
+    writeReport(options.reportFile, request, repositories, true);
+  } finally {
+    if (options.summaryFile) {
+      fs.appendFileSync(options.summaryFile, fs.readFileSync(options.reportFile, "utf8"));
+    }
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
+}
+
+const isMain = process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  try {
+    const issue = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+    provision(issue, {
+      issueNumber: process.env.ISSUE_NUMBER,
+      approvedTrack: process.env.APPROVED_TRACK,
+      approvedEnvironment: process.env.APPROVED_ENVIRONMENT,
+      approvedAttendees: process.env.APPROVED_ATTENDEES,
+      owner: process.env.REPOSITORY_OWNER,
+      reportFile: process.env.REPORT_FILE,
+      summaryFile: process.env.GITHUB_STEP_SUMMARY,
+    });
+  } catch (error) {
+    console.error(`Provisioning failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+}

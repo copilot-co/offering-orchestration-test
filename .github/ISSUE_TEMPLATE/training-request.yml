@@ -7,7 +7,7 @@ body:
       value: |
         This issue is public when the exercises repository is public. Do not include
         attendee names, GitHub usernames, credentials, or other private information.
-        A trainer with write access must approve and run the provisioning workflow.
+        Provisioning starts automatically when a trainer with repository write access opens this issue.
   - type: dropdown
     id: track
     attributes:

@@ -3,50 +3,48 @@ name: Provision training
 on:
   issues:
     types: [opened]
-  workflow_dispatch:
-    inputs:
-      issue_number:
-        description: Training request issue number to approve
-        required: true
-        type: string
-      track:
-        description: Confirm the requested track
-        required: true
-        type: choice
-        options: [broken-build, customer-fire-drill, launch-day, ui-updating]
-      environment:
-        description: Confirm the requested environment
-        required: true
-        type: choice
-        options: [codespaces, docker, fork]
-      attendees:
-        description: Confirm the number of attendees
-        required: true
-        type: string
 
 permissions:
   contents: read
   issues: write
 
 jobs:
-  request:
-    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Training request:')
+  authorize:
+    if: startsWith(github.event.issue.title, 'Training request:')
     runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.permission.outputs.allowed }}
     steps:
-      - name: Explain approval
+      - name: Check trainer access
+        id: permission
         env:
+          # GITHUB_TOKEN cannot read collaborator permissions, so use the provisioning credential.
+          PROVISION_TOKEN: ${{ secrets.TRAINING_PROVISION_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          ISSUE_URL: ${{ github.event.issue.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           REPOSITORY: ${{ github.repository }}
         run: |
-          gh issue comment "$ISSUE_URL" --repo "$REPOSITORY" --body \
-            "A trainer with write access can review this request and approve it by running the **Provision training** workflow on the default branch with this issue number. Do not post attendee usernames or credentials here."
+          if [[ -z "$PROVISION_TOKEN" ]]; then
+            echo "Configure the TRAINING_PROVISION_TOKEN secret before provisioning." >&2
+            exit 1
+          fi
+          permission=$(GH_TOKEN="$PROVISION_TOKEN" gh api "repos/$REPOSITORY/collaborators/$AUTHOR/permission" --jq .permission)
+          case "$permission" in
+            admin|maintain|write) echo "allowed=true" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "allowed=false" >> "$GITHUB_OUTPUT"
+              gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body \
+                "Automatic provisioning is limited to trainers with repository write access. No repositories were created. Ask a trainer to open a new training request; do not post attendee usernames or credentials here."
+              ;;
+          esac
 
   provision:
-    if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: authorize
+    if: needs.authorize.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     concurrency:
-      group: training-request-${{ inputs.issue_number }}
+      group: training-request-${{ github.event.issue.number }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
@@ -55,24 +53,26 @@ jobs:
           node-version: 20
       - name: Read request
         id: request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ inputs.issue_number }}
-          REPOSITORY: ${{ github.repository }}
         run: |
-          if [[ ! "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
-            echo "Issue number must be a positive integer." >&2
-            exit 1
-          fi
-          gh api "repos/$REPOSITORY/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/training-request.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { parseRequest } from './scripts/provision-training.mjs';
+          const { issue } = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const request = parseRequest(issue);
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'training-request.json'), JSON.stringify(issue));
+          fs.appendFileSync(process.env.GITHUB_ENV, [
+            `ISSUE_NUMBER=${request.issueNumber}`,
+            `APPROVED_TRACK=${request.track}`,
+            `APPROVED_ENVIRONMENT=${request.environment}`,
+            `APPROVED_ATTENDEES=${request.attendees}`,
+            '',
+          ].join('\n'));
+          JS
       - name: Create training repositories
         id: provision
         env:
           GH_TOKEN: ${{ secrets.TRAINING_PROVISION_TOKEN }}
-          ISSUE_NUMBER: ${{ inputs.issue_number }}
-          APPROVED_TRACK: ${{ inputs.track }}
-          APPROVED_ENVIRONMENT: ${{ inputs.environment }}
-          APPROVED_ATTENDEES: ${{ inputs.attendees }}
           REPOSITORY_OWNER: ${{ github.repository_owner }}
           REPORT_FILE: ${{ runner.temp }}/training-report.md
         run: |
@@ -85,10 +85,10 @@ jobs:
           git config --global user.email "goat-training@users.noreply.github.com"
           node scripts/provision-training.mjs "$RUNNER_TEMP/training-request.json"
       - name: Report result on request
-        if: always() && steps.request.outcome == 'success'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           REPOSITORY: ${{ github.repository }}
           OUTCOME: ${{ steps.provision.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

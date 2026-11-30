@@ -35,13 +35,20 @@ test("validates the public issue form without accepting duplicate or invalid val
   assert.throws(() => parseRequest({ ...issue(), state: "closed" }), /open training request/);
 });
 
-test("bundles working guide paths and requires a dev container for Docker", (t) => {
+test("prepares file scenarios, bundles working guide paths, and requires a dev container for Docker", (t) => {
   const app = temporary(t);
   assert.throws(() => writeTraining(app, { track: "ui-updating", environment: "docker" }), /devcontainer/);
+  assert.equal(fs.existsSync(path.join(app, "design")), false);
   fs.mkdirSync(path.join(app, ".devcontainer"));
   fs.writeFileSync(path.join(app, ".devcontainer", "devcontainer.json"), "{}");
   writeTraining(app, { track: "ui-updating", environment: "docker" });
   const training = path.join(app, "training");
+  assert.ok(fs.existsSync(path.join(app, "design/goat-redesign-board.svg")));
+  const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks/ui-updating/track.json"), "utf8"));
+  assert.deepEqual(manifest.scenario, []);
+  const start = fs.readFileSync(path.join(training, "README.md"), "utf8");
+  assert.match(start, /complete scenario is already included/);
+  assert.doesNotMatch(start, /setup ui-updating/);
   const guide = fs.readFileSync(path.join(training, "tracks/ui-updating/exercises/01-approaches-to-agent-coordination.md"), "utf8");
   assert.match(guide, /\$PWD\/training\/shared\/skills\/frontend-design/);
   assert.doesNotMatch(guide, /solutions branch|GOAT_EXERCISES/);
@@ -141,15 +148,18 @@ test("creates one shared repository and sets up issues only in each fork", (t) =
   const f = fixture(t);
   const request = issue("customer-fire-drill", "fork", "3");
   const report = execute(f, request, { track: "customer-fire-drill", environment: "fork", attendees: "3" });
-  assert.match(report, /fork the shared repository/);
+  assert.match(report, /follow the start guide/);
   let calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.match(calls, /\["repo","create","acme\/goat-training-31","--public"/);
   assert.doesNotMatch(calls, /\["issue","create"/);
   const fork = path.join(f.root, "fork");
   f.git("clone", "--quiet", path.join(f.remote, "goat-training-31.git"), fork);
+  assert.ok(fs.existsSync(path.join(fork, "src/billing/invoice.ts")));
+  const commitsBeforeSetup = f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim();
   execFileSync("node", [path.join(fork, "training/scripts/goat.mjs"), "setup", "customer-fire-drill", "--app", fork], {
     env: f.env, stdio: "pipe",
   });
+  assert.equal(f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim(), commitsBeforeSetup);
   calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.match(calls, /\["issue","create"/);
 });

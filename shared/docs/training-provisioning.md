@@ -45,11 +45,13 @@ the required Copilot features and billing before the session.
 | Choice | Repositories created | Attendee start |
 |---|---|---|
 | Codespaces | One public repository per attendee, with the selected scenario applied | Open the assigned repository in their own Codespace and follow `training/README.md`. |
-| Fork | One public shared repository | Fork and clone it, then follow `training/README.md` to apply the scenario in their own fork. |
-| Docker | One public shared repository with the app's dev container | Fork and clone it, open it in a Docker-backed Dev Container, then follow `training/README.md`. |
+| Fork | One public shared repository | Fork and clone it, then follow `training/README.md`. Run setup only if the guide says the track still needs issues or pull requests created. |
+| Docker | One public shared repository with the app's dev container | Fork and clone it, open it in a Docker-backed Dev Container, then follow `training/README.md`. Run setup only if the guide says the track still needs issues or pull requests created. |
 
-Forks do not copy issues or pull requests. Attendees enable Issues and Actions in their fork, then
-the setup command creates the scenario in that fork.
+File-based scenario changes are already committed in the shared repository and are inherited by
+forks. Tracks that also need issues or pull requests include a setup command in the start guide;
+attendees enable Issues and Actions in their fork before running it. Tracks with only file-based
+changes need no setup command.
 Codespaces and Docker use the existing goat-app `.devcontainer/devcontainer.json`; Docker requires
 a Dev Containers-compatible editor or CLI, not just Docker alone. The trainer does not create
 Codespaces on behalf of attendees.

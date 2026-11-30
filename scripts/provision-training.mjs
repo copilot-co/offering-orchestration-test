@@ -10,6 +10,7 @@ import { loadTrack, missingRequirements, trackIds, validateTrack } from "./goat.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENVIRONMENTS = ["codespaces", "docker", "fork"];
+const FILE_SCENARIO_TYPES = new Set(["assets", "overlay"]);
 
 export function parseRequest(issue) {
   if (issue.pull_request || issue.state !== "open" || !issue.title?.startsWith("Training request:")) {
@@ -53,9 +54,17 @@ export function writeTraining(app, request) {
   if (request.environment !== "fork" && !fs.existsSync(path.join(app, ".devcontainer", "devcontainer.json"))) {
     throw new Error("goat-app needs .devcontainer/devcontainer.json for Codespaces and Docker.");
   }
+  const fileScenarioSteps = manifest.scenario.filter((step) => FILE_SCENARIO_TYPES.has(step.type));
+  for (const step of fileScenarioSteps) {
+    fs.cpSync(path.join(dir, step.from), path.join(app, step.to ?? ""), { recursive: true });
+  }
 
   fs.mkdirSync(path.join(training, "tracks"), { recursive: true });
   fs.cpSync(dir, path.join(training, "tracks", request.track), { recursive: true });
+  const bundledTrackFile = path.join(training, "tracks", request.track, "track.json");
+  const bundledTrack = JSON.parse(fs.readFileSync(bundledTrackFile, "utf8"));
+  bundledTrack.scenario = bundledTrack.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));
+  fs.writeFileSync(bundledTrackFile, `${JSON.stringify(bundledTrack, null, 2)}\n`);
   fs.copyFileSync(path.join(ROOT, "tracks", "track.schema.json"), path.join(training, "tracks", "track.schema.json"));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", "index.json"), "utf8"));
   const selected = index.tracks.find((track) => track.id === request.track);
@@ -80,16 +89,18 @@ export function writeTraining(app, request) {
     fs.writeFileSync(file, text);
   }
 
-  const needsFork = request.environment !== "codespaces";
-  const scenarioInstructions = needsFork
-    ? `After forking this repository and cloning your fork, enable Issues and GitHub Actions in
-your fork's settings. Then run the following from the repository root. This creates the scenario
-in your fork, including any issues or pull requests:
+  const remainingScenarioSteps = manifest.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));
+  const scenarioInstructions = request.environment === "codespaces"
+    ? "Your trainer already applied the complete scenario to this repository. Do not run setup again."
+    : remainingScenarioSteps.length
+      ? `Any file-based scenario changes are already included in this repository.
+After forking and cloning, enable Issues and GitHub Actions in your fork's settings. Then run this
+command from the repository root to create the remaining issues or pull requests:
 
 \`\`\`bash
 node training/scripts/goat.mjs setup ${request.track}
 \`\`\``
-    : "Your trainer has already applied the scenario to this repository. Do not run setup again.";
+      : "The complete scenario is already included in this repository. Do not run setup again.";
   const environmentInstructions = request.environment === "codespaces"
     ? "Open this repository in your own Codespace. The dev container installs the app dependencies."
     : request.environment === "docker"
@@ -149,7 +160,7 @@ function writeReport(file, request, repositories, complete) {
     "These repositories are public. Anyone can view and fork them.",
     request.environment === "codespaces"
       ? "Assign one repository to each attendee and grant write access. Each attendee creates their own Codespace."
-      : "Attendees fork the shared repository and run the setup command in their own fork.",
+      : "Attendees should follow the start guide; run setup only if it includes a command for the track's remaining issues or pull requests.",
     "Repository names and links in this comment are visible to anyone who can read this issue.",
   ];
   fs.writeFileSync(file, `${lines.join("\n")}\n`);
@@ -170,6 +181,7 @@ export function provision(issue, options) {
     throw new Error("The request does not match the trainer's approved track, environment, and attendee count.");
   }
   const { manifest } = loadTrack(request.track);
+  const remainingScenarioSteps = manifest.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));
   const repositories = [];
   const total = request.environment === "codespaces" ? request.attendees : 1;
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "goat-training-"));
@@ -186,7 +198,7 @@ export function provision(issue, options) {
       run("git", ["clone", "--quiet", source, app]);
       run("git", ["switch", "--quiet", "-C", "main"], app);
       writeTraining(app, request);
-      run("git", ["add", "training"], app);
+      run("git", ["add", "-A"], app);
       run("git", ["commit", "--quiet", "-m", "Add training guides", "-m",
         "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"], app);
       run("git", ["remote", "remove", "origin"], app);
@@ -197,8 +209,8 @@ export function provision(issue, options) {
       console.log(`Created ${repo.url}`);
       run("git", ["remote", "add", "origin", `${repo.url}.git`], app);
       run("git", ["push", "--quiet", "--set-upstream", "origin", "main"], app);
-      if (request.environment === "codespaces") {
-        run("node", [path.join(ROOT, "scripts", "goat.mjs"), "setup", request.track, "--app", app]);
+      if (request.environment === "codespaces" && remainingScenarioSteps.length) {
+        run("node", [path.join(app, "training", "scripts", "goat.mjs"), "setup", request.track, "--app", app]);
       }
       repo.ready = true;
       writeReport(options.reportFile, request, repositories, false);

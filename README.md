@@ -14,6 +14,13 @@ The app lives in its own repository, [copilot-co/goat-app](https://github.com/co
 so it can be reused for other demos and courses. This repository holds the tracks, guides,
 scenarios, reference solutions, and the `goat.mjs` tool that applies them to your copy of goat-app.
 
+## For trainers
+
+Request private training repositories using the **Request a GOAT training environment** issue
+form. A trainer reviews the request and runs the **Provision training** workflow to approve it.
+See the [trainer provisioning guide](shared/docs/training-provisioning.md) for permissions,
+access, and attendee instructions.
+
 ## Tracks
 
 | Track | Starting scenario | Best for |

@@ -1,0 +1,40 @@
+name: Request a GOAT training environment
+description: Request private training repositories for a workshop.
+title: "Training request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public when the exercises repository is public. Do not include
+        attendee names, GitHub usernames, credentials, or other private information.
+        A trainer with write access must approve and run the provisioning workflow.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - broken-build
+        - customer-fire-drill
+        - launch-day
+        - ui-updating
+    validations:
+      required: true
+  - type: input
+    id: attendees
+    attributes:
+      label: Number of attendees
+      description: Enter a whole number from 1 to 100.
+      placeholder: "10"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Codespaces creates one repository per attendee. Fork and Docker create one shared repository to fork.
+      options:
+        - codespaces
+        - docker
+        - fork
+    validations:
+      required: true

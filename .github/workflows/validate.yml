@@ -27,7 +27,10 @@ jobs:
       - name: Check scripts
         run: |
           node --check scripts/goat.mjs
+          node --check scripts/provision-training.mjs
           find tracks -name '*.mjs' -not -path '*/node_modules/*' -print0 | xargs -0 -r -n1 node --check
+      - name: Test provisioning
+        run: node --test scripts/provision-training.test.mjs
       - name: No em dashes in authored files
         run: |
           if grep -rnIP '\x{2014}' . --exclude-dir=.git --exclude-dir=node_modules \

@@ -1,0 +1,102 @@
+name: Provision training
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Training request issue number to approve
+        required: true
+        type: string
+      track:
+        description: Confirm the requested track
+        required: true
+        type: choice
+        options: [broken-build, customer-fire-drill, launch-day, ui-updating]
+      environment:
+        description: Confirm the requested environment
+        required: true
+        type: choice
+        options: [codespaces, docker, fork]
+      attendees:
+        description: Confirm the number of attendees
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  request:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'Training request:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE_URL" --repo "$REPOSITORY" --body \
+            "A trainer with write access can review this request and approve it by running the **Provision training** workflow on the default branch with this issue number. Do not post attendee usernames or credentials here."
+
+  provision:
+    if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: training-request-${{ inputs.issue_number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read request
+        id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if [[ ! "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Issue number must be a positive integer." >&2
+            exit 1
+          fi
+          gh api "repos/$REPOSITORY/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/training-request.json"
+      - name: Create training repositories
+        id: provision
+        env:
+          GH_TOKEN: ${{ secrets.TRAINING_PROVISION_TOKEN }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          APPROVED_TRACK: ${{ inputs.track }}
+          APPROVED_ENVIRONMENT: ${{ inputs.environment }}
+          APPROVED_ATTENDEES: ${{ inputs.attendees }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          REPORT_FILE: ${{ runner.temp }}/training-report.md
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "Configure the TRAINING_PROVISION_TOKEN secret before provisioning." >&2
+            exit 1
+          fi
+          gh auth setup-git
+          git config --global user.name "goat-training"
+          git config --global user.email "goat-training@users.noreply.github.com"
+          node scripts/provision-training.mjs "$RUNNER_TEMP/training-request.json"
+      - name: Report result on request
+        if: always() && steps.request.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          REPOSITORY: ${{ github.repository }}
+          OUTCOME: ${{ steps.provision.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPORT_FILE: ${{ runner.temp }}/training-report.md
+        run: |
+          if [[ "$OUTCOME" == success && -f "$REPORT_FILE" ]]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body-file "$REPORT_FILE"
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body \
+              "Provisioning did not complete. Review the [workflow run]($RUN_URL) and its summary for any repositories already created before retrying."
+          fi

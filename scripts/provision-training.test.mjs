@@ -94,8 +94,6 @@ if (args[0] === "repo" && args[1] === "clone") {
   const dest = path.join(process.env.FAKE_REMOTE, repo + ".git");
   if (fs.existsSync(dest)) process.exit(1);
   execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", dest], { stdio: "inherit" });
-} else if (args[0] === "api" && args.includes("allow_forking=true")) {
-  console.log(JSON.stringify({ allow_forking: true }));
 } else if (args[0] === "pr" || args[0] === "issue") {
   console.log("https://github.com/acme/example/1");
 } else if (args[0] !== "label") {
@@ -143,9 +141,9 @@ test("creates one shared repository and sets up issues only in each fork", (t) =
   const f = fixture(t);
   const request = issue("customer-fire-drill", "fork", "3");
   const report = execute(f, request, { track: "customer-fire-drill", environment: "fork", attendees: "3" });
-  assert.match(report, /permission to fork/);
+  assert.match(report, /fork the shared repository/);
   let calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
-  assert.match(calls, /allow_forking=true/);
+  assert.match(calls, /\["repo","create","acme\/goat-training-31","--public"/);
   assert.doesNotMatch(calls, /\["issue","create"/);
   const fork = path.join(f.root, "fork");
   f.git("clone", "--quiet", path.join(f.remote, "goat-training-31.git"), fork);

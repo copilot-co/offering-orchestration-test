@@ -100,8 +100,8 @@ node training/scripts/goat.mjs setup ${request.track}
 
 ${environmentInstructions}
 
-The trainer must first grant you access. Codespaces attendees need write access to their assigned
-repository. Private forks also depend on the organization's fork policy.
+This repository is public. Codespaces attendees need write access to their assigned repository,
+which the trainer grants. Fork and Docker attendees can fork it without extra access.
 
 ## Set up
 
@@ -146,10 +146,10 @@ function writeReport(file, request, repositories, complete) {
       ? `- [${repo.name}](${repo.url}) ([start guide](${repo.url}/blob/main/training/README.md))`
       : `- [${repo.name}](${repo.url}) (setup incomplete)`),
     "",
-    "These repositories are private. The trainer must grant attendee access separately.",
+    "These repositories are public. Anyone can view and fork them.",
     request.environment === "codespaces"
       ? "Assign one repository to each attendee and grant write access. Each attendee creates their own Codespace."
-      : "Attendees need permission to fork the shared repository and must run the setup command in their own fork.",
+      : "Attendees fork the shared repository and run the setup command in their own fork.",
     "Repository names and links in this comment are visible to anyone who can read this issue.",
   ];
   fs.writeFileSync(file, `${lines.join("\n")}\n`);
@@ -190,15 +190,11 @@ export function provision(issue, options) {
       run("git", ["commit", "--quiet", "-m", "Add training guides", "-m",
         "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"], app);
       run("git", ["remote", "remove", "origin"], app);
-      run("gh", ["repo", "create", fullName, "--private", "--disable-wiki"]);
+      run("gh", ["repo", "create", fullName, "--public", "--disable-wiki"]);
       const repo = { name: fullName, url: `https://github.com/${fullName}`, ready: false };
       repositories.push(repo);
       writeReport(options.reportFile, request, repositories, false);
       console.log(`Created ${repo.url}`);
-      if (request.environment !== "codespaces") {
-        const settings = JSON.parse(run("gh", ["api", "--method", "PATCH", `repos/${fullName}`, "-F", "allow_forking=true"]));
-        if (!settings.allow_forking) throw new Error(`Private forking is not enabled for ${fullName}. Check organization policy.`);
-      }
       run("git", ["remote", "add", "origin", `${repo.url}.git`], app);
       run("git", ["push", "--quiet", "--set-upstream", "origin", "main"], app);
       if (request.environment === "codespaces") {

@@ -16,7 +16,7 @@ scenarios, reference solutions, and the `goat.mjs` tool that applies them to you
 
 ## For trainers
 
-Request private training repositories using the **Request a GOAT training environment** issue
+Request public training repositories using the **Request a GOAT training environment** issue
 form. The **Provision training** workflow runs automatically when the issue author has repository
 write access.
 See the [trainer provisioning guide](shared/docs/training-provisioning.md) for permissions,

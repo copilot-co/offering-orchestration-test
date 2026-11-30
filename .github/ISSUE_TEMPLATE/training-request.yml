@@ -1,5 +1,5 @@
 name: Request a GOAT training environment
-description: Request private training repositories for a workshop.
+description: Request public training repositories for a workshop.
 title: "Training request: "
 body:
   - type: markdown

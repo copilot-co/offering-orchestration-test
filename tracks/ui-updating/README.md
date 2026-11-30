@@ -31,7 +31,7 @@ This copies the board into `design/` in your goat-app copy and commits it to `ma
 
 | # | Exercise | You build |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | `ui-designer`, `frontend-developer` and `accessibility-reviewer`, five skills of your own and two copied from open source. One agent compared with three on how far the storefront is from the board. |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | `ui-designer`, `frontend-developer` and `accessibility-reviewer`, one skill of your own and one copied from open source. One agent compared with three on how far the storefront is from the board. |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Tokens, components and Playwright with `/fleet`, the product page and checkout with `/orchestrate`, and a "Storefront redesign" Project. |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | Design Review (agentic workflow with Playwright), `ui-review` (dynamic workflow) and a weekly UI drift Automation. |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | An access audit, a one-comment workflow, plan approval and an approval checkpoint before visual baselines change. |
@@ -69,9 +69,8 @@ If your goat-app copy differs, tell Copilot the real paths in the first prompt o
 | `scenario/design/` | The redesign board and its written description. Facilitator notes are in `scenario/README.md`. |
 | `solutions/exercise-N/` | Reference files, laid out like a goat-app checkout |
 
-The two copied skills, `frontend-design` and `web-design-guidelines`, live in
-[`shared/skills`](../../shared/skills) with their licenses. Catch-up for Exercise 1 copies them into
-`.github/skills/`.
+The copied skill, `web-design-guidelines`, lives in [`shared/skills`](../../shared/skills) with its
+license. Catch-up for Exercise 1 copies it into `.github/skills/`.
 
 ## Catch up
 

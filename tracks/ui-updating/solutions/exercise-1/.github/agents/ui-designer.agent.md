@@ -15,7 +15,7 @@ Inputs:
 
 How to work:
 1. Use the `design-image-to-code` skill to break the board into regions, components and states.
-2. Use the `design-system` skill to name every color, type, spacing and radius value as a token.
+2. Name every color, type, spacing and radius value with a token from that skill.
 3. When you compare the board with the running storefront or with `web/src`, cite the board
    region and the file and line for every difference.
 

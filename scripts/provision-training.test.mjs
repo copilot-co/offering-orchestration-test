@@ -50,9 +50,9 @@ test("prepares file scenarios, bundles working guide paths, and requires a dev c
   assert.match(start, /complete scenario is already included/);
   assert.doesNotMatch(start, /setup ui-updating/);
   const guide = fs.readFileSync(path.join(training, "tracks/ui-updating/exercises/01-approaches-to-agent-coordination.md"), "utf8");
-  assert.match(guide, /\$PWD\/training\/shared\/skills\/frontend-design/);
+  assert.match(guide, /\$PWD\/training\/shared\/skills\/web-design-guidelines/);
   assert.doesNotMatch(guide, /solutions branch|GOAT_EXERCISES/);
-  assert.ok(fs.existsSync(path.join(training, "shared/skills/frontend-design/SKILL.md")));
+  assert.ok(fs.existsSync(path.join(training, "shared/skills/web-design-guidelines/SKILL.md")));
   assert.ok(fs.existsSync(path.join(training, "tracks/ui-updating/solutions/exercise-1")));
   execFileSync("node", [path.join(training, "scripts/goat.mjs"), "validate"]);
 });

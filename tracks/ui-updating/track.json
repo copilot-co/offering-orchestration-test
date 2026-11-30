@@ -32,7 +32,7 @@
       "title": "Approaches to agent coordination",
       "guide": "exercises/01-approaches-to-agent-coordination.md",
       "solution": "solutions/exercise-1",
-      "sharedSkills": ["frontend-design", "web-design-guidelines"]
+      "sharedSkills": ["web-design-guidelines"]
     },
     { "n": 2, "title": "Coordinating multiple agents", "guide": "exercises/02-coordinating-multiple-agents.md", "solution": "solutions/exercise-2",
       "remove": ["web/src/components/PhoneCard.tsx", "web/src/components/PhoneCard.test.tsx"] },

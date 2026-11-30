@@ -30,7 +30,7 @@ create a Project in the GitHub Copilot app that keeps track of the redesign acro
 
 ## Starting state
 
-- Exercise 1 is on `main`: three agents in `.github/agents/` and seven skills in `.github/skills/`.
+- Exercise 1 is on `main`: three agents in `.github/agents/` and two skills in `.github/skills/`.
 - You have the list of differences from Exercise 1. Keep it open.
 - Pull the latest `main` before you start. `npm run check` passes.
 
@@ -52,13 +52,13 @@ one who proves it with tests.
    1. ui-ux-reviewer.agent.md: reviews web/ changes against design/goat-redesign-board.png and
       design/README.md for visual consistency (tokens only, no raw hex), responsiveness at 375,
       768 and 1280 px, and usability (one primary action, clear labels and errors, recoverable
-      loading and error states). Uses the design-system and responsive-design skills. Does not
-      edit files. Returns a table: severity, where, what differs from the board, suggested fix.
+      loading and error states). Uses the design-image-to-code and web-design-guidelines
+      skills. Does not edit files. Returns a table: severity, where, what differs from the board, suggested fix.
    2. frontend-test-engineer.agent.md: writes Vitest and Testing Library tests in
-      web/src/**/*.test.tsx and Playwright specs in e2e/*.spec.ts, following the
-      component-testing skill. Covers every state on the board, uses keyboard interaction, uses
-      integer cents with one quantity 2 case. Never changes components to make a test pass. Never
-      runs --update-snapshots without a person approving it.
+      web/src/**/*.test.tsx and Playwright specs in e2e/*.spec.ts. Queries by role and label,
+      never adds React tests to tests/. Covers every state on the board, uses keyboard
+      interaction, uses integer cents with one quantity 2 case. Never changes components to make
+      a test pass. Never runs --update-snapshots without a person approving it.
    Use tools ["read", "search", "execute", "web"] for the reviewer and
    ["read", "search", "execute", "edit"] for the test engineer. Exercise 4 narrows them.
    ```

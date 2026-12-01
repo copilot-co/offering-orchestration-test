@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { trackIds } from "./goat.mjs";
 import { parseRequest, writeTraining } from "./provision-training.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,6 +34,19 @@ test("validates the public issue form without accepting duplicate or invalid val
   assert.throws(() => parseRequest(issue("../../bad")), /valid track/);
   assert.throws(() => parseRequest({ ...issue(), body: `${issue().body}\n### Track\n\nlaunch-day\n` }), /Duplicate/);
   assert.throws(() => parseRequest({ ...issue(), state: "closed" }), /open training request/);
+});
+
+test("includes the failed pull request guidance only for broken-build", (t) => {
+  for (const track of trackIds()) {
+    const app = temporary(t);
+    writeTraining(app, { track, environment: "fork" });
+    const start = fs.readFileSync(path.join(app, "training", "README.md"), "utf8");
+    if (track === "broken-build") {
+      assert.match(start, /For the broken-build track, the scenario pull request is expected\s+to fail its build; use its actual number instead of 42\./);
+    } else {
+      assert.doesNotMatch(start, /For the broken-build track/);
+    }
+  }
 });
 
 test("prepares file scenarios, bundles working guide paths, and requires a dev container for Docker", (t) => {

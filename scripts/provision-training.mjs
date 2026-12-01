@@ -123,8 +123,8 @@ Check that Node.js 20 or later, Git, GitHub CLI, and Copilot CLI are available. 
 ${scenarioInstructions}
 
 Run \`npm ci\` if your environment has not already installed dependencies, then run
-\`npm run check\` on \`main\`. For the broken-build track, the scenario pull request is expected
-to fail its build; use its actual number instead of 42.
+\`npm run check\` on \`main\`.${request.track === "broken-build" ? ` For the broken-build track, the scenario pull request is expected
+to fail its build; use its actual number instead of 42.` : ""}
 
 ## Exercises
 

@@ -52,7 +52,7 @@ that any agent can load. You will create both.
 | `.github/skills/redact-customer-data/SKILL.md` | What to remove from tickets, and how |
 | `.github/skills/incident-brief/SKILL.md` | The assignment template and incident brief format |
 
-1. Start a Copilot session on `main` in your goat-app copy (Copilot app or `copilot` in a terminal).
+1. Start a Copilot session on `main` in your goat-app copy (Copilot app, Copilot CLI, or preferred IDE).
 2. Create the redaction skill first. Paste this prompt:
 
    ```text
@@ -126,8 +126,7 @@ that any agent can load. You will create both.
 
 6. Review the files. The `tools` lists are broader than these agents need. That is on purpose:
    you will audit and trim them in Exercise 4.
-7. Reload so Copilot sees the new files (restart the CLI, or start a new app session). Run `/agent`
-   and confirm all four agents appear. Run `/skills` and confirm both skills are listed.
+7. Run `/agent` and confirm all four agents appear. Run `/skills` and confirm both skills are listed. If you don't see them, reload so Copilot sees the new files (restart the CLI, or start a new app session).
 8. Commit the files to `main` and push:
 
    ```bash

@@ -52,7 +52,7 @@ create three agents.
 
 ### Write your own skill
 
-1. Start a Copilot session on `main` in your goat-app copy (Copilot app or `copilot` in a terminal).
+1. Start a Copilot session on `main` in your goat-app copy (Copilot app, Copilot CLI, or preferred IDE).
 2. Create the skill that turns an image into a plan. Paste this prompt:
 
    ```text
@@ -139,8 +139,7 @@ exists, and the exercises repository has a reviewed copy in
 7. Review the files. The `tools` lists are broader than these agents need. The designer, for
    example, has `edit` and `execute`. That is on purpose: you will audit and trim them in
    Exercise 4.
-8. Reload so Copilot sees the new files (restart the CLI, or start a new app session). Run `/agent`
-   and confirm all three agents appear. Run `/skills` and confirm both skills are listed.
+8. Run `/agent` and confirm all three agents appear. Run `/skills` and confirm both skills are listed. If you don't see them, reload so Copilot sees the new files (restart the CLI, or start a new app session).
 9. Commit the files to `main` and push:
 
    ```bash

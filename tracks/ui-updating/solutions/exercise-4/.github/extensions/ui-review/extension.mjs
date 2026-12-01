@@ -149,7 +149,7 @@ const uiReview = defineWorkflow({
     const [a11y, uiux] = await ctx.parallel([
       () =>
         ctx.agent(
-          `Review this change for accessibility against WCAG 2.2 AA with the accessibility-audit ` +
+          `Review this change for accessibility against WCAG 2.2 AA with the web-design-guidelines ` +
             `skill: semantic HTML, labels, keyboard use, focus, ARIA, contrast from the tokens, ` +
             `44px targets. Put the WCAG criterion in "where" or "finding".\n\n${shared}`,
           { label: "accessibility-reviewer", agent: "accessibility-reviewer", schema: findingsSchema },

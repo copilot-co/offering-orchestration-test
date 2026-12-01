@@ -1,15 +1,14 @@
 # Third-party skills
 
-Two skills in this folder were written by other teams and copied here as is. They show a common
+The skill in this folder was written by another team and copied here as is. It shows a common
 practice: you do not have to write every skill yourself. Find a published skill that fits, copy it
 into `.github/skills/`, keep its license and attribution, and pin the version you reviewed.
 
 The files are unchanged. Do not edit them here. If you want different behavior, write your own
-skill that builds on them, as the UI track does with `design-image-to-code`.
+skill that builds on it, as the UI track does with `design-image-to-code`.
 
 | Skill | Source | Pinned commit | License |
 |---|---|---|---|
-| `frontend-design` | [anthropics/skills, `skills/frontend-design`](https://github.com/anthropics/skills/tree/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design) | `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f` | Apache License 2.0, see `frontend-design/LICENSE.txt` |
 | `web-design-guidelines` | [vercel-labs/agent-skills, `skills/web-design-guidelines`](https://github.com/vercel-labs/agent-skills/tree/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7/skills/web-design-guidelines) | `53b6e3ddf96b3fa83af97b1783ed805b582ad3a7` | MIT, see `web-design-guidelines/LICENSE` |
 
 `web-design-guidelines/references/command.md` is a snapshot of
@@ -24,8 +23,6 @@ shasum -a 256 shared/skills/web-design-guidelines/references/command.md
 
 ## Notices
 
-- `frontend-design`: Copyright Anthropic, PBC. Licensed under the Apache License, Version 2.0.
-  Distributed here without modification.
 - `web-design-guidelines`: Copyright (c) 2025 Vercel Labs. Licensed under the MIT License.
   Distributed here without modification.
 
@@ -39,7 +36,7 @@ shasum -a 256 shared/skills/web-design-guidelines/references/command.md
 ## How a track installs them
 
 A track lists shared skills per exercise in its `track.json`, for example
-`{ "n": 1, ..., "sharedSkills": ["frontend-design", "web-design-guidelines"] }`. The Exercise 1
+`{ "n": 1, ..., "sharedSkills": ["web-design-guidelines"] }`. The Exercise 1
 guide shows how to copy them by hand. `goat.mjs catch-up <track> <n>` copies every shared skill
 listed for exercises 1 to n into `.github/skills/<name>/` in the learner's goat-app copy, with
 their license files.

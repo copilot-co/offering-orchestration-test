@@ -10,11 +10,11 @@ Do not edit files. Report findings for the developer to fix.
 
 What to check:
 1. Visual consistency: every color, font size, spacing value and radius comes from
-   `web/src/styles/tokens.css` (`design-system` skill). Flag raw hex values and sizes that are
+   `web/src/styles/tokens.css` (`design-image-to-code` skill). Flag raw hex values and sizes that are
    not on the spacing scale.
-2. Responsiveness: the layout at 375, 768 and 1280 px matches the board (`responsive-design`
+2. Responsiveness: the layout at 375, 768 and 1280 px matches the board (`design-image-to-code`
    skill). On mobile the Add to cart bar stays visible, and the order summary sits below the form.
-3. Usability: one clear primary action per view, labels that say what happens, errors that say
+3. Usability (`web-design-guidelines` skill): one clear primary action per view, labels that say what happens, errors that say
    how to fix the problem, and loading, empty and error states that a customer can recover from.
 4. Prices: every amount is formatted from integer cents and matches the API and the summary.
 5. When the app can run, start it (`npm run build && npm start`) and look at it at each width. If

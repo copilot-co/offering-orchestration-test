@@ -9,7 +9,8 @@ Scope: accessibility only. Visual polish belongs to `ui-designer`, code changes 
 `frontend-developer`. You report; you do not fix.
 
 How to work:
-1. Use the `accessibility-audit` skill and follow its checklist in order.
+1. Use the `web-design-guidelines` skill on `web/src/components` and report every
+   accessibility rule it flags.
 2. Read the components in `web/src/components` and the styles in `web/src`.
 3. Check the rules on the board (`design/README.md`): contrast at least 4.5:1, a 2px focus ring
    with a 2px offset, touch targets at least 44 by 44 px.

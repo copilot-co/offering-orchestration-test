@@ -25,6 +25,7 @@ read only and redacted, and keep a person in charge of when work starts and what
 | 4A Audit an agent's access | List what a custom agent can read, write, and run, then remove what it doesn't need. | Trim the Exercise 1 agents, deny writes to `data/`, make redaction required, and record an audit. |
 | 4B Lock down a workflow | Limit your workflow to one safe output and confirm it can't do more. | Reduce Issue Triage to `add-labels` from an allowed list and prove it with staged mode and the lock file. |
 | 4C Add a review checkpoint | Require plan approval before any agent session starts work. | Use plan mode for the fix, and an approval checkpoint in `incident-triage`. |
+| 4D Make the deployment supportable | Define the ownership and operating evidence before scaling. | Record the allowed target, invocation contract, usage, and failure handling. |
 
 ## Starting state
 
@@ -222,12 +223,36 @@ Then run it twice with your tracking issue number:
 
 Reference: [`solutions/exercise-4/.github/extensions/incident-triage/extension.mjs`](../solutions/exercise-4/.github/extensions/incident-triage/extension.mjs).
 
+## 4D: Make the deployment supportable
+
+The current exercise runs against one GOAT repository. Do not add central dispatch or
+cross-repository infrastructure. Read [Choosing an agentic workflow orchestration
+model](../../../shared/docs/workflow-orchestration.md) and update
+`docs/workflow-deployment-decision.md`:
+
+- Set the allowed repository, events, refs, and workflow versions explicitly. State how caller
+  inputs are validated and which credentials are needed; never put credential values or customer
+  information in the file.
+- Name who maintains the workflow and configuration, reviews policy changes, and can pause runs.
+- Record which run metadata you would inspect: workflow version, repository, actor, ref, trigger,
+  timestamps, duration, outcome, errors, and AI credit usage where available. Keep ticket details
+  and personal information out of operational logs.
+- Record the expected schedule and concurrency. Measure usage in a pilot before setting a budget;
+  name who reviews alerts and approves exceptions.
+- Describe what happens on failure, partial completion, or a duplicate invocation. Verify one
+  successful run and one rejected input or disabled-output case. For any future cross-repository
+  model, test that an unauthorized repository, event, or ref is rejected.
+
+For any future cross-repository version, write the exact repository allowlist and input and
+credential contract before proposing a wrapper or central service.
+
 ## You should now have
 
 - [ ] Trimmed agents, a required redaction step, and `docs/agent-access-audit.md` on `main`
 - [ ] `issue-triage` limited to `add-labels`, with the allowed list in the lock file config
 - [ ] `incident-triage` with an allowlist, a fix proposal, a dry-run default, and an approval
       checkpoint
+- [ ] `docs/workflow-deployment-decision.md` names the allowed target, invocation contract, owner, run evidence, usage limit, and failure handling
 - [ ] A habit: start sessions that change billing in plan mode, and deny writes to `data/`
 - [ ] The bug still on `main`, now with guarded systems watching it
 

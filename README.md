@@ -69,6 +69,8 @@ applies your track's scenario.
 | `tracks/<track>/` | `track.json`, the track README, five guides, the scenario, and reference solutions |
 | `shared/exercises/00-setup.md` | Setup for every track |
 | `shared/docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
+| `shared/docs/workflow-orchestration.md` | How to choose and govern an agentic workflow deployment model |
+| `shared/docs/workflow-deployment-decision.md` | The deployment and operations worksheet for Exercises 3 to 5 |
 | `shared/skills/` | Third-party skills copied with their licenses. See `THIRD_PARTY.md`. |
 | `scripts/goat.mjs` | `list`, `validate`, `setup`, `catch-up` and `fix` |
 | `scripts/catch-up.sh`, `scripts/open-pr-42.sh` | Short wrappers around `goat.mjs` |

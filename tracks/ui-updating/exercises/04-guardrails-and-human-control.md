@@ -25,6 +25,7 @@ charge of when work starts, what gets posted, and which screenshots become the n
 | 4A Audit an agent's access | List what a custom agent can read, write, and run, then remove what it doesn't need. | Make the designer read-only, limit the test engineer to test commands, and record an audit. |
 | 4B Lock down a workflow | Limit your workflow to one safe output and confirm it can't do more. | Reduce Design Review to one comment and prove it with staged mode and the lock file. |
 | 4C Add a review checkpoint | Require plan approval before any agent session starts work. | Use plan mode for sessions, and approval checkpoints in `ui-review` for comments and visual baselines. |
+| 4D Make the deployment supportable | Define the ownership and operating evidence before scaling. | Record the allowed target, invocation contract, usage, and failure handling. |
 
 ## Starting state
 
@@ -206,6 +207,27 @@ screenshots and compare them with the board before they become the baseline.
 
 Reference: [`solutions/exercise-4/.github/extensions/ui-review/extension.mjs`](../solutions/exercise-4/.github/extensions/ui-review/extension.mjs).
 
+## 4D: Make the deployment supportable
+
+The current exercise runs against one GOAT repository. Do not add central dispatch or
+cross-repository infrastructure. Read [Choosing an agentic workflow orchestration
+model](../../../shared/docs/workflow-orchestration.md) and update
+`docs/workflow-deployment-decision.md`:
+
+- Set the allowed repository, events, refs, and workflow versions explicitly. State how caller
+  inputs are validated and which credentials are needed; never put credential values in the file.
+- Name who maintains the workflow and configuration, reviews policy changes, and can pause runs.
+- Record which run metadata you would inspect: workflow version, repository, actor, ref, trigger,
+  timestamps, duration, outcome, errors, and AI credit usage where available.
+- Record the expected schedule and concurrency. Measure usage in a pilot before setting a budget;
+  name who reviews alerts and approves exceptions.
+- Describe what happens on failure, partial completion, or a duplicate invocation. Verify one
+  successful run and one rejected input or disabled-output case. For any future cross-repository
+  model, test that an unauthorized repository, event, or ref is rejected.
+
+For any future cross-repository version, write the exact repository allowlist and input and
+credential contract before proposing a wrapper or central service.
+
 ## You should now have
 
 - [ ] Trimmed agents and `docs/agent-access-audit.md` on `main`; `ui-designer` with only read and
@@ -213,6 +235,7 @@ Reference: [`solutions/exercise-4/.github/extensions/ui-review/extension.mjs`](.
 - [ ] `design-review` limited to one comment, with `{"add_comment":{"max":1}}` in the lock file
 - [ ] `ui-review` with an allowlist, a dry-run default, a comment checkpoint, and a baseline
       checkpoint
+- [ ] `docs/workflow-deployment-decision.md` names the allowed target, invocation contract, owner, run evidence, usage limit, and failure handling
 - [ ] A habit: start sessions that change code in plan mode
 - [ ] The practice pull request still open, now with guarded systems watching it
 

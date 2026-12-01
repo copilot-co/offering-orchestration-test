@@ -12,7 +12,7 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
 > | In this guide | In a provisioned repo |
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
+> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/shared/docs/<file>` |
 > | `$GOAT_EXERCISES/tracks/ui-updating/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
 > 
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
@@ -42,11 +42,17 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:
 
    ```text
-   Fill in docs/AGENT-SYSTEM.md for this repository. Read .github/agents, .github/skills,
+   Fill in docs/AGENT-SYSTEM.md for this repository. Read
+   docs/workflow-deployment-decision.md and
+   training/shared/docs/workflow-orchestration.md (or the matching files under $GOAT_EXERCISES/shared/docs),
+   .github/agents, .github/skills,
    .github/workflows/design-review.md, .github/extensions/ui-review/extension.mjs,
    automations/, design/README.md and docs/agent-access-audit.md. For each role, name the agent
    or workflow, its scope, who it hands off to, and its definition of done. Explain why each part
-   uses one agent or several. Include who approves visual baselines. Leave the Owner row for me.
+   uses one agent or several. Include who approves visual baselines. Carry the deployment model,
+   target restrictions, invocation contract, observability, usage budget, and failure handling
+   into the template. Do not invent a budget if usage has not been measured. Leave the Owner row
+   for me.
    ```
 
 3. Fill in the owner yourself. The owner is a person, not an agent.
@@ -151,6 +157,7 @@ flowchart LR
 ## You should now have
 
 - [ ] `docs/AGENT-SYSTEM.md` filled in, with a named owner
+- [ ] `docs/workflow-deployment-decision.md` records the repository-local choice and its operating limits
 - [ ] The practice pull request with a Design Review comment, a `ui-review` comment, a fix made
       under an approved plan, approved Linux baselines, and a green CI run
 - [ ] The "Storefront redesign" Project showing the work as done

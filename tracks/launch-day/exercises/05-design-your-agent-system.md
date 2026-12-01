@@ -13,7 +13,7 @@ with a person approving every step.
 > | In this guide | In a provisioned repo |
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
+> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/shared/docs/<file>` |
 > | `$GOAT_EXERCISES/tracks/launch-day/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
 > 
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
@@ -44,12 +44,17 @@ with a person approving every step.
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:
 
    ```text
-   Fill in docs/AGENT-SYSTEM.md for this repository. Read docs/launch/x2-launch-brief.md,
+   Fill in docs/AGENT-SYSTEM.md for this repository. Read
+   docs/workflow-deployment-decision.md and
+   training/shared/docs/workflow-orchestration.md (or the matching files under $GOAT_EXERCISES/shared/docs),
+   docs/launch/x2-launch-brief.md,
    .github/agents, .github/skills, .github/workflows/launch-check.md,
    .github/extensions/launch-readiness/extension.mjs, automations/, and
    docs/agent-access-audit.md. For each role, name the agent, workflow, or person, its scope, who
    it hands off to, and its definition of done. Explain why each part uses one agent or several.
-   Leave the Owner row for me.
+   Carry the deployment model, target restrictions, invocation contract, observability, usage
+   budget, and failure handling into the template. Do not invent a budget if usage has not been
+   measured. Leave the Owner row for me.
    ```
 
 3. Fill in the owner yourself. The owner is a person, not an agent.
@@ -136,6 +141,7 @@ flowchart LR
 ## You should now have
 
 - [ ] `docs/AGENT-SYSTEM.md` filled in, with a named owner
+- [ ] `docs/workflow-deployment-decision.md` records the repository-local choice and its operating limits
 - [ ] AC7 on `main`, built under an approved plan, with `tests/launch-limit.test.ts`
 - [ ] `docs/launch/readiness-report.md` on `main`, all green, merged after approval at the
       checkpoint

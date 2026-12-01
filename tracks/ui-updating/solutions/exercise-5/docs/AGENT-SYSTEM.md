@@ -15,6 +15,23 @@ many agents to run.
 - **Output format**: one comment per review: Design Review with Matches the board, Differences
   and Accessibility; `ui-review` with a table of severity, area, where, finding and fix.
 
+## Deployment model
+
+- **GitHub AW model**: Repository-local for PR review.
+- **Other mechanisms and locations**: `ui-review` is a session dynamic workflow; the Automation
+  is configured for this repository.
+- **Owner and location**: GOAT design system lead; AW definitions live in the goat-app repository.
+  The dynamic extension runs in a Copilot session, and the Automation is configured for this
+  repository.
+- **Allowed repositories, events, refs, and workflow versions**: One goat-app repository.
+  Design Review targets pull requests that change `web/`; deep review accepts a PR number; the
+  Automation checks this repository's storefront.
+- **Input and credential contract**: Use the board, design tokens, PR number, head SHA, and browser
+  results. Keep GitHub and Copilot credentials in their configured secret or account stores.
+- **Why this is the simplest model that meets the need**: The storefront and design board are in
+  one repository. Consider central reuse only when multiple repositories share this review and
+  can provide its reviewed input and credential contract.
+
 ## Roles + handoffs
 
 | Role | Agent, workflow, or person | Scope | Hands off to | Definition of done |
@@ -41,8 +58,16 @@ test), so it stays with one session.
 | Access (read, write, run) | `ui-designer` and `ui-ux-reviewer`: read and search only. `accessibility-reviewer`: read, search, execute. `frontend-developer`: edits `web/src`. `frontend-test-engineer`: edits test files, runs test commands only. Design Review: read permissions, one `add-comment`. `ui-review`: six allowlisted commands. |
 | Acceptance checks | `npm run check` passes in CI. The Storefront smoke job passes on mobile, tablet and desktop. Contrast at least 4.5:1, focus ring visible, targets at least 44px. Prices formatted from integer cents. |
 | Limits | Design Review: 1 comment, 15 minute timeout, network limited to defaults, playwright and node. `ui-review`: dry run by default. Automation: one issue per week. |
+| Observability (run identity, outcome, duration, errors, usage) | Review Actions and session history for workflow, repository, actor, PR commit, trigger, result, duration, errors, and credit usage where available. |
 | Escalation | A difference that needs a new token or a board change goes to the design system owner instead of a fix. |
 | Owner (reviews results, can pause runs) | GOAT design system lead. Approves plans and visual baselines, can disable `design-review` (`gh aw disable design-review`), and can pause the Automation. |
+
+## Cost + capacity
+
+- **Expected frequency and concurrency**: PR events, on-demand deep reviews, and one weekly drift report.
+- **Per-run or periodic budget, based on observed usage**: Set after measuring a pilot; no baseline is assumed.
+- **Alert and exception approver**: GOAT design system lead.
+- **Failure, partial-run, and retry handling**: Do not post when the browser or evidence collection fails. Review existing comments and run history before retrying.
 
 ## Execution approach
 

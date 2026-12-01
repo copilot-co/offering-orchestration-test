@@ -171,6 +171,28 @@ Discussion: which parts of `ui-review` can never surprise you? (Collect, Merge a
 plain code.) Which parts can? (The two reviewers.) Compare with Exercise 1C, where the main agent
 decided how to combine the reviews.
 
+## Choose where the workflow runs
+
+These exercises use one GOAT repository, so Design Review belongs in that repository. Read
+[Choosing an agentic workflow orchestration
+model](../../../shared/docs/workflow-orchestration.md). Compare a repository-local AW with a
+central reusable AW, a client or central wrapper, event-driven routing, and scheduled central
+orchestration. The other models are options for different needs, not extra infrastructure to build
+in this exercise.
+
+Copy the worksheet into `docs/` in your goat-app copy, then fill it in for Design Review,
+`ui-review`, and the Automation:
+
+```bash
+mkdir -p docs
+cp "$GOAT_EXERCISES/shared/docs/workflow-deployment-decision.md" docs/
+```
+
+In a provisioned repo, use `training/shared/docs/workflow-deployment-decision.md` as the source.
+For the AW, explain why repository-local is the smallest fit here and what would have to change
+before central reuse is worthwhile. Note what run history you would need to investigate a failure
+and how you would measure usage before setting a budget. Do not put credentials in the file.
+
 ## 3C: Create a Copilot Automation
 
 An Automation is configured where Copilot runs, not in a file. You choose a trigger, the tools
@@ -205,6 +227,7 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 - [ ] `.github/extensions/ui-review/extension.mjs` on `main` and a `ui-review` comment on the
       practice pull request
 - [ ] A weekly Automation, with its spec committed under `automations/`, and one drift report issue
+- [ ] `docs/workflow-deployment-decision.md` records the model, ownership, invocation, and operational evidence
 - [ ] The practice pull request still open, with the contrast problem not fixed yet
 
 ## Catch up

@@ -141,6 +141,28 @@ flowchart LR
 Discussion: which parts of `ci-triage` can never surprise you? (Collect and Publish are plain
 code.) Which parts can? (The three agents.) That split is what makes it "dynamic".
 
+## Choose where the workflow runs
+
+These exercises use one GOAT repository, so the CI Doctor AW belongs in that repository. Read
+[Choosing an agentic workflow orchestration
+model](../../../shared/docs/workflow-orchestration.md). Compare a repository-local AW with a
+central reusable AW, a client or central wrapper, event-driven routing, and scheduled central
+orchestration. The other models are options for different needs, not extra infrastructure to build
+in this exercise.
+
+Copy the worksheet into `docs/` in your goat-app copy, then fill it in for CI Doctor, `ci-triage`,
+and the Automation:
+
+```bash
+mkdir -p docs
+cp "$GOAT_EXERCISES/shared/docs/workflow-deployment-decision.md" docs/
+```
+
+In a provisioned repo, use `training/shared/docs/workflow-deployment-decision.md` as the source.
+For the AW, explain why repository-local is the smallest fit here and what would have to change
+before central reuse is worthwhile. Note what run history you would need to investigate a failure
+and how you would measure usage before setting a budget. Do not put credentials in the file.
+
 ## 3C: Create a Copilot Automation
 
 An Automation is configured where Copilot runs, not in a file. You choose a trigger, the tools
@@ -173,6 +195,7 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 - [ ] A CI Doctor comment on PR #42
 - [ ] `.github/extensions/ci-triage/extension.mjs` on `main` and a `ci-triage` comment on PR #42
 - [ ] An hourly Automation, with its spec committed under `automations/`
+- [ ] `docs/workflow-deployment-decision.md` records the model, ownership, invocation, and operational evidence
 - [ ] PR #42 still failing. Three systems now explain it the same way.
 
 ## Catch up

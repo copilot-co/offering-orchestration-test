@@ -8,14 +8,20 @@ puts guardrails around it, and then fixes it with a person approving the plan.
 
 ## Setup
 
-Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md) and choose this track:
+Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md) and choose this track. For its
+scenario setup step, run this command once:
 
 ```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" setup broken-build
+SCENARIO_BRANCH="scenario/pr-42-checkout-refactor"
+node "$GOAT_EXERCISES/scripts/goat.mjs" setup broken-build --branch "$SCENARIO_BRANCH"
 ```
 
-This creates the `scenario/pr-42-checkout-refactor` branch in your goat-app copy and opens the pull
-request. GitHub may give it a different number. The guides call it PR #42.
+This creates the branch in your goat-app copy and opens the pull request. GitHub may give it a
+different number. The guides call it PR #42.
+
+If you need to run setup again, switch to `main` in your goat-app copy and choose an unused
+`SCENARIO_BRANCH`, such as `scenario/checkout-refactor-retry`. Run the same setup command with
+that value. You do not need to edit or push the script.
 
 ## Exercises
 

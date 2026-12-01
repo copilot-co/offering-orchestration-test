@@ -93,13 +93,17 @@ The example is shortened. A real manifest lists all five exercises.
 ```bash
 node scripts/goat.mjs list                                  # tracks and summaries
 node scripts/goat.mjs validate [track]                      # schema, paths, index.json
-node scripts/goat.mjs setup <track> [--local] [--app path]  # apply the scenario
+node scripts/goat.mjs setup <track> [--local] [--app path] [--branch name]  # apply the scenario
 node scripts/goat.mjs catch-up <track> <n> [--app path]     # copy solutions 1 to n and shared skills
 node scripts/goat.mjs fix <track> [--app path]              # apply the reference repair
 ```
 
 `--skip-requires` lets maintainers validate a track before goat-app has a capability in
 `goatApp.requires`. Learners should not need it.
+
+For tracks that open a pull request, `--branch <name>` overrides the manifest's scenario branch.
+To repeat setup, start from `main` and pass an unused branch name without editing the manifest
+or script.
 
 ## Provisioning order for the bootstrap
 

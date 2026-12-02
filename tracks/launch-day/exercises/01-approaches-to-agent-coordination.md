@@ -4,8 +4,7 @@
 
 GOAT is launching the GOAT X2 phone and the GOAT eSIM Unlimited plan. Nothing is broken. The
 question is whether the app is ready. In this exercise you build a small team of specialist agents,
-ask one agent "are we ready to launch the X2?", ask the team the same question, and compare the
-two answers.
+use one agent to find a critical launch risk, then orchestrate a dependency-aware go/no-go review.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -24,8 +23,8 @@ two answers.
 | Part | Slide text | You will |
 |---|---|---|
 | 1A Build Your Agent Team | Create and configure specialized agents. | Add api, backend, and ui specialists, a launch coordinator, and a shared skill. |
-| 1B Run the single-agent approach | Ask Copilot to review the application across the three areas. | Ask one agent for a gap list per area. |
-| 1C Run the multi-agent approach | Delegate the independent investigations to multiple agents. | Have the coordinator delegate the same three areas in parallel. |
+| 1B Triage launch readiness | Find one likely critical-path gap and what would change the launch decision. | Leave a bounded, evidence-backed lead. |
+| 1C Orchestrate a go/no-go review | Split criteria by owner, map dependencies, and verify the critical path. | Produce a defensible launch decision and ordered next actions. |
 
 ## Starting state
 
@@ -115,60 +114,70 @@ that any agent can load. You will create both.
 Use one agent with no custom role. Start a **new** session on `main` (no agent selected) and paste:
 
 ```text
-Are we ready to launch the GOAT X2? Read docs/launch/x2-launch-brief.md and review the
-application across three areas:
-1. API: the endpoints and docs the brief needs.
-2. Backend: catalog, inventory, plans, orders, and billing in src/, and their tests.
-3. Storefront: the launch page, copy, and API calls in web/.
+Triage launch readiness for the GOAT X2. Read docs/launch/x2-launch-brief.md and identify the
+single most consequential acceptance-criteria gap or risk to the launch decision. Cite the
+criterion and evidence (file and line or command). Do not produce a complete gap list for every
+area yet.
 Read only. Do not edit code, push, comment, or merge.
-Return one gap list per area: each acceptance criterion with status, evidence (file and line),
-and the smallest next change. End with a verdict.
+Return the risk, its likely owner, what it depends on, what evidence is missing, and the next
+question a launch review must answer.
 ```
 
-While it runs, note how long it takes and how much of its context goes to each area.
 Save the answer as `notes/1b-single-agent.md`. The `notes/` folder is in `.gitignore`, so your notes
 stay local.
 
-## 1C: Run the multi-agent approach
+## 1C: Orchestrate a go/no-go review
 
-Now delegate the same three reviews. Start a **new** session and pick the coordinator.
+Do not ask the team to recreate three unrelated gap lists. Start a **new** session and pick the
+coordinator. First request a plan only:
 
 - Copilot CLI: run `/agent`, choose `launch-coordinator`, then paste the prompt below. Or run
   `copilot --agent launch-coordinator` and paste it.
 - Copilot app: start a session and select the `launch-coordinator` agent, then paste the prompt.
 
 ```text
-Are we ready to launch the GOAT X2? Delegate the api, backend, and ui reviews to the specialist
-agents at the same time, then combine their gap lists into one launch readiness report.
+Use notes/1b-single-agent.md as a lead, not as verified truth. Do not start subagents yet.
+Propose a launch review plan. Assign criteria to the api, backend, and ui specialists using the
+Owner column in docs/launch/x2-launch-brief.md. For each assignment give its goal, exact inputs,
+read-only boundaries, output, and success check. Mark independent work that can run in parallel
+and dependencies that require a later check. Require every acceptance criterion to appear exactly
+once in the final report. Wait for my approval before delegating.
 ```
 
-Watch the subagents start. Each one gets its own brief and its own context window.
-Save the answer as `notes/1c-multi-agent.md`.
+Review the plan and make the dependency chain explicit. For example, a storefront requirement that
+calls an endpoint must be checked against the API contract and route implementation; a SKU must be
+checked against both the catalog and inventory behavior. Do not assume all criteria are independent
+just because different specialists own them. Save the revised plan as `notes/1c-delegation-plan.md`,
+then ask the coordinator to execute it.
 
-## Compare the two runs
+When the reports arrive, identify the dependency most likely to change the launch decision. Ask
+only the relevant specialist or specialists to verify that link with source evidence. Do not rerun
+all area reviews. If the dependency is already proven, explain why a follow-up is unnecessary.
+Have the coordinator produce a go/no-go report with one row per criterion: owner, status, evidence,
+dependency, smallest next action, and whether it is verified. Include the critical path and any
+criteria that remain unverified. Save the result as `notes/1c-multi-agent.md`.
 
-Fill in this table. There is no single right answer; the point is to choose the smallest effective
-system.
+## Review the orchestration
 
-| Question | Single agent (1B) | Multi agent (1C) |
+Use the notes to assess the decision and the team's use of dependencies.
+
+| Question | Finding |
 |---|---|---|
-| Did it give a separate gap list for api, backend, and ui? | | |
-| Did it see that a new SKU needs a row in the inventory table, or `reserve` rejects every order? | | |
-| Did it see that `isCompatible` has no eSIM rule yet? | | |
-| Did it warn that `tests/catalog.test.ts` counts the plans and will fail? | | |
-| Did it see that the storefront needs `GET /api/launch/x2`, which does not exist yet? | | |
-| Did it list the launch week purchase limit (AC7)? | | |
-| Time to answer | | |
-| Anything a human had to correct? | | |
+| Does each acceptance criterion appear exactly once, with evidence and an owner? | |
+| Which criteria are connected by a dependency, and was the critical path verified? | |
+| Did the targeted follow-up resolve a launch-critical uncertainty? Cite the evidence. | |
+| What work did the plan avoid repeating? Was the follow-up worth its cost? | |
+| What is the go/no-go verdict, and which criteria remain unverified? | |
 
-Discussion: this launch spans three areas that read different files. Many teams find the team
-gives more complete gap lists here, because each specialist reads its own area in full. Notice
-also where the areas depend on each other. You will use that in Exercise 2.
+Discussion: launch readiness is a decision across area boundaries, not a vote among three reports.
+Parallel reviews help cover owned criteria, but the coordinator must still validate dependencies
+and sequence the critical path. A criterion without evidence is not a pass. You will use this
+dependency-first approach in Exercise 2.
 
 ## You should now have
 
 - [ ] Four agents in `.github/agents/` and one skill in `.github/skills/launch-readiness-checklist/`, on `main`
-- [ ] Two readiness reviews and a completed comparison table
+- [ ] A triage note, reviewed delegation plan, final readiness report, and completed orchestration review
 - [ ] A verdict: not ready yet. AC1 to AC7 are gaps. AC8 (`npm run check`) passes.
 
 ## Catch up

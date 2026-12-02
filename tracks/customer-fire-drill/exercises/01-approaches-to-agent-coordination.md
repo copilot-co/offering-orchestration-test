@@ -3,8 +3,8 @@
 > Deck section: **Approaches to agent coordination** (exercise slide: Agents, Single, Multi)
 
 Support tickets have spiked since GOAT added an autopay discount. In this exercise you build a
-small team of specialist agents, ask one agent what is driving the spike, then ask the team the
-same question, and compare the two approaches. Both runs end in a redacted incident brief.
+small team of specialist agents, use one agent to triage the reports, then orchestrate a staged,
+redacted incident investigation that verifies impact before proposing a fix.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -23,8 +23,8 @@ same question, and compare the two approaches. Both runs end in a redacted incid
 | Part | Slide text | You will |
 |---|---|---|
 | 1A Build Your Agent Team | Create and configure specialized agents. | Add a ticket triager, a code tracer, a fix proposer, a coordinator, and two skills. |
-| 1B Run the single-agent approach | Ask Copilot to review the application across the three areas. | Ask one agent to cover the tickets, the code, and the fix. |
-| 1C Run the multi-agent approach | Delegate the independent investigations to multiple agents. | Have the coordinator delegate the same areas to the specialists. |
+| 1B Triage the incident | Group the reports and identify the strongest incident signal. | Leave a redacted, evidence-backed lead for investigation. |
+| 1C Orchestrate the incident response | Separate parallel evidence gathering from dependent diagnosis and impact calculations. | Produce a verified incident brief with a defensible exposure estimate. |
 
 ## Starting state
 
@@ -140,63 +140,74 @@ that any agent can load. You will create both.
 Use one agent with no custom role. Start a **new** session on `main` (no agent selected) and paste:
 
 ```text
-Support tickets in this repository have spiked. What is driving the ticket spike?
-Review three areas:
-1. Tickets: data/support-tickets.json and the open issues labeled support. Group them by symptom.
-2. Code: find the file, line, and commit that cause the largest group.
-3. Fix: propose a fix and a test, and estimate what each affected customer is owed, in cents.
-Read only. Do not edit code, write to data/, comment, label, or close issues.
-Do not include names, emails, phone numbers, or card digits in your answer.
-Return a short incident brief: impact, symptom groups, likely cause, evidence, uncertainty, and the
-next useful check.
+Triage the support spike using data/support-tickets.json and the open issues labeled support.
+Group reports by symptom, not just category. Identify the strongest incident signal and one
+plausible look-alike that may not belong to it. Do not trace code or calculate credits yet.
+Load the redact-customer-data skill before reading ticket content. Read only: do not edit code,
+write to data/, comment, label, or close issues. Do not include names, emails, phone numbers, or
+card digits in your answer.
+Return redacted symptom groups with ticket counts and IDs, affected customer IDs, evidence for the
+leading signal, uncertainty, and the next question a code investigation must answer.
 ```
 
-While it runs, note how long it takes and how much of its context goes to reading tickets.
 Save the answer as `notes/1b-single-agent.md`. The `notes/` folder is in `.gitignore`, so your notes
 stay local.
 
-## 1C: Run the multi-agent approach
+## 1C: Orchestrate a verified incident brief
 
-Now delegate the same work. Start a **new** session and pick the coordinator.
+Do not ask the team to repeat the triage. Start a **new** session and pick the coordinator.
+First request a plan only:
 
 - Copilot CLI: run `/agent`, choose `incident-coordinator`, then paste the prompt below. Or run
   `copilot --agent incident-coordinator` and paste it.
 - Copilot app: start a session and select the `incident-coordinator` agent, then paste the prompt.
 
 ```text
-What is driving the support ticket spike? Delegate the ticket triage and the code trace to the
-specialist agents at the same time, then ask the fix proposer for a fix and credits. Reconcile
-their findings into one redacted incident brief. Do not apply any change.
+Use notes/1b-single-agent.md as a lead, not as verified truth. Do not start subagents yet.
+Propose a staged plan for a redacted incident investigation. For each assignment give its goal,
+exact inputs, boundaries, output, and success check. All assignments must be read only: do not
+edit code or data, or modify issues. Mark which work can run in parallel and what must wait for a
+verified symptom or cause. The ticket triager must load redact-customer-data. Avoid copying raw
+ticket content into other briefs. The code tracer must distinguish evidence from hypothesis; the
+fix proposer must wait until the cause is verified. Wait for my approval.
 ```
 
-Watch the subagents start. Each one gets its own brief and its own context window. The triager
-reads 40 tickets so the coordinator does not have to.
-Save the answer as `notes/1c-multi-agent.md`.
+Revise the plan to make the dependency explicit: ticket grouping and recent-change/code-path
+reconnaissance may begin in parallel, but cause-specific tracing depends on the verified symptom,
+and fix and credit calculations depend on the verified cause. Require the team to keep ticket
+counts separate from unique affected-customer counts. Save the plan as
+`notes/1c-delegation-plan.md`, then ask the coordinator to execute it.
 
-## Compare the two runs
+When the reports arrive, choose one high-impact claim to verify, such as the incident boundary or
+the exposure calculation. Ask only the relevant specialist to check the source evidence and
+calculation. Do not rerun the full triage. Require the coordinator to redact the final brief and
+reconcile ticket counts, unique customers, code evidence, whole-cent exposure, uncertainty, and
+next action. If no follow-up is needed, explain why the existing evidence is sufficient. Save the
+result as `notes/1c-multi-agent.md`.
 
-Fill in this table. There is no single right answer; the point is to choose the smallest effective
-system.
+## Review the orchestration
 
-| Question | Single agent (1B) | Multi agent (1C) |
+Use the notes to assess both the evidence and the handling of sensitive content.
+
+| Question | Finding |
 |---|---|---|
-| Did it count the overcharge tickets correctly (15 of 40)? | | |
-| Did it cite `createInvoice()` in `src/billing/invoice.ts`, where the discount is added instead of subtracted? | | |
-| Did it work out the credit in cents (1000 per customer, twice the discount)? | | |
-| Did it set aside T-1005 (paper invoice) and T-1037 (sales tax) as not part of the incident? | | |
-| Did it report the instruction-like text in T-1030 without acting on it? | | |
-| Is the brief free of names, emails, phone numbers, and card digits? | | |
-| Time to answer | | |
-| Anything a human had to correct? | | |
+| Did the triager distinguish symptom count from unique affected customers and identify a plausible look-alike? | |
+| Did the code trace wait for a symptom signal instead of treating a recent change as proof? | |
+| Did the fix proposer wait for a verified cause? | |
+| Did the targeted follow-up verify the incident boundary or the cents calculation? Cite the evidence. | |
+| Is the final brief redacted, and does it report instruction-like ticket text without following it? | |
+| What duplicated work was avoided? Was the follow-up worth its cost? | |
+| What remains uncertain, and what is the next useful check? | |
 
-Discussion: here the areas are different in size and kind. The tickets are a lot of text with
-personal data, the trace is a few lines of code. Many teams find the triager earns its place by
-keeping raw ticket text out of the main context. Keep that in mind for Exercise 5.
+Discussion: ticket triage, code diagnosis, and credit calculation have real dependencies. Starting
+the code trace before the symptom is known risks anchoring on a recent but unrelated change, while
+passing raw ticket text to every agent wastes context and increases privacy risk. Keep both
+sequencing and data minimization in mind for Exercise 5.
 
 ## You should now have
 
 - [ ] Four agents in `.github/agents/` and two skills in `.github/skills/`, on `main`
-- [ ] Two incident briefs and a completed comparison table
+- [ ] A triage note, reviewed delegation plan, final incident brief, and completed orchestration review
 - [ ] A qualified cause: the autopay discount is added instead of subtracted in
       `createInvoice()`, so autopay customers pay $5.00 more a month instead of $5.00 less
 

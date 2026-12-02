@@ -4,8 +4,8 @@
 
 GOAT's design team handed over a redesign board for the storefront. It is one image,
 `design/goat-redesign-board.png`, with no design tool file behind it. In this exercise you build a
-small team of specialist agents, compare the current storefront with the board using one agent,
-then compare it again with the team, and decide which approach worked better.
+small team of specialist agents, use one agent to find the biggest redesign gaps, then orchestrate
+a dependency-aware review to decide which changes are feasible and how to address them safely.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -24,8 +24,8 @@ then compare it again with the team, and decide which approach worked better.
 | Part | Slide text | You will |
 |---|---|---|
 | 1A Build Your Agent Team | Create and configure specialized agents. | Add a designer, a developer and an accessibility reviewer, one skill of your own, and one skill copied from open source. |
-| 1B Run the single-agent approach | Ask Copilot to review the application across the three areas. | Ask one agent to cover visual design and tokens, layout and responsiveness, and accessibility. |
-| 1C Run the multi-agent approach | Delegate the independent investigations to multiple agents. | Delegate the same three areas to the three agents in parallel. |
+| 1B Triage the redesign | Identify the largest visible gaps and one unresolved implementation question. | Leave a bounded, evidence-backed starting point. |
+| 1C Orchestrate a design decision | Split the review by expertise, map constraints, and verify one high-risk finding. | Produce a feasible, dependency-ordered change plan without writing code. |
 
 ## Starting state
 
@@ -154,72 +154,66 @@ Use one agent with no custom role. Start a **new** session on `main` (no agent s
 
 ```text
 Compare the GOAT storefront in web/ with the redesign board in design/goat-redesign-board.png
-(open the image; exact values are in design/README.md). Review it across three areas:
-1. Visual design and tokens: colors, type, spacing, radius, components and their states.
-2. Layout and responsiveness: structure at mobile 375, tablet 768 and desktop 1280.
-3. Accessibility: semantic HTML, keyboard, focus, form errors, ARIA, contrast, touch targets.
+(open the image; exact values are in design/README.md). Identify the three highest-impact visible
+gaps and cite each board region and relevant file and line. Do not do a full accessibility or
+responsive audit yet.
 Read only. Do not edit code, open pull requests, or install packages.
-For each area, list the differences with the board region and the file and line, ordered by
-impact, and say what you could not check.
+End with the single most important question you need answered before proposing an implementation
+order. Say what you could not verify.
 ```
 
-While it runs, note how long it takes and how much of its context goes to each area.
-Save the answer as `notes/1b-single-agent.md`. The `notes/` folder is in `.gitignore`, so your notes
-stay local.
+Save the answer as `notes/1b-single-agent.md`, including the unresolved question. The `notes/`
+folder is in `.gitignore`, so your notes stay local.
 
-## 1C: Run the multi-agent approach
+## 1C: Orchestrate a feasible design review
 
-Now delegate the same three areas to the specialists. There is no coordinator agent in this
-track: the main session writes the briefs and combines the results. Start a **new** session on
-`main` and paste:
+Do not repeat the full review. Start a **new** session on `main` with no custom agent selected so
+the main agent can delegate. First ask it for a delegation plan only:
 
 ```text
-Compare the GOAT storefront in web/ with the redesign board in design/goat-redesign-board.png.
-Delegate three independent reviews at the same time, one per custom agent, as subagents:
-1. ui-designer: visual design and tokens, using the design-image-to-code skill.
-2. frontend-developer: layout and responsiveness at 375, 768 and 1280, using the breakpoints
-   in the design-image-to-code skill. Review only; do not edit code.
-3. accessibility-reviewer: WCAG 2.2 AA, using the web-design-guidelines skill.
-Give each one a brief with the goal, inputs, boundaries (read only), and the output format from
-its skill. When all three report, combine them into one list ordered by impact, and call out any
-place where they disagree.
+Use notes/1b-single-agent.md as a lead, not as verified truth. Do not start subagents yet.
+Propose a small review plan for the highest-impact gaps. For each assignment give its goal, exact
+inputs, read-only boundaries, output, and success check. Mark what can run in parallel and what
+depends on another result. Include the designer's board interpretation, responsive feasibility at
+375, 768 and 1280, and an accessibility check. Identify one design requirement that may be blocked
+by the existing API or markup. Wait for my approval before delegating.
 ```
 
-Watch the subagents start. In the CLI, run `/tasks` to see each one. Each gets its own brief and
-its own context window, and only the designer spends its context on the image.
-Save the answer as `notes/1c-multi-agent.md`.
+Review and revise the plan so each specialist gets only the evidence needed for its scope, and the
+frontend developer is explicitly review-only. Save it as `notes/1c-delegation-plan.md`, then ask
+the main agent to execute the revised plan. In the CLI, run `/tasks` to inspect the work.
 
-You can also talk to one specialist directly: run `/agent` and choose `ui-designer`, or start the
-CLI with `copilot --agent ui-designer`.
+When the reports arrive, choose the highest-impact claim that could change the implementation
+order. Ask only the relevant specialist for a targeted source-based verification. Do not repeat the
+full board review. If the finding is already supported, explain why another pass is unnecessary.
+Reconcile the reports into a no-code change plan: requirement, board evidence, code evidence,
+feasibility, accessibility risk, dependencies, and what remains unverified. Save it as
+`notes/1c-multi-agent.md`.
 
-## Compare the two runs
+## Review the orchestration
 
-Fill in this table. There is no single right answer; the point is to choose the smallest effective
-system.
+Use the two notes to assess the review plan and its evidence.
 
-| Question | Single agent (1B) | Multi agent (1C) |
+| Question | Finding |
 |---|---|---|
-| Did it find that colors are hard-coded and do not match the board tokens? | | |
-| Did it notice that each storage size is its own card, while the board has a storage selector? | | |
-| Did it find the missing order summary, email field and tax line in checkout? | | |
-| Did it say the email and autopay fields are not part of the order API? | | |
-| Did it check that the email error must be linked with `aria-describedby`? | | |
-| Did it flag that `accent` must not be used as text on white? | | |
-| Did it describe the mobile sticky action bar? | | |
-| Time to answer | | |
-| Anything a human had to correct? | | |
+| Did the briefs separate visual interpretation, responsive feasibility, and accessibility without asking every agent to reread everything? | |
+| Which requirement depends on API or markup support? Cite the evidence and explain the dependency. | |
+| Did the targeted follow-up resolve a high-impact uncertainty or reveal that it was already resolved? | |
+| What work did the plan avoid repeating? Was the follow-up worth its cost? | |
+| What is the recommended implementation order, and what remains unverified? | |
 
-Discussion: a design review has three areas that need different expertise and read different
-inputs (the image, the CSS, the markup). Many teams find the specialists give more complete
-answers here, while one agent is faster. Keep that trade-off in mind for Exercise 5.
+Discussion: this is not just three independent audits. The board may imply a control or state the
+current API cannot represent, and an inaccessible interaction should not be implemented just
+because it matches the image. A useful team surfaces those constraints before code is written.
+Keep that dependency-first approach in mind for Exercise 5.
 
 ## You should now have
 
 - [ ] Three agents in `.github/agents/` on `main`
 - [ ] Two skills in `.github/skills/` on `main`: `design-image-to-code`, which you wrote, and
       `web-design-guidelines`, copied with its license
-- [ ] Two review reports and a completed comparison table
-- [ ] A list of differences between the storefront and the board, which Exercise 2 fixes
+- [ ] A triage note, reviewed delegation plan, final change plan, and completed orchestration review
+- [ ] A prioritized, dependency-aware change plan for Exercise 2
 
 ## Catch up
 

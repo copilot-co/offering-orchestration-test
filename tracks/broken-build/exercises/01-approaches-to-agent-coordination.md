@@ -3,8 +3,8 @@
 > Deck section: **Approaches to agent coordination** (exercise slide: Agents, Single, Multi)
 
 PR #42 ("Checkout refactor") failed the TypeScript build. In this exercise you build a small team
-of specialist agents, investigate the failure with one agent, then investigate it again with the
-team, and compare the two approaches.
+of specialist agents, use one agent to triage the failure, then orchestrate a focused investigation
+that tests whether a plausible fix is actually safe.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -23,8 +23,8 @@ team, and compare the two approaches.
 | Part | Slide text | You will |
 |---|---|---|
 | 1A Build Your Agent Team | Create and configure specialized agents. | Add three investigators, a coordinator, and a shared skill. |
-| 1B Run the single-agent approach | Ask Copilot to review the application across the three areas. | Ask one agent to cover CI logs, the diff, and tests. |
-| 1C Run the multi-agent approach | Delegate the independent investigations to multiple agents. | Have the coordinator delegate the same three areas in parallel. |
+| 1B Triage the failure | Find the failure's immediate cause and the biggest unanswered question. | Leave a bounded, evidence-backed starting point. |
+| 1C Orchestrate the investigation | Design the work split, sequence dependent checks, and challenge the riskiest claim. | Produce a fix recommendation that accounts for billing behavior, consumers, and tests. |
 
 ## Starting state
 
@@ -103,57 +103,68 @@ that any agent can load. You will create both.
 Use one agent with no custom role. Start a **new** session on `main` (no agent selected) and paste:
 
 ```text
-PR #42 in this repository failed its CI build. Review the application across three areas and
-find the likely cause:
-1. CI logs: the failed run and step for PR #42.
-2. The diff: what PR #42 changed and what still depends on the old code.
-3. Tests: run the checks on the PR branch and explain why tests did or did not catch it.
+Triage the failed CI build on PR #42. Find the failed run, identify the exact compiler error and
+the relevant change in the PR diff. Do not investigate every consumer or run checks yet.
 Read only. Do not edit code, rerun CI, comment, or merge.
-Return a likely cause, cited evidence, uncertainty, and the next useful check.
+Return the run ID, commit SHA, failing step, cited error and diff evidence, your leading hypothesis,
+and the single most important question that must be answered before recommending a fix.
 ```
 
-While it runs, note how long it takes and how much of its context goes to each area.
-Save the answer as `notes/1b-single-agent.md`. The `notes/` folder is in `.gitignore`, so your notes
-stay local.
+Save the answer as `notes/1b-single-agent.md`. Keep its unanswered question. The `notes/` folder is
+in `.gitignore`, so your notes stay local.
 
-## 1C: Run the multi-agent approach
+## 1C: Orchestrate a safe fix recommendation
 
-Now delegate the same three investigations. Start a **new** session and pick the coordinator.
+Do not repeat the full investigation. Start a **new** session and pick the coordinator. First ask it
+for a delegation plan only:
 
 - Copilot CLI: run `/agent`, choose `pr-42-coordinator`, then paste the prompt below. Or run
   `copilot --agent pr-42-coordinator` and paste it.
 - Copilot app: start a session and select the `pr-42-coordinator` agent, then paste the prompt.
 
 ```text
-Investigate the failed CI build on PR #42. Delegate the CI log, diff, and test investigations to
-the specialist agents at the same time, then reconcile their findings into one failed build report.
+We need a safe recommendation for the failed build on PR #42. Use notes/1b-single-agent.md as a
+lead, not as verified truth. Do not start subagents yet.
+Propose the smallest useful work split. For each assignment give its goal, exact inputs, read-only
+boundaries, output, and success check. Mark which investigations can run in parallel and which
+depend on another result. Avoid repeating work already supported by evidence. Include a targeted
+check of whether the likely compiler fix preserves billing behavior and updates every affected
+consumer. Wait for my approval before delegating.
 ```
 
-Watch the subagents start. Each one gets its own brief and its own context window.
-Save the answer as `notes/1c-multi-agent.md`.
+Review the plan. Save it as `notes/1c-delegation-plan.md`, correct any duplicated or mis-sequenced
+work, and ensure the test investigator is not asked to change code or rerun CI. Then tell the
+coordinator to execute your revised plan.
 
-## Compare the two runs
+When the specialists report, identify the highest-impact claim that is not yet supported well
+enough. Ask only the relevant specialist to verify that claim with a specific file, line, test, or
+calculation. Do not rerun all three investigations. If the evidence is already sufficient, explain
+why another pass would not help. Have the coordinator reconcile the results into one recommendation
+with the proposed change, evidence, test gap, uncertainty, and next check. Save it as
+`notes/1c-multi-agent.md`.
 
-Fill in this table. There is no single right answer; the point is to choose the smallest effective
-system.
+## Review the orchestration
 
-| Question | Single agent (1B) | Multi agent (1C) |
+Use the two notes to assess the investigation, not just which answer was longer.
+
+| Question | Finding |
 |---|---|---|
-| Did it cite the TS2551 line in `src/billing/invoice.ts`? | | |
-| Did it warn that the suggested `subtotalCents` fix is wrong (drops sales tax)? | | |
-| Did it find `web/src` (`types.ts`, `OrderConfirmation.tsx`) still reading `order.totalCents`? | | |
-| Did it explain why `npm test` passed? | | |
-| Time to answer | | |
-| Anything a human had to correct? | | |
+| Which tasks were genuinely independent, and which depended on a prior finding? | |
+| Did the final recommendation preserve the tax calculation and update the storefront consumers? Cite evidence. | |
+| Did it explain why `npm test` passed, rather than treating that as proof the change is safe? | |
+| What was the riskiest unsupported claim, and did the targeted follow-up resolve it? | |
+| What work did the plan avoid repeating? Was the extra specialist or follow-up worth its cost? | |
+| What still needs a human decision or verification? | |
 
-Discussion: this is a small, tightly linked failure. Many teams find one agent is enough here, and
-that the team adds value when the areas are larger or need different tools. Keep that in mind for
-Exercise 5.
+Discussion: the compiler error is narrow, but a safe fix crosses a billing rule, its consumers, and
+test coverage. The challenge is to parallelize independent evidence gathering without letting
+specialists recommend a fix before the contract and behavior are checked. Keep the distinction
+between a passing build and a correct change in mind for Exercise 5.
 
 ## You should now have
 
 - [ ] Four agents in `.github/agents/` and one skill in `.github/skills/failed-build-brief/`, on `main`
-- [ ] Two investigation reports for PR #42 and a completed comparison table
+- [ ] A triage note, reviewed delegation plan, final recommendation, and completed orchestration review
 - [ ] A qualified cause: an incomplete rename; billing still reads `order.totalCents`
 
 ## Catch up

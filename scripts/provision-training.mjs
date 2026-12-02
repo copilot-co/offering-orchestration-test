@@ -27,8 +27,8 @@ export function parseRequest(issue) {
   const count = fields.get("Number of attendees");
   if (!trackIds().includes(track)) throw new Error("Choose a valid track.");
   if (!ENVIRONMENTS.includes(environment)) throw new Error("Choose a valid environment.");
-  if (!/^[1-9][0-9]*$/.test(count ?? "") || Number(count) > 100) {
-    throw new Error("Number of attendees must be a whole number from 1 to 100.");
+  if (!/^[1-9][0-9]*$/.test(count ?? "") || Number(count) > 30) {
+    throw new Error("Number of attendees must be a whole number from 1 to 30.");
   }
   const errors = validateTrack(track);
   if (errors.length) throw new Error(errors.join("\n"));

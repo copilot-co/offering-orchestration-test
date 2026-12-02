@@ -26,7 +26,7 @@ repositories, including the app code and reference solutions, is public. Reposit
 ## Request and provision
 
 1. Open a **Request a GOAT training environment** issue. Select the track and environment and enter
-   an attendee count from 1 to 100. Do not put attendee usernames or secrets in the issue.
+   an attendee count from 1 to 30. Do not put attendee usernames or secrets in the issue.
 2. Provisioning starts automatically if the issue author has write, maintain, or admin access to
    this repository. No manual workflow run or approval is needed. Other authors receive a comment
    explaining that a trainer must open the request; their issues cannot create repositories.

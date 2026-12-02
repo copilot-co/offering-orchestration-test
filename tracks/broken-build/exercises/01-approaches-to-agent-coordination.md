@@ -44,7 +44,7 @@ that any agent can load. You will create both.
 | `.github/agents/pr-42-coordinator.agent.md` | Delegates to the three investigators and reconciles results |
 | `.github/skills/failed-build-brief/SKILL.md` | The brief and report format every investigator uses |
 
-1. Start a Copilot session on `main` in your goat-app copy (Copilot app or `copilot` in a terminal).
+1. Start a Copilot session on `main` in your goat-app copy (Copilot app, Copilot CLI, or preferred IDE).
 2. Create the skill first. Paste this prompt:
 
    ```text
@@ -88,10 +88,8 @@ that any agent can load. You will create both.
    into one report in the skill's format. It must call out disagreements between specialists.
    ```
 
-5. Review the files. The `tools` lists are broader than these agents need. That is on purpose:
-   you will audit and trim them in Exercise 4.
-6. Reload so Copilot sees the new files (restart the CLI, or start a new app session). Run `/agent`
-   and confirm all four agents appear. Run `/skills` and confirm `failed-build-brief` is listed.
+5. Review the files. The `tools` lists are broader than these agents need. **That is on purpose:** you will audit and trim them in Exercise 4.
+6. Run `/agent` and confirm all four agents appear. Run `/skills` and confirm `failed-build-brief` is listed. If you don't see them, reload so Copilot sees the new files (restart the CLI, or start a new app session). 
 7. Commit the files to `main` and push:
 
    ```bash

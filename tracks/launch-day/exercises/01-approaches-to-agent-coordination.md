@@ -50,7 +50,7 @@ that any agent can load. You will create both.
 | `.github/agents/launch-coordinator.agent.md` | Delegates to the three specialists and combines their gap lists |
 | `.github/skills/launch-readiness-checklist/SKILL.md` | The brief, gap list, and readiness report format every specialist uses |
 
-1. Start a Copilot session on `main` in your goat-app copy (Copilot app or `copilot` in a terminal).
+1. Start a Copilot session on `main` in your goat-app copy (Copilot app, Copilot CLI, or preferred IDE).
 2. Create the skill first. Paste this prompt:
 
    ```text
@@ -100,11 +100,8 @@ that any agent can load. You will create both.
    disagreements and dependencies between areas.
    ```
 
-5. Review the files. The `tools` lists are broader than these agents need. That is on purpose:
-   you will audit and trim them in Exercise 4.
-6. Reload so Copilot sees the new files (restart the CLI, or start a new app session). Run `/agent`
-   and confirm all four agents appear. Run `/skills` and confirm `launch-readiness-checklist` and
-   `web-design-guidelines` are listed. Setup installed `web-design-guidelines` for you.
+5. Review the files. The `tools` lists are broader than these agents need. **That is on purpose:** you will audit and trim them in Exercise 4.
+6. Run `/agent` and confirm all four agents appear. Run `/skills` and confirm `launch-readiness-checklist` and `web-design-guidelines` are listed. Setup installed `web-design-guidelines` for you. If you don't see them, reload so Copilot sees the new files (restart the CLI, or start a new app session).
 7. Commit the files to `main` and push:
 
    ```bash

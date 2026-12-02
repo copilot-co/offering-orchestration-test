@@ -3,7 +3,7 @@
 //
 //   node scripts/goat.mjs list
 //   node scripts/goat.mjs validate [track]
-//   node scripts/goat.mjs setup <track> [--local] [--skip-requires] [--app <path>]
+//   node scripts/goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]
 //   node scripts/goat.mjs catch-up <track> <n> [--app <path>]
 //   node scripts/goat.mjs fix <track> [--app <path>]
 //
@@ -38,6 +38,10 @@ function parseArgs(argv) {
     if (arg === "--local") flags.local = true;
     else if (arg === "--skip-requires") flags.skipRequires = true;
     else if (arg === "--app") flags.app = argv[++i];
+    else if (arg === "--branch") {
+      flags.branch = argv[++i];
+      if (!flags.branch || flags.branch.startsWith("--")) fail("The --branch option needs a branch name.");
+    }
     else if (arg.startsWith("--")) fail(`Unknown option: ${arg}`);
     else positional.push(arg);
   }
@@ -289,15 +293,17 @@ function cmdSetup(id, flags) {
     } else if (step.type === "branch-pr") {
       pushMain();
       const base = run("git", ["-C", app, "rev-parse", "--abbrev-ref", "HEAD"]);
-      run("git", ["-C", app, "switch", "-q", "-c", step.branch]);
+      const branch = flags.branch ?? step.branch;
+      if (!branch) fail("The --branch option needs a branch name.");
+      run("git", ["-C", app, "switch", "-q", "-c", branch]);
       copyTree(src, app);
       commitAll(app, step.commit);
       if (!remote) {
-        console.log(`branch-pr: created ${step.branch} locally. You are on that branch.`);
+        console.log(`branch-pr: created ${branch} locally. You are on that branch.`);
         continue;
       }
-      run("git", ["-C", app, "push", "-q", "-u", "origin", step.branch]);
-      const url = run("gh", ["pr", "create", "--base", base, "--head", step.branch, "--title", step.title, "--body-file", path.join(dir, step.body)], { cwd: app });
+      run("git", ["-C", app, "push", "-q", "-u", "origin", branch]);
+      const url = run("gh", ["pr", "create", "--base", base, "--head", branch, "--title", step.title, "--body-file", path.join(dir, step.body)], { cwd: app });
       console.log(`branch-pr: opened ${url}`);
       run("git", ["-C", app, "switch", "-q", base]);
     }
@@ -347,7 +353,7 @@ if (isMain) {
       cmdValidate(positional[0]);
       break;
     case "setup":
-      if (!positional[0]) fail("Usage: goat.mjs setup <track> [--local] [--app <path>]");
+      if (!positional[0]) fail("Usage: goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]");
       cmdSetup(positional[0], flags);
       break;
     case "catch-up":

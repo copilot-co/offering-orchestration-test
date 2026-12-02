@@ -29,8 +29,13 @@ test("validates the public issue form without accepting duplicate or invalid val
   assert.deepEqual(parseRequest(issue()), {
     track: "broken-build", environment: "codespaces", attendees: 2, issueNumber: 31,
   });
-  assert.throws(() => parseRequest(issue("broken-build", "codespaces", "101")), /1 to 100/);
-  assert.throws(() => parseRequest(issue("broken-build", "codespaces", "1; echo bad")), /1 to 100/);
+  for (const count of ["1", "30"]) {
+    assert.equal(parseRequest(issue("broken-build", "codespaces", count)).attendees, Number(count));
+  }
+  for (const count of ["0", "31", "100", "101"]) {
+    assert.throws(() => parseRequest(issue("broken-build", "codespaces", count)), /1 to 30/);
+  }
+  assert.throws(() => parseRequest(issue("broken-build", "codespaces", "1; echo bad")), /1 to 30/);
   assert.throws(() => parseRequest(issue("../../bad")), /valid track/);
   assert.throws(() => parseRequest({ ...issue(), body: `${issue().body}\n### Track\n\nlaunch-day\n` }), /Duplicate/);
   assert.throws(() => parseRequest({ ...issue(), state: "closed" }), /open training request/);
@@ -123,7 +128,7 @@ if (args[0] === "repo" && args[1] === "clone") {
 }
 `;
   fs.writeFileSync(path.join(bin, "gh"), fakeGh, { mode: 0o755 });
-  return { root, remote, env, git };
+  return { root, source, remote, env, git };
 }
 
 function execute(f, request, confirmations = {}) {
@@ -156,6 +161,39 @@ test("creates separate Codespaces repositories and sets up the scenario", (t) =>
   }
   const calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.equal((calls.match(/\["pr","create"/g) ?? []).length, 2);
+});
+
+test("allows setup to run again with a different branch name", (t) => {
+  const f = fixture(t);
+  const app = path.join(f.root, "app");
+  const branch = "scenario/pr-43-checkout-refactor";
+  f.git("clone", "--quiet", f.source, app);
+  execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup", "broken-build", "--local",
+    "--skip-requires", "--app", app], { env: f.env, stdio: "pipe" });
+  f.git("-C", app, "switch", "--quiet", "main");
+  execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup", "broken-build", "--local",
+    "--skip-requires", "--app", app, "--branch", branch], { env: f.env, stdio: "pipe" });
+  assert.equal(f.git("-C", app, "branch", "--show-current").toString().trim(), branch);
+  f.git("-C", app, "show-ref", "--verify", "refs/heads/scenario/pr-42-checkout-refactor");
+});
+
+test("rejects a branch option without a name before running setup", (t) => {
+  const f = fixture(t);
+  for (const args of [["--branch"], ["--branch", ""], ["--branch", "--local"]]) {
+    assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup",
+      "broken-build", ...args], { env: f.env, stdio: "pipe" }), (error) => {
+      assert.match(error.stderr.toString(), /The --branch option needs a branch name/);
+      return true;
+    });
+  }
+  assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
+});
+
+test("rejects more than 30 attendees before creating repositories", (t) => {
+  const f = fixture(t);
+  assert.throws(() => execute(f, issue("broken-build", "codespaces", "31"), { attendees: "31" }),
+    /Number of attendees must be a whole number from 1 to 30/);
+  assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
 });
 
 test("creates one shared repository and sets up issues only in each fork", (t) => {

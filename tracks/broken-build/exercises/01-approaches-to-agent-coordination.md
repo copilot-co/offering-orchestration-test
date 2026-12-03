@@ -2,7 +2,7 @@
 
 > Deck section: **Approaches to agent coordination** (exercise slide: Agents, Single, Multi)
 
-PR #42 ("Checkout refactor") failed the TypeScript build. In this exercise you build a small team
+PR #42 ("Checkout refactor") failed the TypeScript build. In this exercise, you build a small team
 of specialist agents, use one agent to triage the failure, then orchestrate a focused investigation
 that tests whether a plausible fix is actually safe.
 
@@ -14,7 +14,7 @@ that tests whether a plausible fix is actually safe.
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
 > | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
+>
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
 <!-- provisioned-note -->
 
@@ -22,7 +22,7 @@ that tests whether a plausible fix is actually safe.
 
 | Part | Slide text | You will |
 |---|---|---|
-| 1A Build Your Agent Team | Create and configure specialized agents. | Add three investigators, a coordinator, and a shared skill. |
+| 1A Build your agent team | Create and configure specialized agents. | Add three investigators, a coordinator, and a shared skill. |
 | 1B Triage the failure | Find the failure's immediate cause and the biggest unanswered question. | Leave a bounded, evidence-backed starting point. |
 | 1C Orchestrate the investigation | Design the work split, sequence dependent checks, and challenge the riskiest claim. | Produce a fix recommendation that accounts for billing behavior, consumers, and tests. |
 
@@ -31,10 +31,9 @@ that tests whether a plausible fix is actually safe.
 - You finished [Exercise 0: Setup](../../../shared/exercises/00-setup.md). `main` is green and PR #42 is open and failing.
 - Write down your PR number. This guide calls it `PR #42`; replace `42` with your number.
 
-## 1A: Build Your Agent Team
+## 1A: Build your agent team
 
-Custom agents give a specialist a role, instructions, and tools. Skills bundle a reusable process
-that any agent can load. You will create both.
+Custom agents give a specialist a role, instructions, and tools. In this track, investigators are specialized custom agents; when delegated to by a coordinator, they act as subagents. Skills bundle a reusable process that any agent can load. You will create both.
 
 | File | Role |
 |---|---|
@@ -74,22 +73,18 @@ that any agent can load. You will create both.
    2. diff-investigator: reads gh pr diff, and for every renamed or removed symbol searches the
       repo for remaining uses, including the web/src storefront. Returns changed contracts and every
       consumer still using the old contract with file and line.
-   3. test-investigator: checks out the PR branch, runs npm ci, npm run typecheck, npm test, and
-      compares tests/ with the modules in the failure. Returns commands and results, untested
-      modules, and why npm test did or did not catch the failure.
+   3. test-investigator: uses a separate local worktree at the PR commit (never switches the shared workspace), runs npm ci, npm run typecheck, npm test, and compares tests/ with the modules in the failure. Returns commands and results, untested modules, and why npm test did or did not catch the failure.
    ```
 
 4. Create the coordinator. Paste this prompt:
 
    ```text
    Create .github/agents/pr-42-coordinator.agent.md with tools: ["read", "search", "agent",
-   "execute", "edit"]. It writes one failed-build-brief per specialist, delegates in parallel to
-   ci-log-investigator, diff-investigator, and test-investigator, then reconciles their evidence
-   into one report in the skill's format. It must call out disagreements between specialists.
+   "execute", "edit"]. It chooses the smallest useful set of specialists, writes one failed-build-brief per assignment, identifies dependencies, delegates independent work in parallel, and reconciles their evidence into one report in the skill's format. It must call out disagreements between specialists.
    ```
 
 5. Review the files. The `tools` lists are broader than these agents need. **That is on purpose:** you will audit and trim them in Exercise 4.
-6. Run `/agent` and confirm all four agents appear. Run `/skills` and confirm `failed-build-brief` is listed. If you don't see them, reload so Copilot sees the new files (restart the CLI, or start a new app session). 
+6. Run `/agent` and confirm all four agents appear. Run `/skills` and confirm `failed-build-brief` is listed. If they do not appear, reload your Copilot session to load the new files (restart the CLI, or start a new app session).
 7. Commit the files to `main` and push:
 
    ```bash
@@ -124,18 +119,11 @@ for a delegation plan only:
 - IDE: select the `pr-42-coordinator` agent and paste the prompt.
 
 ```text
-We need a safe recommendation for the failed build on PR #42. Use notes/1b-single-agent.md as a
-lead, not as verified truth. Do not start subagents yet.
-Propose the smallest useful work split. For each assignment give its goal, exact inputs, read-only
-boundaries, output, and success check. Mark which investigations can run in parallel and which
-depend on another result. Avoid repeating work already supported by evidence. Include a targeted
-check of whether the likely compiler fix preserves billing behavior and updates every affected
-consumer. Wait for my approval before delegating.
+We need a safe recommendation for the failed build on PR #42. Use notes/1b-single-agent.md as a lead, not as verified truth. Do not start subagents yet.
+Propose the smallest useful work split. For each assignment give its goal, exact inputs, read-only boundaries for source code and remote work, output, and success check. Mark which investigations can run in parallel and which depend on another result. Avoid repeating work already supported by evidence. Include a targeted check of whether the likely compiler fix preserves billing behavior and updates every affected consumer. Wait for my approval before delegating.
 ```
 
-Review the plan. Save it as `notes/1c-delegation-plan.md`, correct any duplicated or mis-sequenced
-work, and ensure the test investigator is not asked to change code or rerun CI. Then tell the
-coordinator to execute your revised plan.
+Review the plan. Save it as `notes/1c-delegation-plan.md`, correct any duplicated work or incorrectly ordered tasks, and ensure the test investigator is not asked to change code or rerun CI. Then tell the coordinator to execute your revised plan.
 
 When the specialists report, identify the highest-impact claim that is not yet supported well
 enough. Ask only the relevant specialist to verify that claim with a specific file, line, test, or
@@ -150,6 +138,7 @@ Use the two notes to assess the investigation, not just which answer was longer.
 
 | Question | Finding |
 |---|---|
+| How do you think the single agent would have handled this compared to multiple agents? ||
 | Which tasks were genuinely independent, and which depended on a prior finding? | |
 | Did the final recommendation preserve the tax calculation and update the storefront consumers? Cite evidence. | |
 | Did it explain why `npm test` passed, rather than treating that as proof the change is safe? | |
@@ -157,7 +146,7 @@ Use the two notes to assess the investigation, not just which answer was longer.
 | What work did the plan avoid repeating? Was the extra specialist or follow-up worth its cost? | |
 | What still needs a human decision or verification? | |
 
-**Discussion:** the compiler error is narrow, but a safe fix crosses a billing rule, its consumers, and test coverage. The challenge is to parallelize independent evidence gathering without letting specialists recommend a fix before the contract and behavior are checked. Keep the distinction between a passing build and a correct change in mind for Exercise 5.
+**Discussion:** The compiler error is narrow, but a safe fix crosses a billing rule, its consumers, and test coverage. The challenge is to parallelize independent evidence gathering without letting specialists recommend a fix before the contract and behavior are checked. Keep the distinction between a passing build and a correct change in mind for Exercise 5.
 
 ## You should now have
 

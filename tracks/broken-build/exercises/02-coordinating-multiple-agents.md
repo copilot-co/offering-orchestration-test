@@ -2,11 +2,7 @@
 
 > Deck section: **Coordinating multiple agents** (exercise slide: Fleet, Orch)
 
-In Exercise 1 you found out why PR #42 failed: billing still reads `order.totalCents`, and
-`npm test` passed because billing, inventory, and support have no tests. In this exercise you use
-`/fleet` to close that test gap in parallel, then use `/orchestrate` to deliver a feature whose
-tasks depend on each other. Last, you create a Project in the GitHub Copilot app that keeps track of
-PR #42 across sessions.
+In Exercise 1 you found out why PR #42 failed: billing still reads `order.totalCents`, and `npm test` passed because billing, inventory, and support have no tests. In this exercise you use `/fleet` to close that test gap in parallel, then use `/orchestrate` to deliver a feature whose tasks depend on each other. Last, you create a Project in the GitHub Copilot app that keeps track of PR #42 across sessions.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -16,7 +12,7 @@ PR #42 across sessions.
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
 > | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
+>
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
 <!-- provisioned-note -->
 
@@ -24,29 +20,26 @@ PR #42 across sessions.
 
 | Part | Slide text | You will |
 |---|---|---|
-| 2A Coordinate Your Agents | Use /fleet to delegate tasks and execute independent work in parallel. | Add billing, inventory, and support tests at the same time. |
-| 2B Orchestrate a Workflow | Explore /orchestrate to coordinate dependencies, execution, and results. | Build eSIM activation: contract, then backend and storefront, then validation. |
+| 2A Coordinate your agents | Use /fleet to delegate tasks and execute independent work in parallel. | Add billing, inventory, and support tests at the same time. |
+| 2B Orchestrate a workflow | Explore /orchestrate to coordinate dependencies, execution, and results. | Build eSIM activation: contract, then backend and storefront, then validation. |
 | 2C Create a Project | Give Copilot an ongoing goal in the GitHub Copilot app. | Create a "PR #42 recovery" Project that tracks the failing PR and the work around it. |
 
 ## Starting state
 
 - Exercise 1 is on `main`: four agents in `.github/agents/` and the `failed-build-brief` skill.
-- PR #42 is still open and failing. **Leave it that way.** Exercises 3 and 4 investigate it, and you
-  fix it in Exercise 5.
+- PR #42 is still open and failing. **Leave it that way.** Exercises 3 and 4 investigate it, and you fix it in Exercise 5.
 - Pull the latest `main` before you start.
 
-## 2A: Coordinate Your Agents with /fleet
+## 2A: Coordinate your agents with /fleet
 
-`/fleet` lets a main agent break one request into subtasks, run the independent ones in parallel
-as subagents, and combine the results. Writing tests for three unrelated modules is a good fit: the
-modules do not share files, so the subagents will not conflict.
+`/fleet` lets a main agent break one request into subtasks, run the independent ones in parallel as subagents, and combine the results. Writing tests for three unrelated modules is a good fit: the modules do not share files, so the subagents will not conflict.
 
 1. Start a session on a new branch named `tests/fill-gaps` (Copilot app: new session with a new
    worktree; CLI: `git switch -c tests/fill-gaps`, then `copilot`).
 2. Paste this prompt:
 
    ```text
-   /fleet Add Vitest tests for the three GOAT modules that have none. Work on each module in parallel:
+   /fleet Add Vitest tests for the three GOAT modules that currently have no tests. Work on each module in parallel:
    1. tests/billing.test.ts for src/billing/invoice.ts. Build orders with checkout(), never with
       Order object literals, and assert only Invoice fields. Cover the device charge including
       sales tax and the first month of the plan.
@@ -69,10 +62,12 @@ on a broken one. You will see this in Exercise 5.
 > Tip: the same pattern works from plan mode. Press Shift+Tab to plan, then choose
 > **Accept plan and continue in Autopilot + /fleet**.
 
-## 2B: Orchestrate a Workflow with /orchestrate
+## 2B: Orchestrate a workflow with /orchestrate
 
-GOAT wants customers to activate an eSIM from the storefront. Unlike 2A, these tasks depend on
-each other:
+While the checkout failure is being investigated, goat-app needs to continue delivering unrelated features. 
+goat-app wants customers to activate an eSIM from the storefront. 
+
+**Before** reviewing the diagram and reference prompt, identify which tasks can run independently, which have dependencies, and what information must be shared between sessions.
 
 ```mermaid
 flowchart LR
@@ -82,8 +77,7 @@ flowchart LR
   F --> V
 ```
 
-`/orchestrate` is a built-in skill in the GitHub Copilot app. It splits the work, creates
-coordinated sessions, orders them by their dependencies, and tracks the results.
+`/orchestrate` is a built-in skill in the GitHub Copilot app. It splits the work, creates coordinated sessions, orders them by their dependencies, and tracks the results.
 
 1. In the Copilot app, start a session in your goat-app copy on `main`.
 2. Paste this prompt:
@@ -109,17 +103,15 @@ coordinated sessions, orders them by their dependencies, and tracks the results.
 
 3. Watch the orchestrator create sessions. Notice:
    - the contract session runs first, and the other two wait for it
-   - the backend and storefront sessions run at the same time, sharing only the contract
-   - the orchestrator checks both results before reporting
+   - the backend and storefront sessions run at the same time; verify both have access to the agreed contract revision
+   - the orchestrator checks both results before reporting; verify validation uses the combined changes
 4. Review each session's changes, the same way you would review a teammate's work.
 5. Merge the work into `main` in dependency order (contract, backend, storefront), or ask the
    orchestrator to combine the branches into a single pull request for you to review.
 6. Run the app (`npm run build && npm start`), open http://localhost:3000, and activate an eSIM for
    a GOAT X1.
 
-Discussion: why not use `/fleet` for 2B? `/fleet` is best for independent parts in one session.
-`/orchestrate` coordinates separate sessions, manages the order between them, and integrates the
-results.
+**Discussion:** Both approaches can include parallel work. `/fleet` delegates to subagents within a session; `/orchestrate` coordinates separate sessions, their dependencies, and integration. Which of these session boundaries and isolation requirements make the latter a good fit here?
 
 ## 2C: Create a Project in the GitHub Copilot app
 

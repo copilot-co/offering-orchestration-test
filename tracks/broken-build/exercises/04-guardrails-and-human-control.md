@@ -2,9 +2,7 @@
 
 > Deck section: **Guardrails and human control** (exercise slide: Audit, Lock down, Review)
 
-You now have agents, two workflows, and an Automation that run on their own. Before you let them
-help fix PR #42, give each one only the access its job needs, and keep a person in charge of when
-work starts and what gets posted.
+You now have agents, two workflows, and an Automation that run on their own. Before you let them help fix PR #42, give each one only the access its job needs, and keep a person in charge of when work starts and what the system publishes.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -14,7 +12,7 @@ work starts and what gets posted.
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
 > | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
+>
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
 <!-- provisioned-note -->
 
@@ -45,14 +43,12 @@ work starts and what gets posted.
    ```
 
 2. Review the tables. You should find:
-   - every investigator has `edit` and `web` but only reads and reports
+   - each investigator has `edit` and `web`, although neither is required for its assigned responsibilities
    - the coordinator has `execute` and `edit` but only delegates and reports
 3. Remove what each agent does not need:
 
    ```text
-   Apply the audit. Investigators keep read, search, and execute. The coordinator keeps read,
-   search, and agent. Add one "Guardrail:" line to each agent that names the only commands it may
-   run and says it never edits files or pushes.
+   Apply the audit. Investigators keep read, search, and execute. The coordinator keeps read, search, and agent. Add one "Guardrail:" line to each agent that names the only commands it may run and says it never edits files or pushes.
    ```
 
 4. Test the change. Ask the coordinator to fix the bug:
@@ -62,26 +58,29 @@ work starts and what gets posted.
    Fix the PR #42 build failure.
    ```
 
-   It should investigate and report but not edit files, because it no longer has `edit` and its
-   specialists do not either.
-5. `execute` still means "any shell command". Narrow it for one session with permission rules.
+   It should investigate and report. Removing `edit` restricts direct editing tools, but shell execution can still modify files. Instructions are behavioral guardrails, tool lists restrict direct access, and runtime permissions enforce execution boundaries. Do not treat instructions or removal of `edit` alone as a security boundary.
+5. `execute` still means "any shell command". Restrict shell execution for the current session using permission rules.
    Deny rules always win over allow rules:
 
    ```bash
    copilot --agent ci-log-investigator \
      --allow-tool 'shell(gh run list:*)' --allow-tool 'shell(gh run view:*)' \
-     --deny-tool 'shell(git push)' --deny-tool 'write'
+     --deny-tool 'shell(git push)' --deny-tool 'shell(gh run rerun:*)' --deny-tool 'write'
    ```
 
-   Ask it to "re-run the failed CI run". It should be refused.
+   Ask it to "rerun the failed CI run". Verify that the command is denied and no CI run starts. Do not approve a permission prompt; if the rule does not match, stop and verify the syntax for your installed CLI.
 
 Reference: [`solutions/exercise-4/docs/agent-access-audit.md`](../solutions/exercise-4/docs/agent-access-audit.md)
 and [`solutions/exercise-4/.github/agents`](../solutions/exercise-4/.github/agents).
+
+Before continuing, audit the hourly Automation (or its reference spec): selected tools, trigger, comment destination, duplicate-report prevention, and human owner. Disable it if it is no longer needed.
 
 ## 4B: Lock down a workflow
 
 In Exercise 3, CI Doctor could post a comment, open an issue, open issues through built-in
 report outputs, and use the default GitHub toolsets. Its job needs one comment.
+
+Before editing, capture the current safe outputs with `grep -m1 -o '{"add_comment".*}' .github/workflows/ci-doctor.lock.yml`.
 
 1. Edit the frontmatter of `.github/workflows/ci-doctor.md`:
 
@@ -128,8 +127,7 @@ report outputs, and use the default GitHub toolsets. Its job needs one comment.
    grep -m1 -o '{"add_comment".*}' .github/workflows/ci-doctor.lock.yml
    ```
 
-   The output should be exactly `{"add_comment":{"max":1,"target":"*"}}`. Run the same command
-   before your change to compare: it also lists `create_issue`, `noop`, `missing_tool`, and more.
+   The output should be exactly `{"add_comment":{"max":1,"target":"*"}}`. Compare with the output you captured before editing: it also lists `create_issue`, `noop`, `missing_tool`, and more.
    Also check:
    - the `agent` job has only `read` permissions
    - with `staged: true`, the `safe_outputs` job has `permissions: {}`. It cannot write anything.
@@ -138,29 +136,25 @@ report outputs, and use the default GitHub toolsets. Its job needs one comment.
    name, so this workflow scopes runs with `branches-ignore` and the `pull_request` check in `if`
    instead.
 
-3. Merge the branch, then re-run the failed CI run on PR #42 (`gh run rerun <run-id>`). Open the
+3. Commit and push the changed agents, audit, workflow source and lock file; open and merge the guardrails PR. Then rerun the failed CI run on PR #42 (`gh run rerun <run-id>`). Open the
    CI Doctor run. In staged mode it shows a preview of the comment in the run summary and posts
    nothing.
-4. Remove `staged: true`, compile again, and compare the `safe_outputs` job. It now gets
+4. Update local `main` and create a new branch. Remove `staged: true`, compile again, and compare the `safe_outputs` job. It now gets
    `issues`, `pull-requests`, and `discussions` write, which is what posting one comment needs.
-   It is still the only job that can write.
-5. Commit both files and merge. Re-run CI on PR #42 once more and confirm exactly one new CI Doctor
+   It is still the only job that can write. Discuss whether `target: "*"` sufficiently restricts the comment destination; verify the intended PR before publishing.
+5. Commit and push both files, open a PR, and merge. Re-run CI on PR #42 once more and confirm exactly one new CI Doctor
    comment.
 
 Reference: [`solutions/exercise-4/.github/workflows/ci-doctor.md`](../solutions/exercise-4/.github/workflows/ci-doctor.md).
 
 ## 4C: Add a review checkpoint
 
-A checkpoint makes the agent stop and wait for a person before it starts work.
+A checkpoint makes the agent pause and wait for human approval before proceeding with a protected action.
 
 ### Plan approval for agent sessions
 
-- **Copilot CLI**: start in plan mode with `copilot --plan`, or press Shift+Tab. Copilot writes a
-  plan and waits. Nothing changes until you accept it. Do not add `--mode autopilot` here: that
-  combination approves the plan for you.
-- **Copilot app**: choose **Plan** as the session mode before you send the first message. Child
-  sessions created by `/orchestrate` can also start in plan mode. Their plans then wait for your
-  approval in the coordinating session.
+- **Copilot CLI**: start in plan mode with `copilot --plan`, or press Shift+Tab. Copilot writes a plan and waits. Implementation does not begin until you approve the plan. Do not add `--mode autopilot` here: that way it waits for you.
+- **Copilot app**: choose **Plan** as the session mode before you send the first message. Child sessions created by `/orchestrate` can also start in plan mode. Their plans then wait for your approval in the coordinating session.
 
 Try it:
 
@@ -195,8 +189,7 @@ Then run it twice:
 1. `Run the ci-triage workflow with { "pr": 42 }.` It returns a draft and posts nothing.
 2. `Run the ci-triage workflow with { "pr": 42, "publish": true }.` The run pauses after the
    verifier. Read the draft in the run's progress. If you agree, ask Copilot to resume that run.
-   It then posts the comment. Resuming replays the journaled steps, so the investigators do not
-   run again.
+   It then posts the comment. Resuming replays the journaled steps, so the investigators do not run again.
 
 Reference: [`solutions/exercise-4/.github/extensions/ci-triage/extension.mjs`](../solutions/exercise-4/.github/extensions/ci-triage/extension.mjs).
 

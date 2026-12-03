@@ -121,6 +121,7 @@ for a delegation plan only:
 - Copilot CLI: run `/agent`, choose `pr-42-coordinator`, then paste the prompt below. Or run
   `copilot --agent pr-42-coordinator` and paste it.
 - Copilot app: start a session and select the `pr-42-coordinator` agent, then paste the prompt.
+- IDE: select the `pr-42-coordinator` agent and paste the prompt.
 
 ```text
 We need a safe recommendation for the failed build on PR #42. Use notes/1b-single-agent.md as a
@@ -148,7 +149,7 @@ with the proposed change, evidence, test gap, uncertainty, and next check. Save 
 Use the two notes to assess the investigation, not just which answer was longer.
 
 | Question | Finding |
-|---|---|---|
+|---|---|
 | Which tasks were genuinely independent, and which depended on a prior finding? | |
 | Did the final recommendation preserve the tax calculation and update the storefront consumers? Cite evidence. | |
 | Did it explain why `npm test` passed, rather than treating that as proof the change is safe? | |
@@ -156,10 +157,7 @@ Use the two notes to assess the investigation, not just which answer was longer.
 | What work did the plan avoid repeating? Was the extra specialist or follow-up worth its cost? | |
 | What still needs a human decision or verification? | |
 
-Discussion: the compiler error is narrow, but a safe fix crosses a billing rule, its consumers, and
-test coverage. The challenge is to parallelize independent evidence gathering without letting
-specialists recommend a fix before the contract and behavior are checked. Keep the distinction
-between a passing build and a correct change in mind for Exercise 5.
+**Discussion:** the compiler error is narrow, but a safe fix crosses a billing rule, its consumers, and test coverage. The challenge is to parallelize independent evidence gathering without letting specialists recommend a fix before the contract and behavior are checked. Keep the distinction between a passing build and a correct change in mind for Exercise 5.
 
 ## You should now have
 

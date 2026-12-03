@@ -2,9 +2,7 @@
 
 > Deck section: **Automating workflows** (exercise slide: Agentic, Dynamic, Automation)
 
-So far you started every investigation yourself. In this exercise the PR #42 investigation runs
-without you typing a prompt. You build the same job three ways and compare who decides when it
-runs and what it does.
+So far, you have started every investigation yourself. In this exercise, you build the PR #42 investigation three ways: event-driven, on demand, and scheduled. Compare who decides when it runs and what it does. These are comparison implementations, not a recommendation to deploy all three.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -14,7 +12,7 @@ runs and what it does.
 > |---|---|
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
 > | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
+>
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
 <!-- provisioned-note -->
 
@@ -39,15 +37,13 @@ runs and what it does.
 
 An agentic workflow is a Markdown file with YAML frontmatter. `gh aw compile` turns it into a
 GitHub Actions workflow (`.lock.yml`). The frontmatter says **when** it runs and **what it may
-do**. The Markdown body says **what to think about**.
+do**. The Markdown body says **what the agent should investigate and report**.
 
 1. On a new branch `automation/ci-doctor`, ask Copilot to draft the file:
 
    ```text
    Create a GitHub Agentic Workflow at .github/workflows/ci-doctor.md for GOAT.
-   Trigger: workflow_run on the "CI" workflow, types completed, plus workflow_dispatch.
-   Only run when the CI run failed. Permissions: read only (contents, actions, pull-requests,
-   issues). Engine: copilot. Tools: github toolsets default and actions.
+   Trigger: workflow_run on the "CI" workflow, types completed, plus workflow_dispatch. Only run automatically when CI failed. For manual dispatch, require an explicit failed run ID and verify its PR and commit before investigating; stop if context is missing. Permissions: read-only (contents, actions, pull-requests, issues). Engine: copilot. Tools: github toolsets default and actions.
    Safe outputs: add-comment with target "*", and create-issue as a fallback.
    The body tells the agent to read the failed job logs and the PR diff, then post one comment with
    Evidence, Qualified cause (with confidence), and Next step.
@@ -65,8 +61,7 @@ do**. The Markdown body says **what to think about**.
    - If the prompt uses `${{ github.event.workflow_run.head_branch }}`, compilation fails. Branch
      names are controlled by whoever opens the PR, so gh-aw blocks them from the prompt. Use
      `workflow_run.id` and `head_sha` instead.
-   - A warning that `workflow_run` has no branch filter. Leave it for now. You tighten the
-     workflow in Exercise 4.
+   - You may see a warning that `workflow_run` has no branch filter. Leave it for now. You tighten the workflow in Exercise 4.
 
 3. Open `ci-doctor.lock.yml` and find the jobs. The `agent` job runs with read permissions. A
    separate `safe_outputs` job is the only one that writes, and it only performs the outputs you
@@ -80,10 +75,12 @@ do**. The Markdown body says **what to think about**.
 5. Commit **both** `ci-doctor.md` and `ci-doctor.lock.yml` (plus `.gitattributes` and
    `.github/aw/actions-lock.json`), open a pull request, and merge it into `main`.
    `workflow_run` workflows only run from the default branch.
-6. Trigger it by re-running the failed CI run on PR #42:
+6. Trigger it by rerunning the failed CI run on PR #42:
 
    ```bash
-   gh run list --workflow CI --status failure --limit 1
+   gh pr checks 42
+   gh run list --workflow CI --status failure
+   # Match the failed run to the PR head SHA before rerunning it.
    gh run rerun <run-id>
    ```
 
@@ -92,7 +89,7 @@ do**. The Markdown body says **what to think about**.
 
 ## 3B: Create a dynamic workflow
 
-In 3A the agent decides how to investigate. In a dynamic workflow **you** write the steps in code
+In 3A, the agent decides how to investigate. In a dynamic workflow **you** write the steps in code
 and choose where agents take over. `ci-triage` fetches evidence with ordinary code, hands it to two
 agents in parallel, sends their findings to a third agent to verify, then publishes.
 
@@ -117,7 +114,7 @@ flowchart LR
      diff-investigator), each returning { summary, evidence[] } through a schema.
    - Verify: one ctx.agent that combines both into { cause, confidence, evidence[], nextStep }.
    - Publish: in a ctx.step, post the verdict as one comment with gh pr comment.
-   Guard every ctx.agent result against null.
+   Guard every ctx.agent result against null or insufficient evidence. Stop before publishing if verification cannot support a diagnosis; report the failed phase.
    ```
 
    Compare with [`solutions/exercise-3/.github/extensions/ci-triage/extension.mjs`](../solutions/exercise-3/.github/extensions/ci-triage/extension.mjs).
@@ -159,6 +156,9 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 
 ## Compare
 
+Before reading the table, choose which implementation goat-app should maintain if it could keep only one.
+Consider latency, cost, reliability, and maintenance. How would you prevent duplicate comments for the same failed run (for example, by checking a run-ID marker before posting)?
+
 | | Agentic workflow | Dynamic workflow | Copilot Automation |
 |---|---|---|---|
 | Who starts it | A GitHub event (CI failed) | A person or agent, on demand | A schedule or trigger you configure |
@@ -173,7 +173,7 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 - [ ] A CI Doctor comment on PR #42
 - [ ] `.github/extensions/ci-triage/extension.mjs` on `main` and a `ci-triage` comment on PR #42
 - [ ] An hourly Automation, with its spec committed under `automations/`
-- [ ] PR #42 still failing. Three systems now explain it the same way.
+- [ ] PR #42 still failing. The available systems now investigate the same failure.
 
 ## Catch up
 

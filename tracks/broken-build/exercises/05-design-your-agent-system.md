@@ -2,7 +2,7 @@
 
 > Deck section: **Designing your agent system** (slide: "Design the smallest system that can succeed")
 
-This is the wrap-up. You write down the system you built, then use it end to end to close PR #42.
+In this final exercise, you document and evaluate the system you built, then use it end to end to close PR #42.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -14,14 +14,14 @@ This is the wrap-up. You write down the system you built, then use it end to end
 > | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
 > | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
 > | `node "$GOAT_EXERCISES/scripts/goat.mjs" fix broken-build` | `git fetch origin solutions && git archive FETCH_HEAD fix \| tar -x --strip-components=1` |
-> 
+>
 > Reference files linked below are on the `solutions` branch, under `exercise-N/`.
 <!-- provisioned-note -->
 
 ## Goal
 
 - Write the operating decisions for the GOAT agent system: outcome and inputs, roles and
-  handoffs, controls and owner.
+  handoffs, controls and ownership.
 - Run the full loop on PR #42: detect, triage, fix under plan approval, and confirm CI is green.
 
 ## Starting state
@@ -30,6 +30,9 @@ This is the wrap-up. You write down the system you built, then use it end to end
 - PR #42 is open and failing.
 
 ## Step 1: Write the design
+
+Before drafting, decide which components you would keep, remove, or redesign for production.
+Justify your choices using complexity, reliability, cost, and human oversight. Record these decisions in the design.
 
 1. Copy the design template from the exercises repository into your goat-app copy and open it. It
    follows the three boxes on the slide.
@@ -50,7 +53,8 @@ This is the wrap-up. You write down the system you built, then use it end to end
 
 3. Fill in the owner yourself. The owner is a person, not an agent.
 4. Check your design against the pitfalls slide:
-   - **Too many agents**: do any parallel agents edit the same files?
+   - **Too many agents**: does each agent provide enough value to justify its cost?
+   - **Conflicting responsibilities**: do any parallel agents edit the same files?
    - **Vague handoffs**: does every role have a goal, inputs, and a definition of done?
    - **Unlimited automation**: does anything write without a limit or a checkpoint?
 
@@ -61,22 +65,30 @@ Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise
 ```mermaid
 flowchart LR
   A[CI fails on PR #42] --> B[CI Doctor: one comment]
-  B --> C[ci-triage: draft, approve, post]
-  C --> D[Fix in plan mode]
-  D --> E[CI green]
+  B --> C[ci-triage drafts diagnosis]
+  C --> H{Human approves diagnosis?}
+  H -->|No| R[Revise or stop]
+  H -->|Yes| P[Post diagnosis]
+  P --> D[Propose fix in plan mode]
+  D --> J{Human approves plan?}
+  J -->|No| D
+  J -->|Yes| V[Implement and validate]
+  V --> E[CI green]
+  E --> M[Human reviews and merges]
 ```
 
 1. **Bring PR #42 up to date.** Merge `main` into the PR branch so it has the tests from
    Exercise 2:
 
    ```bash
+   git switch main
+   git pull --ff-only
    gh pr checkout 42
    git merge main
    git push
    ```
 
-   CI fails again. This time `npm test` would also fail: two billing tests catch the missing tax
-   that the TypeScript error hides.
+   CI fails again. This time, `npm test` should also fail: two billing tests catch the missing tax that the TypeScript error hides.
 
 2. **Detect.** Wait for the CI Doctor comment on PR #42.
 3. **Triage.** Run the dynamic workflow and approve the post:
@@ -107,7 +119,7 @@ flowchart LR
    If it misses any of these, reject the plan and say what is missing.
 
 5. **Verify and ship.** Confirm `npm run check` passes locally, then commit and push. Watch CI turn
-   green on PR #42. CI Doctor is skipped, because CI passed.
+   green on PR #42. CI Doctor is skipped because CI passed.
 6. **Review and merge** PR #42 as the owner named in your design.
 7. **Close the loop in your Project.** In the "PR #42 recovery" Project from Exercise 2C, ask:
 
@@ -131,7 +143,7 @@ flowchart LR
 | 2 | Tests from `/fleet` and eSIM activation from `/orchestrate` |
 | 3 | CI Doctor, `ci-triage`, and an hourly Automation |
 | 4 | Least-privilege agents, a one-output workflow, and approval checkpoints |
-| 5 | A written design, and the full loop run on a real failure |
+| 5 | A documented system design and an end-to-end execution on a CI failure |
 
 ## Catch up
 

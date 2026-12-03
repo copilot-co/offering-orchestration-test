@@ -48,7 +48,7 @@ You now have agents, two workflows, and an Automation that run on their own. Bef
 3. Remove what each agent does not need:
 
    ```text
-   Apply the audit. Investigators keep read, search, and execute. The coordinator keeps read, search, and agent. Add one "Guardrail:" line to each agent that names the only commands it may run and says it never edits files or pushes.
+   Apply the audit. Investigators keep read, search, and execute. The coordinator keeps read, search, and agent. Add one "Guardrail:" line to each agent that defines its permitted commands and prohibits source-code changes and remote writes. Preserve the test investigator's ability to create an isolated worktree, install dependencies, and run local checks.
    ```
 
 4. Test the change. Ask the coordinator to fix the bug:

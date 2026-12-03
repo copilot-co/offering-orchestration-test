@@ -2,7 +2,7 @@
 
 > Deck section: **Coordinating multiple agents** (exercise slide: Fleet, Orch)
 
-In Exercise 1 you found out why PR #42 failed: billing still reads `order.totalCents`, and `npm test` passed because billing, inventory, and support have no tests. In this exercise you use `/fleet` to close that test gap in parallel, then use `/orchestrate` to deliver a feature whose tasks depend on each other. Last, you create a Project in the GitHub Copilot app that keeps track of PR #42 across sessions.
+In Exercise 1, you found out why PR #42 failed: billing still reads `order.totalCents`, and `npm test` passed because billing, inventory, and support have no tests. In this exercise you use `/fleet` to close that test gap in parallel, then use `/orchestrate` to deliver a feature whose tasks depend on each other. Last, you create a Project in the GitHub Copilot app that keeps track of PR #42 across sessions.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -32,7 +32,7 @@ In Exercise 1 you found out why PR #42 failed: billing still reads `order.totalC
 
 ## 2A: Coordinate your agents with /fleet
 
-`/fleet` lets a main agent break one request into subtasks, run the independent ones in parallel as subagents, and combine the results. Writing tests for three unrelated modules is a good fit: the modules do not share files, so the subagents will not conflict.
+`/fleet` lets a main agent break one request into subtasks, run the independent ones in parallel as subagents, and combine the results. Writing tests for three unrelated modules is a good fit: assigning each subagent a separate test file minimizes the risk of conflicting changes.
 
 1. Start a session on a new branch named `tests/fill-gaps` (Copilot app: new session with a new
    worktree; CLI: `git switch -c tests/fill-gaps`, then `copilot`).
@@ -64,10 +64,30 @@ on a broken one. You will see this in Exercise 5.
 
 ## 2B: Orchestrate a workflow with /orchestrate
 
-While the checkout failure is being investigated, goat-app needs to continue delivering unrelated features. 
-goat-app wants customers to activate an eSIM from the storefront. 
+While the checkout failure is being investigated, the goat-app development team continues delivering new features, including eSIM activation from the storefront.
 
-**Before** reviewing the diagram and reference prompt, identify which tasks can run independently, which have dependencies, and what information must be shared between sessions.
+### Feature requirements
+
+The GOAT development team has identified the following requirements
+for eSIM activation:
+
+- Build a storefront component that allows customers to activate an eSIM.
+- Validate phone compatibility and plan eligibility.
+- Define the API contract, including endpoints, request and response
+  structures, and error handling.
+- Implement backend endpoints for creating and retrieving eSIM activations.
+- Add backend and storefront tests.
+- Validate the end-to-end activation experience.
+
+Before reviewing the diagram and reference prompt, consider:
+
+- Which tasks can run independently?
+- Which tasks depend on the output of another task?
+- What information must be shared between agents?
+- How would you divide the work across agent sessions?
+- When should the combined changes be validated?
+
+### Diagram
 
 ```mermaid
 flowchart LR
@@ -115,10 +135,7 @@ flowchart LR
 
 ## 2C: Create a Project in the GitHub Copilot app
 
-`/orchestrate` coordinates sessions for one request. A **Project** holds an ongoing goal. You come
-back to it over days, it remembers the work so far, and it can start sessions, track pull requests,
-and set up recurring tasks toward that goal. Projects are in public preview. See
-[Working with projects in the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects).
+`/orchestrate` coordinates sessions for one request. A **Project** holds an ongoing goal. You can return to it over several days, and it retains the context of your work. It can start sessions, track pull requests, and set up recurring tasks toward that goal. Projects are in public preview. See [Working with projects in the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects).
 
 1. In the Copilot app sidebar, next to **Projects**, click **+**. The **New project** page opens.
 2. Under **Which repositories should this Project use?**, search for your goat-app copy

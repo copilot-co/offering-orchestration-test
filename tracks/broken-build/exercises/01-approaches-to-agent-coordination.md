@@ -53,7 +53,7 @@ Custom agents give a specialist a role, instructions, and tools. In this track, 
    Body:
    - A brief template table with Goal, Context, Boundaries, Output, Success check.
      Context = failed run ID, PR commit SHA, failed step log, PR diff, .github/workflows/ci.yml.
-     Boundaries = read only; do not edit code, rerun CI, publish comments, or merge.
+     Boundaries = read-only investigation; do not modify source code, rerun CI, publish comments, push, or merge. The test investigator may create and remove an isolated local worktree, install dependencies, and run local tests without modifying the shared workspace.
      Output = likely cause, cited evidence, uncertainty, next useful check.
      Success check = evidence matches the run ID and commit; label anything not verified.
    - A Markdown report format with those four output sections.
@@ -138,7 +138,7 @@ Use the two notes to assess the investigation, not just which answer was longer.
 
 | Question | Finding |
 |---|---|
-| How do you think the single agent would have handled this compared to multiple agents? ||
+| Could a single agent have completed the investigation effectively? What justified using multiple agents in this scenario? ||
 | Which tasks were genuinely independent, and which depended on a prior finding? | |
 | Did the final recommendation preserve the tax calculation and update the storefront consumers? Cite evidence. | |
 | Did it explain why `npm test` passed, rather than treating that as proof the change is safe? | |

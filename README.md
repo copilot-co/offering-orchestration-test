@@ -12,7 +12,7 @@ scenario, so a trainer can match the exercises to the audience.
 
 The app lives in its own repository, [copilot-co/goat-app](https://github.com/copilot-co/goat-app),
 so it can be reused for other demos and courses. This repository holds the tracks, guides,
-scenarios, reference solutions, and the `goat.mjs` tool that applies them to your copy of goat-app.
+starting scenarios, and the `goat.mjs` tool that applies them to your copy of goat-app.
 
 ## For trainers
 
@@ -66,24 +66,12 @@ applies your track's scenario.
 |---|---|
 | `tracks/index.json` | The tracks, in picker order |
 | `tracks/track.schema.json` | The manifest format, described in [shared/docs/tracks.md](shared/docs/tracks.md) |
-| `tracks/<track>/` | `track.json`, the track README, five guides, the scenario, and reference solutions |
+| `tracks/<track>/` | `track.json`, the track README, five guides, and the starting scenario |
 | `shared/exercises/00-setup.md` | Setup for every track |
 | `shared/docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
 | `shared/skills/` | Third-party skills copied with their licenses. See `THIRD_PARTY.md`. |
-| `scripts/goat.mjs` | `list`, `validate`, `setup`, `catch-up` and `fix` |
-| `scripts/catch-up.sh`, `scripts/open-pr-42.sh` | Short wrappers around `goat.mjs` |
-
-## Falling behind
-
-Every guide ends with a **Catch up** section. In short, inside your goat-app copy:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up <track> 3   # bring main to the end of Exercise 3
-git add -A && git commit -m "Catch up to exercise 3" && git push
-```
-
-Copilot automations are configured in GitHub, not in files, so Exercise 3C has a spec to follow
-instead.
+| `scripts/goat.mjs` | `list`, `validate`, and `setup` |
+| `scripts/open-pr-42.sh` | Short wrapper around `goat.mjs` for the broken-build scenario |
 
 `goat.mjs` looks for your goat-app copy in this order: `--app <path>`, the `GOAT_APP_DIR`
 environment variable, then the current directory.

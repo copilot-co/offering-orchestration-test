@@ -6,8 +6,7 @@ scenario. Every track uses the same deck and the same five exercises. Only the s
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, setup is already done: the track scenario is applied
 > and the guides are in `training/exercises/`. Check the [Prerequisites](#prerequisites), run
-> `npm ci && npm run check` in your repo, then go straight to Exercise 1. To catch up later, run
-> `bash training/scripts/catch-up.sh N` instead of the `goat.mjs catch-up` command below.
+> `npm ci && npm run check` in your repo, then go straight to Exercise 1.
 <!-- provisioned-note -->
 
 ## Prerequisites
@@ -30,7 +29,7 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 | Repository | What it holds | Where you work |
 |---|---|---|
 | [copilot-co/goat-app](https://github.com/copilot-co/goat-app) | The GOAT store app and its CI | Your own copy. Every exercise changes it. |
-| This repository | Tracks, guides, scenarios, reference solutions, and `scripts/goat.mjs` | Clone it next to your copy and read from it. You do not change it. |
+| This repository | Tracks, guides, starting scenarios, and `scripts/goat.mjs` | Clone it next to your copy and read from it. You do not change it. |
 
 `scripts/goat.mjs` acts on your goat-app copy. It finds the copy from `--app <path>`, then the
 `GOAT_APP_DIR` environment variable, then the current directory.
@@ -116,7 +115,7 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 - [ ] Your own copy of goat-app, with `npm run check` passing on `main`
 - [ ] A track chosen and its scenario applied with `goat.mjs setup`
 
-## Catch up
+## Local-only setup
 
 If you cannot push, open pull requests, or create issues, run
 `node "$GOAT_EXERCISES/scripts/goat.mjs" setup <track> --local`. It applies the same files and

@@ -4,8 +4,6 @@
 //   node scripts/goat.mjs list
 //   node scripts/goat.mjs validate [track]
 //   node scripts/goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]
-//   node scripts/goat.mjs catch-up <track> <n> [--app <path>]
-//   node scripts/goat.mjs fix <track> [--app <path>]
 //
 // --skip-requires is for maintainers validating a track before goat-app has what it requires.
 // The goat-app checkout is found from --app, then GOAT_APP_DIR, then the current directory.
@@ -115,15 +113,9 @@ export function validateTrack(id) {
   manifest.exercises.forEach((ex, i) => {
     if (ex.n !== i + 1) errors.push(`${id}: exercise ${i + 1} is numbered ${ex.n}`);
     mustExist(ex.guide, `exercise ${ex.n} guide`);
-    mustExist(ex.solution, `exercise ${ex.n} solution`);
     for (const skill of ex.sharedSkills ?? []) {
       if (!fs.existsSync(path.join(SHARED_SKILLS, skill, "SKILL.md"))) {
         errors.push(`${id}: exercise ${ex.n} shared skill not found: ${skill}`);
-      }
-    }
-    for (const rel of ex.remove ?? []) {
-      if (path.isAbsolute(rel) || rel.split(/[\\/]/).includes("..")) {
-        errors.push(`${id}: exercise ${ex.n} remove path must stay inside the app: ${rel}`);
       }
     }
   });
@@ -141,10 +133,6 @@ export function validateTrack(id) {
     if ((step.type === "overlay" || step.type === "assets") && !step.commit) {
       errors.push(`${id}: ${step.type} needs "commit"`);
     }
-  }
-  if (manifest.fix) {
-    mustExist(manifest.fix.from, "fix");
-    if (manifest.fix.onto === "branch-pr" && !sawBranch) errors.push(`${id}: fix targets branch-pr but there is none`);
   }
   return errors;
 }
@@ -188,19 +176,8 @@ export function missingRequirements(manifest, app) {
   return (manifest.goatApp.requires ?? []).filter((req) => !checks[req](app));
 }
 
-function copyTree(src, dest, exclude = []) {
-  fs.cpSync(src, dest, {
-    recursive: true,
-    filter: (file) => {
-      const rel = path.relative(src, file);
-      if (!rel) return true;
-      return !exclude.some((pattern) =>
-        pattern.endsWith("/")
-          ? rel.split(path.sep).includes(pattern.slice(0, -1))
-          : path.basename(rel) === pattern,
-      );
-    },
-  });
+function copyTree(src, dest) {
+  fs.cpSync(src, dest, { recursive: true });
 }
 
 function assertClean(app) {
@@ -312,35 +289,6 @@ function cmdSetup(id, flags) {
   console.log(`\nThe ${manifest.title} track is set up in ${app}. Next: ${manifest.exercises[0].guide}`);
 }
 
-function cmdCatchUp(id, n, flags) {
-  const { manifest, dir } = loadTrack(id);
-  const target = Number(n);
-  if (!Number.isInteger(target) || target < 1 || target > 5) fail("Usage: goat.mjs catch-up <track> <exercise 1-5>");
-  const app = resolveApp(flags.app);
-  const exclude = manifest.catchUp?.exclude ?? ["README.md"];
-  for (const ex of manifest.exercises.slice(0, target)) {
-    console.log(`Applying ${id} ${ex.solution}`);
-    copyTree(path.join(dir, ex.solution), app, exclude);
-    for (const skill of ex.sharedSkills ?? []) {
-      console.log(`Installing shared skill ${skill}`);
-      copyTree(path.join(SHARED_SKILLS, skill), path.join(app, ".github", "skills", skill));
-    }
-    for (const rel of ex.remove ?? []) {
-      console.log(`Removing ${rel}`);
-      fs.rmSync(path.join(app, rel), { recursive: true, force: true });
-    }
-  }
-  console.log(`\nDone. In ${app}, review with 'git status', then commit and push.`);
-}
-
-function cmdFix(id, flags) {
-  const { manifest, dir } = loadTrack(id);
-  if (!manifest.fix) fail(`The ${id} track has no reference fix.`);
-  const app = resolveApp(flags.app);
-  copyTree(path.join(dir, manifest.fix.from), app);
-  console.log(`Copied the ${id} reference fix into ${app}. Run 'npm run check', then commit.`);
-}
-
 const isMain = process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const [command, ...rest] = process.argv.slice(2);
@@ -356,13 +304,7 @@ if (isMain) {
       if (!positional[0]) fail("Usage: goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]");
       cmdSetup(positional[0], flags);
       break;
-    case "catch-up":
-      cmdCatchUp(positional[0], positional[1], flags);
-      break;
-    case "fix":
-      cmdFix(positional[0], flags);
-      break;
     default:
-      fail("Usage: goat.mjs <list | validate | setup | catch-up | fix> ...\nSee the comment at the top of scripts/goat.mjs.");
+      fail("Usage: goat.mjs <list | validate | setup> ...\nSee the comment at the top of scripts/goat.mjs.");
   }
 }

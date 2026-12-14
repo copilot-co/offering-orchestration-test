@@ -41,16 +41,34 @@ test("validates the public issue form without accepting duplicate or invalid val
   assert.throws(() => parseRequest({ ...issue(), state: "closed" }), /open training request/);
 });
 
-test("includes the failed pull request guidance only for broken-build", (t) => {
+test("bundles guides without answers and includes failed pull request guidance only for broken-build", (t) => {
   for (const track of trackIds()) {
     const app = temporary(t);
     writeTraining(app, { track, environment: "fork" });
     const start = fs.readFileSync(path.join(app, "training", "README.md"), "utf8");
+    const training = path.join(app, "training");
+    assert.equal(fs.existsSync(path.join(training, "tracks", track, "solutions")), false);
+    assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "fix")), false);
+    assert.equal(fs.existsSync(path.join(training, "scripts", "catch-up.sh")), false);
+    assert.doesNotMatch(start, /catch-up/);
     if (track === "broken-build") {
       assert.match(start, /For the broken-build track, the scenario pull request is expected\s+to fail its build; use its actual number instead of 42\./);
     } else {
       assert.doesNotMatch(start, /For the broken-build track/);
     }
+  }
+});
+
+test("rejects removed catch-up and reference-fix commands", () => {
+  for (const command of ["catch-up", "fix"]) {
+    assert.throws(
+      () => execFileSync(process.execPath, [path.join(ROOT, "scripts/goat.mjs"), command, "broken-build", "1"]),
+      (error) => {
+        assert.equal(error.status, 1);
+        assert.match(error.stderr.toString(), /Usage: goat\.mjs <list \| validate \| setup>/);
+        return true;
+      },
+    );
   }
 });
 
@@ -72,7 +90,6 @@ test("prepares file scenarios, bundles working guide paths, and requires a dev c
   assert.match(guide, /\$PWD\/training\/shared\/skills\/web-design-guidelines/);
   assert.doesNotMatch(guide, /solutions branch|GOAT_EXERCISES/);
   assert.ok(fs.existsSync(path.join(training, "shared/skills/web-design-guidelines/SKILL.md")));
-  assert.ok(fs.existsSync(path.join(training, "tracks/ui-updating/solutions/exercise-1")));
   execFileSync("node", [path.join(training, "scripts/goat.mjs"), "validate"]);
 });
 

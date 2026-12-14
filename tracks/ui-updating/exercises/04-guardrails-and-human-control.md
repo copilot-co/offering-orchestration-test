@@ -7,15 +7,10 @@ let them fix the promo banner, give each one only the access its job needs, and 
 charge of when work starts, what gets posted, and which screenshots become the new baseline.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/ui-updating/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/ui-updating/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -84,9 +79,6 @@ charge of when work starts, what gets posted, and which screenshots become the n
    Ask it to "update the visual baselines". It should be refused. Then ask it to "run the
    component tests". That should work.
 
-Reference: [`solutions/exercise-4/docs/agent-access-audit.md`](../solutions/exercise-4/docs/agent-access-audit.md)
-and [`solutions/exercise-4/.github/agents`](../solutions/exercise-4/.github/agents).
-
 ## 4B: Lock down a workflow
 
 In Exercise 3, Design Review could post a comment and use the built-in report outputs, and the
@@ -142,8 +134,6 @@ In Exercise 3, Design Review could post a comment and use the built-in report ou
    It is still the only job that can write.
 5. Commit both files and merge. Push to the practice pull request once more and confirm exactly
    one new Design Review comment.
-
-Reference: [`solutions/exercise-4/.github/workflows/design-review.md`](../solutions/exercise-4/.github/workflows/design-review.md).
 
 ## 4C: Add a review checkpoint
 
@@ -204,8 +194,6 @@ Why a separate checkpoint for baselines? Updating a screenshot makes the current
 truth. If the page is wrong, the visual test passes from then on. A person should look at the new
 screenshots and compare them with the board before they become the baseline.
 
-Reference: [`solutions/exercise-4/.github/extensions/ui-review/extension.mjs`](../solutions/exercise-4/.github/extensions/ui-review/extension.mjs).
-
 ## You should now have
 
 - [ ] Trimmed agents and `docs/agent-access-audit.md` on `main`; `ui-designer` with only read and
@@ -215,12 +203,5 @@ Reference: [`solutions/exercise-4/.github/extensions/ui-review/extension.mjs`](.
       checkpoint
 - [ ] A habit: start sessions that change code in plan mode
 - [ ] The practice pull request still open, now with guarded systems watching it
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating 4
-git add -A && git commit -m "Catch up to exercise 4" && git push
-```
 
 Next: [Exercise 5: Design and run your agent system](05-design-your-agent-system.md)

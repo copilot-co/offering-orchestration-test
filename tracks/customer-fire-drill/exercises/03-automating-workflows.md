@@ -7,15 +7,10 @@ typing a prompt. You build three automations and compare who decides when each r
 does.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/customer-fire-drill/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/customer-fire-drill/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -56,8 +51,6 @@ do**. The Markdown body says **what to think about**.
    category, lists up to three open issues with the same symptom, and never repeats an email,
    phone number, card digits, or name.
    ```
-
-   Compare with [`solutions/exercise-3/.github/workflows/issue-triage.md`](../solutions/exercise-3/.github/workflows/issue-triage.md).
 
 2. Compile it:
 
@@ -130,8 +123,6 @@ flowchart LR
    Guard the ctx.agent result against null. Never write to data/.
    ```
 
-   Compare with [`solutions/exercise-3/.github/extensions/incident-triage/extension.mjs`](../solutions/exercise-3/.github/extensions/incident-triage/extension.mjs).
-
 3. Check the syntax: `node --check .github/extensions/incident-triage/extension.mjs`.
 4. Make sure `gh auth status` works in your terminal. The extension uses your `gh` login, because
    the CLI removes `GITHUB_TOKEN` from extension processes.
@@ -165,16 +156,17 @@ Copilot may use, and a prompt. It then repeats the job on its own.
      --body "The hourly ticket digest Automation posts counts here."
    ```
 
-2. Open the spec: [`solutions/exercise-3/automations/hourly-ticket-digest.md`](../solutions/exercise-3/automations/hourly-ticket-digest.md).
+2. Write your own spec for an hourly digest of open support issues, grouped by category.
+   Define how it compares counts with the previous digest without exposing personal data.
 3. Create the automation in the **Automations** tab of the Copilot app, or the **Agents** tab of
    your repository on GitHub:
    - **Trigger**: schedule, every hour
-   - **Tools**: only the three listed in the spec
-   - **Prompt**: copy it from the spec
+   - **Tools**: only those needed to read issues and previous digests, and post a digest comment
+   - **Prompt**: use your spec, with no issue closures or code changes allowed
 4. Run it once by hand (**Run now**) instead of waiting an hour.
 5. Open the run's session and check that it posted an "Hourly ticket digest" comment with counts
    by category. Billing should be the largest group.
-6. Copy the spec to `automations/hourly-ticket-digest.md` in your repository so the team can
+6. Save your spec to `automations/hourly-ticket-digest.md` in your repository so the team can
    review it, and commit it.
 
 ## Compare
@@ -195,16 +187,5 @@ Copilot may use, and a prompt. It then repeats the job on its own.
       on the tracking issue
 - [ ] An hourly Automation posting to the digest issue, with its spec committed under `automations/`
 - [ ] The bug still on `main`. Three systems now describe it the same way.
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill 3
-mkdir -p automations && cp "$GOAT_EXERCISES"/tracks/customer-fire-drill/solutions/exercise-3/automations/*.md automations/
-git add -A && git commit -m "Catch up to exercise 3" && git push
-gh aw secrets bootstrap
-```
-
-Then create the two tracking issues from 3B.1 and 3C.1, and the Automation from step 3C.3.
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md)

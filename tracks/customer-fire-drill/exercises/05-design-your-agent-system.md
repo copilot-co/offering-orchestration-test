@@ -7,17 +7,10 @@ the credits under approval, answer and close the customer issues, and watch the 
 tickets falling.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
-> | `$GOAT_EXERCISES/tracks/customer-fire-drill/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" fix customer-fire-drill` | `git fetch origin solutions && git archive FETCH_HEAD fix \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/customer-fire-drill/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -60,8 +53,6 @@ tickets falling.
    - **Vague handoffs**: does every role have a goal, inputs, and a definition of done?
    - **Unlimited automation**: does anything write without a limit or a checkpoint? Does anything
      reach customers without a person?
-
-Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
 
 ## Step 2: Run the loop on the billing incident
 
@@ -108,11 +99,11 @@ flowchart LR
 
    If it misses any of these, reject the plan and say what is missing.
 
-   No 2B pull request? Create the branch from `main` and apply the reference fix instead:
+   No 2B pull request? Create the branch from `main`, then use the same plan-first prompt above
+   to implement and review your own fix:
 
    ```bash
    git switch -c fix/autopay-discount main
-   node "$GOAT_EXERCISES/scripts/goat.mjs" fix customer-fire-drill
    ```
 
 4. **Verify and ship.** Confirm `npm run check` passes locally, then commit and push. Watch CI turn
@@ -179,22 +170,5 @@ flowchart LR
 | 3 | Issue Triage, `incident-triage`, and an hourly ticket digest |
 | 4 | Least-privilege agents, read-only customer data, a labels-only workflow, and approval checkpoints |
 | 5 | A written design, and the full loop run on a real incident |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill 5
-git add -A && git commit -m "Catch up to exercise 5" && git push
-```
-
-Then apply the reference fix on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" fix customer-fire-drill
-npm run check
-git add -A && git commit -m "Fix autopay discount and add customer credits" && git push
-```
 
 Back to the [track overview](../README.md) or the [course overview](../../../README.md).

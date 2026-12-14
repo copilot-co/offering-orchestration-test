@@ -46,15 +46,5 @@ flowchart LR
 
 | Path | Contents |
 |---|---|
-| `track.json` | The manifest that setup, catch-up and the bootstrap read |
-| `scenario/` | The PR #42 change, its description and a reference fix. Facilitator notes are in `scenario/README.md`. |
-| `solutions/exercise-N/` | Reference files, laid out like a goat-app checkout |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 3
-git add -A && git commit -m "Catch up to exercise 3" && git push
-```
+| `track.json` | The manifest that setup and the bootstrap read |
+| `scenario/` | The PR #42 change, its description. Facilitator notes are in `scenario/README.md`. |

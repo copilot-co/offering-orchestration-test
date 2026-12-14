@@ -31,14 +31,11 @@
       "n": 1,
       "title": "Approaches to agent coordination",
       "guide": "exercises/01-approaches-to-agent-coordination.md",
-      "solution": "solutions/exercise-1",
       "sharedSkills": ["web-design-guidelines"]
     },
-    { "n": 2, "title": "Coordinating multiple agents", "guide": "exercises/02-coordinating-multiple-agents.md", "solution": "solutions/exercise-2",
-      "remove": ["web/src/components/PhoneCard.tsx", "web/src/components/PhoneCard.test.tsx"] },
-    { "n": 3, "title": "Automating workflows", "guide": "exercises/03-automating-workflows.md", "solution": "solutions/exercise-3" },
-    { "n": 4, "title": "Guardrails and human control", "guide": "exercises/04-guardrails-and-human-control.md", "solution": "solutions/exercise-4" },
-    { "n": 5, "title": "Design and run your agent system", "guide": "exercises/05-design-your-agent-system.md", "solution": "solutions/exercise-5" }
-  ],
-  "catchUp": { "exclude": ["README.md", "automations/"] }
+    { "n": 2, "title": "Coordinating multiple agents", "guide": "exercises/02-coordinating-multiple-agents.md" },
+    { "n": 3, "title": "Automating workflows", "guide": "exercises/03-automating-workflows.md" },
+    { "n": 4, "title": "Guardrails and human control", "guide": "exercises/04-guardrails-and-human-control.md" },
+    { "n": 5, "title": "Design and run your agent system", "guide": "exercises/05-design-your-agent-system.md" }
+  ]
 }

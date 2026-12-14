@@ -5,15 +5,10 @@
 So far, you have started every investigation yourself. In this exercise, you build the PR #42 investigation three ways: event-driven, on demand, and scheduled. Compare who decides when it runs and what it does. These are comparison implementations, not a recommendation to deploy all three.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
->
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/broken-build/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -48,8 +43,6 @@ do**. The Markdown body says **what the agent should investigate and report**.
    The body tells the agent to read the failed job logs and the PR diff, then post one comment with
    Evidence, Qualified cause (with confidence), and Next step.
    ```
-
-   Compare with [`solutions/exercise-3/.github/workflows/ci-doctor.md`](../solutions/exercise-3/.github/workflows/ci-doctor.md).
 
 2. Compile it:
 
@@ -117,8 +110,6 @@ flowchart LR
    Guard every ctx.agent result against null or insufficient evidence. Stop before publishing if verification cannot support a diagnosis; report the failed phase.
    ```
 
-   Compare with [`solutions/exercise-3/.github/extensions/ci-triage/extension.mjs`](../solutions/exercise-3/.github/extensions/ci-triage/extension.mjs).
-
 2. Check the syntax: `node --check .github/extensions/ci-triage/extension.mjs`.
 3. Make sure `gh auth status` works in your terminal. The extension uses your `gh` login, because
    the CLI removes `GITHUB_TOKEN` from extension processes.
@@ -143,15 +134,16 @@ code.) Which parts can? (The three agents.) That split is what makes it "dynamic
 An Automation is configured where Copilot runs, not in a file. You choose a trigger, the tools
 Copilot may use, and a prompt. It then repeats the job on its own.
 
-1. Open the spec: [`solutions/exercise-3/automations/hourly-ci-failure-check.md`](../solutions/exercise-3/automations/hourly-ci-failure-check.md).
+1. Write your own spec for an hourly check of open pull requests with failed CI. Define the
+   evidence it should collect and the "Hourly CI check" comment it should produce.
 2. Create the automation in the **Automations** tab of the Copilot app, or the **Agents** tab of
    your repository on GitHub:
    - **Trigger**: schedule, every hour
-   - **Tools**: only the five listed in the spec
-   - **Prompt**: copy it from the spec
+   - **Tools**: only those needed to read pull requests, CI runs and logs, and post the comment
+   - **Prompt**: use your spec, with no code changes or merges allowed
 3. Run it once by hand (**Run now**) instead of waiting an hour.
 4. Open the run's session and check that it found PR #42 and posted an "Hourly CI check" comment.
-5. Copy the spec to `automations/hourly-ci-failure-check.md` in your repository so the team can
+5. Save your spec to `automations/hourly-ci-failure-check.md` in your repository so the team can
    review it, and commit it.
 
 ## Compare
@@ -174,16 +166,5 @@ Consider latency, cost, reliability, and maintenance. How would you prevent dupl
 - [ ] `.github/extensions/ci-triage/extension.mjs` on `main` and a `ci-triage` comment on PR #42
 - [ ] An hourly Automation, with its spec committed under `automations/`
 - [ ] PR #42 still failing. The available systems now investigate the same failure.
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 3
-mkdir -p automations && cp "$GOAT_EXERCISES"/tracks/broken-build/solutions/exercise-3/automations/*.md automations/
-git add -A && git commit -m "Catch up to exercise 3" && git push
-gh aw secrets bootstrap
-```
-
-Then create the Automation from step 3C.2.
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md)

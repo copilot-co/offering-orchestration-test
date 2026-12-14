@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/copilot-co/offering-orchestration-test/tracks/track.schema.json",
   "title": "GOAT exercise track",
-  "description": "Describes one exercise track: how to set up a learner's goat-app copy, which guides and solutions to publish, and what the environment needs. Paths are relative to the track folder unless noted.",
+  "description": "Describes one exercise track: how to set up a learner's goat-app copy, which guides to publish, and what the environment needs. Paths are relative to the track folder unless noted.",
   "type": "object",
   "required": ["id", "title", "summary", "goatApp", "environments", "requiredTools", "scenario", "exercises"],
   "additionalProperties": false,
@@ -106,41 +106,18 @@
       "maxItems": 5,
       "items": {
         "type": "object",
-        "required": ["n", "title", "guide", "solution"],
+        "required": ["n", "title", "guide"],
         "additionalProperties": false,
         "properties": {
           "n": { "type": "integer", "minimum": 1, "maximum": 5 },
           "title": { "type": "string" },
           "guide": { "type": "string" },
-          "solution": { "type": "string" },
           "sharedSkills": {
             "type": "array",
             "items": { "type": "string" },
-            "description": "Folders under shared/skills/ that this exercise installs into .github/skills/."
-          },
-          "remove": {
-            "type": "array",
-            "items": { "type": "string" },
-            "description": "App paths that this exercise's solution deletes. Catch-up removes them after copying."
+            "description": "Folders under shared/skills/ that learners copy into .github/skills/ using the exercise guide."
           }
         }
-      }
-    },
-    "catchUp": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "exclude": { "type": "array", "items": { "type": "string" } }
-      }
-    },
-    "fix": {
-      "type": "object",
-      "required": ["from"],
-      "additionalProperties": false,
-      "description": "Reference repair for the scenario, applied at the end of exercise 5.",
-      "properties": {
-        "from": { "type": "string" },
-        "onto": { "enum": ["main", "branch-pr"], "default": "main" }
       }
     }
   }

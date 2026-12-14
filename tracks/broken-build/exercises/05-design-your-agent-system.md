@@ -5,17 +5,10 @@
 In this final exercise, you document and evaluate the system you built, then use it end to end to close PR #42.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
-> | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" fix broken-build` | `git fetch origin solutions && git archive FETCH_HEAD fix \| tar -x --strip-components=1` |
->
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/broken-build/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -57,8 +50,6 @@ Justify your choices using complexity, reliability, cost, and human oversight. R
    - **Conflicting responsibilities**: do any parallel agents edit the same files?
    - **Vague handoffs**: does every role have a goal, inputs, and a definition of done?
    - **Unlimited automation**: does anything write without a limit or a checkpoint?
-
-Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
 
 ## Step 2: Run the loop on PR #42
 
@@ -144,24 +135,5 @@ flowchart LR
 | 3 | CI Doctor, `ci-triage`, and an hourly Automation |
 | 4 | Least-privilege agents, a one-output workflow, and approval checkpoints |
 | 5 | A documented system design and an end-to-end execution on a CI failure |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 5
-git add -A && git commit -m "Catch up to exercise 5" && git push
-```
-
-On the PR #42 branch, apply the reference fix:
-
-```bash
-gh pr checkout 42
-git merge main
-node "$GOAT_EXERCISES/scripts/goat.mjs" fix broken-build
-npm run check
-git add -A && git commit -m "Fix checkout refactor consumers" && git push
-```
 
 Back to the [track overview](../README.md) or the [course overview](../../../README.md).

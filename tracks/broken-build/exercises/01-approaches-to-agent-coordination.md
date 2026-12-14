@@ -7,15 +7,10 @@ of specialist agents, use one agent to triage the failure, then orchestrate a fo
 that tests whether a plausible fix is actually safe.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
->
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/broken-build/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -153,17 +148,5 @@ Use the two notes to assess the investigation, not just which answer was longer.
 - [ ] Four agents in `.github/agents/` and one skill in `.github/skills/failed-build-brief/`, on `main`
 - [ ] A triage note, reviewed delegation plan, final recommendation, and completed orchestration review
 - [ ] A qualified cause: an incomplete rename; billing still reads `order.totalCents`
-
-## Catch up
-
-If you fell behind, copy the reference files into your goat-app copy and commit them. Run this
-inside your copy:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 1
-git add .github && git commit -m "Catch up to exercise 1" && git push
-```
-
-Reference files: [`solutions/exercise-1`](../solutions/exercise-1).
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md)

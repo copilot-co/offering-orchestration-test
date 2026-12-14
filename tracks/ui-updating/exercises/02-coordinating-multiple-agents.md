@@ -9,15 +9,10 @@ In this exercise you use `/fleet` to build the independent foundations in parall
 create a Project in the GitHub Copilot app that keeps track of the redesign across sessions.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/ui-updating/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/ui-updating/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -233,15 +228,5 @@ one request and you want one place to check its status.
 - [ ] A "Storefront redesign" Project in the Copilot app, with your goat-app copy added and a status
       summary in its conversation
 - [ ] No screenshot baselines committed yet
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating 2
-npm run check
-git add -A && git commit -m "Catch up to exercise 2" && git push
-```
-
-Reference files: [`solutions/exercise-2`](../solutions/exercise-2).
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md)

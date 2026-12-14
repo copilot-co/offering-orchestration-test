@@ -2,9 +2,10 @@
 
 > Deck section: **Automating workflows** (exercise slide: Agentic, Dynamic, Automation)
 
-So far you started every design review yourself. In this exercise the review runs without you
-typing a prompt. You open a small storefront pull request, then build the same review three ways
-and compare who decides when it runs and what it does.
+So far you started every design review yourself. Here you open a small storefront pull request
+and build its review three ways: an Agentic Workflow, a Dynamic Workflow, and a Copilot
+Automation. Compare who starts each and who decides its steps; the on-demand Dynamic Workflow
+still needs you or an agent to start it.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -34,6 +35,20 @@ and compare who decides when it runs and what it does.
 - Playwright's browser is installed locally: `npx playwright install chromium`.
 - 3B needs dynamic workflows, which are experimental and need usage-based billing.
 - 3C needs access to Copilot Automations in your account or organization.
+
+## Choose before building
+
+Use [Decision 1 in the common guide](../../../shared/docs/orchestration-decisions.md#decision-1-how-should-this-task-execute).
+Which approach would you retain for design review, and which alternative would you reject?
+Record the trigger, human owner, allowed inputs/output, review gate, run trace, and
+cost/operations tradeoff. Copy the [capstone template](../../../shared/docs/AGENT-SYSTEM.md)
+to `docs/AGENT-SYSTEM.md` now and start its evidence table.
+
+The three parts below are comparison implementations, not three required production systems.
+For 3A, keep the workflow **repo-local**. After selecting Agentic Workflow, use
+[Decision 2](../../../shared/docs/orchestration-decisions.md#decision-2-if-agentic-workflow-where-does-it-live-and-how-is-it-invoked)
+to compare that default with one justified deployment alternative on paper only.
+Do not build central infrastructure. Central scheduled Agentic Workflows are not Copilot Automations.
 
 ## Open a practice pull request
 
@@ -200,6 +215,9 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 
 ## You should now have
 
+- [ ] An execution decision and separate Agentic Workflow deployment comparison in the capstone design
+- [ ] Run/session links, commit SHA, output links, and expected versus observed results for 3A, 3B and 3C
+- [ ] A named Automation owner and pause/duplicate-prevention plan; redundant recurring jobs paused after comparison
 - [ ] `.github/workflows/design-review.md` and `design-review.lock.yml` on `main`
 - [ ] A Design Review comment on the practice pull request
 - [ ] `.github/extensions/ui-review/extension.mjs` on `main` and a `ui-review` comment on the

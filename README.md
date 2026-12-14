@@ -10,6 +10,25 @@ person approving the plan.
 The deck and the five exercises are the same for everyone. A **track** picks the starting
 scenario, so a trainer can match the exercises to the audience.
 
+## Where this offering fits
+
+This is a portfolio capstone after basic agent fluency, not a feature survey. The core is
+multi-agent coordination and Copilot Automations. You practice context handoffs, custom agents,
+reusable skills, delegation, and review by building one system across five labs. Exercise 2
+includes an access-dependent cloud-agent path with an equivalent local/session handoff.
+Basic Copilot use, GitHub Intelligence, repository instructions, and MCP, plugins, and
+extensions are assumed or covered only as needed. This positioning is not an audit of other courses.
+
+Use the [shared decision and evidence guide](shared/docs/orchestration-decisions.md) throughout
+your track. First choose how to execute the task. Only if you choose an Agentic Workflow,
+separately decide how to deploy and invoke it. **Repo-local is the lab default.**
+The [capstone template](shared/docs/AGENT-SYSTEM.md) records both choices and the evidence.
+
+By the end, you should be able to justify an execution approach, coordinate bounded handoffs,
+run a recurring assignment, and review a guarded change using actual run evidence.
+Lab completion demonstrates these skills in a training scenario, not production readiness
+or measured business impact.
+
 The app lives in its own repository, [copilot-co/goat-app](https://github.com/copilot-co/goat-app),
 so it can be reused for other demos and courses. This repository holds the tracks, guides,
 scenarios, reference solutions, and the `goat.mjs` tool that applies them to your copy of goat-app.
@@ -69,6 +88,7 @@ applies your track's scenario.
 | `tracks/<track>/` | `track.json`, the track README, five guides, the scenario, and reference solutions |
 | `shared/exercises/00-setup.md` | Setup for every track |
 | `shared/docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
+| `shared/docs/orchestration-decisions.md` | Common execution choices, deployment comparison, and learner evidence for all tracks |
 | `shared/skills/` | Third-party skills copied with their licenses. See `THIRD_PARTY.md`. |
 | `scripts/goat.mjs` | `list`, `validate`, `setup`, `catch-up` and `fix` |
 | `scripts/catch-up.sh`, `scripts/open-pr-42.sh` | Short wrappers around `goat.mjs` |

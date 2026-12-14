@@ -33,6 +33,20 @@ So far, you have started every investigation yourself. In this exercise, you bui
 - 3B needs dynamic workflows, which are experimental and need usage-based billing.
 - 3C needs access to Copilot Automations in your account or organization.
 
+## Choose before building
+
+Use [Decision 1 in the common guide](../../../shared/docs/orchestration-decisions.md#decision-1-how-should-this-task-execute).
+Which approach would you retain for PR #42, and which alternative would you reject?
+Record the trigger, human owner, allowed inputs/output, review gate, run trace, and
+cost/operations tradeoff. Copy the [capstone template](../../../shared/docs/AGENT-SYSTEM.md)
+to `docs/AGENT-SYSTEM.md` now and start its evidence table.
+
+The three parts below are comparison implementations, not three required production systems.
+For 3A, keep the workflow **repo-local**. After selecting Agentic Workflow, use
+[Decision 2](../../../shared/docs/orchestration-decisions.md#decision-2-if-agentic-workflow-where-does-it-live-and-how-is-it-invoked)
+to compare that default with one justified deployment alternative on paper only.
+Do not build central infrastructure. Central scheduled Agentic Workflows are not Copilot Automations.
+
 ## 3A: Create an agentic workflow with gh-aw
 
 An agentic workflow is a Markdown file with YAML frontmatter. `gh aw compile` turns it into a
@@ -169,6 +183,9 @@ Consider latency, cost, reliability, and maintenance. How would you prevent dupl
 
 ## You should now have
 
+- [ ] An execution decision and separate Agentic Workflow deployment comparison in the capstone design
+- [ ] Run/session links, commit SHA, output links, and expected versus observed results for 3A, 3B and 3C
+- [ ] A named Automation owner and pause/duplicate-prevention plan; redundant recurring jobs paused after comparison
 - [ ] `.github/workflows/ci-doctor.md` and `ci-doctor.lock.yml` on `main`
 - [ ] A CI Doctor comment on PR #42
 - [ ] `.github/extensions/ci-triage/extension.mjs` on `main` and a `ci-triage` comment on PR #42

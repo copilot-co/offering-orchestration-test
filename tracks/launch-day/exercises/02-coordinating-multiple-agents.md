@@ -77,6 +77,12 @@ overwrite each other. Name one owner for every shared file before you split the 
 
 ## 2B: Orchestrate a Workflow with /orchestrate
 
+Before delegating, prepare [one bounded validation handoff](../../../shared/docs/orchestration-decisions.md#exercise-2-one-bounded-handoff-local-or-cloud)
+for checking the launch API and billing against the agreed contract below. Keep the existing
+local/session path, or use the access-dependent cloud path for that same task once the combined
+revision is available. Save the handoff, actual session/revision, findings and your review decision.
+A fallback or unverified demo must not be recorded as completed cloud execution.
+
 The launch offer and the storefront page depend on each other. Billing has to know what the
 storefront promises, and the storefront needs an endpoint that does not exist yet. These tasks run
 in order:
@@ -180,6 +186,7 @@ one request and you want one place to check its status.
 
 ## You should now have
 
+- [ ] One bounded handoff and reviewed validation result, identifying local/session or actual cloud execution
 - [ ] On `main`: the X2 in the catalog and inventory, `goat-esim-unlimited` with `requiresEsim`, and
       `tests/launch-catalog.test.ts`, `launch-inventory.test.ts`, `launch-plans.test.ts`,
       `launch-checkout.test.ts`

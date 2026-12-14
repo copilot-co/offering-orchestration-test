@@ -23,6 +23,10 @@ discount yet.
 
 ## Exercises
 
+Use the [common decisions and evidence guide](../../shared/docs/orchestration-decisions.md)
+throughout these five labs. Keep your single-agent baseline, choose execution before deployment,
+and bring actual run and review evidence into the capstone. Repo-local is the lab default.
+
 | # | Exercise | You build |
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | A ticket triager, a code tracer, a fix proposer, a coordinator, and the `incident-brief` and `redact-customer-data` skills. One agent compared with three on what drives the ticket spike. |

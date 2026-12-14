@@ -2,8 +2,9 @@
 
 > Deck section: **Automating workflows** (exercise slide: Agentic, Dynamic, Automation)
 
-So far you asked "are we ready?" yourself. In this exercise the readiness check runs without you
-typing a prompt. You build it three ways and compare who decides when it runs and what it does.
+So far you asked "are we ready?" yourself. Here you build the readiness check three ways:
+an Agentic Workflow, a Dynamic Workflow, and a Copilot Automation. Compare who starts each and
+who decides its steps; the on-demand Dynamic Workflow still needs you or an agent to start it.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
@@ -33,6 +34,20 @@ typing a prompt. You build it three ways and compare who decides when it runs an
   (`gh extension install github/gh-aw`), plus the Copilot CLI or the Copilot app.
 - 3B needs dynamic workflows, which are experimental and need usage-based billing.
 - 3C needs access to Copilot Automations in your account or organization.
+
+## Choose before building
+
+Use [Decision 1 in the common guide](../../../shared/docs/orchestration-decisions.md#decision-1-how-should-this-task-execute).
+Which approach would you retain for launch readiness, and which alternative would you reject?
+Record the trigger, human owner, allowed inputs/output, review gate, run trace, and
+cost/operations tradeoff. Copy the [capstone template](../../../shared/docs/AGENT-SYSTEM.md)
+to `docs/AGENT-SYSTEM.md` now and start its evidence table.
+
+The three parts below are comparison implementations, not three required production systems.
+For 3A, keep the workflow **repo-local**. After selecting Agentic Workflow, use
+[Decision 2](../../../shared/docs/orchestration-decisions.md#decision-2-if-agentic-workflow-where-does-it-live-and-how-is-it-invoked)
+to compare that default with one justified deployment alternative on paper only.
+Do not build central infrastructure. Central scheduled Agentic Workflows are not Copilot Automations.
 
 ## 3A: Create an agentic workflow with gh-aw
 
@@ -178,6 +193,9 @@ Copilot may use, and a prompt. It then repeats the job on its own.
 
 ## You should now have
 
+- [ ] An execution decision and separate Agentic Workflow deployment comparison in the capstone design
+- [ ] Run/session links, commit SHA, output links, and expected versus observed results for 3A, 3B and 3C
+- [ ] A named Automation owner and pause/duplicate-prevention plan; redundant recurring jobs paused after comparison
 - [ ] `.github/workflows/launch-check.md` and `launch-check.lock.yml` on `main`
 - [ ] A Launch check comment on a launch pull request
 - [ ] `.github/extensions/launch-readiness/extension.mjs` on `main`, and one readiness report PR

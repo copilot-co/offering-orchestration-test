@@ -24,6 +24,10 @@ five `X2 launch:` sub-issues. CI stays green. This track needs the React storefr
 
 ## Exercises
 
+Use the [common decisions and evidence guide](../../shared/docs/orchestration-decisions.md)
+throughout these five labs. Keep your single-agent baseline, choose execution before deployment,
+and bring actual run and review evidence into the capstone. Repo-local is the lab default.
+
 | # | Exercise | You build |
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | api, backend, and ui specialists, a launch coordinator and the `launch-readiness-checklist` skill. One agent compared with three on "are we ready to launch the X2?". |

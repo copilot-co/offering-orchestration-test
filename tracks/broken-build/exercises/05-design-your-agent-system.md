@@ -34,11 +34,12 @@ In this final exercise, you document and evaluate the system you built, then use
 Before drafting, decide which components you would keep, remove, or redesign for production.
 Justify your choices using complexity, reliability, cost, and human oversight. Record these decisions in the design.
 
-1. Copy the design template from the exercises repository into your goat-app copy and open it. It
-   follows the three boxes on the slide.
+1. Open `docs/AGENT-SYSTEM.md` started in Exercise 3. If you have not created it, copy the template
+   below. Do not overwrite your decisions or run evidence.
 
    ```bash
-   mkdir -p docs && cp "$GOAT_EXERCISES/shared/docs/AGENT-SYSTEM.md" docs/
+   mkdir -p docs
+   test -f docs/AGENT-SYSTEM.md || cp "$GOAT_EXERCISES/shared/docs/AGENT-SYSTEM.md" docs/
    ```
 
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:
@@ -48,7 +49,7 @@ Justify your choices using complexity, reliability, cost, and human oversight. R
    .github/workflows/ci-doctor.md, .github/extensions/ci-triage/extension.mjs,
    automations/, and docs/agent-access-audit.md. For each role, name the agent or workflow, its
    scope, who it hands off to, and its definition of done. Explain why each part uses one agent or
-   several. Leave the Owner row for me.
+   several. Preserve my existing decisions and evidence. Leave the Owner row and acceptance for me.
    ```
 
 3. Fill in the owner yourself. The owner is a person, not an agent.
@@ -59,6 +60,15 @@ Justify your choices using complexity, reliability, cost, and human oversight. R
    - **Unlimited automation**: does anything write without a limit or a checkpoint?
 
 Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
+
+Use the [common outcomes and evidence guide](../../../shared/docs/orchestration-decisions.md)
+to finish the operating contract and learner evidence table, even when starting from a reference
+design. Keep execution choice separate from Agentic Workflow deployment; compare repo-local
+with one justified alternative without building it. Link your baseline, handoffs, workflow and
+Automation runs, staged-output/denial evidence, and actual human review decisions.
+After the loop below, add the final commit, checks and reviewed change. Record missing evidence
+as not demonstrated, and leave owner/SME acceptance pending unless actually received.
+This lab demonstrates learning in a training scenario, not production readiness or business impact.
 
 ## Step 2: Run the loop on PR #42
 
@@ -133,6 +143,7 @@ flowchart LR
 ## You should now have
 
 - [ ] `docs/AGENT-SYSTEM.md` filled in, with a named owner
+- [ ] Evidence table completed with actual runs and reviews, limitations, and separate execution/deployment decisions
 - [ ] PR #42 with a CI Doctor comment, a `ci-triage` comment, a fix made under an approved plan,
       and a green CI run
 - [ ] A working agent system around the GOAT app:

@@ -29,6 +29,10 @@ This copies the board into `design/` in your goat-app copy and commits it to `ma
 
 ## Exercises
 
+Use the [common decisions and evidence guide](../../shared/docs/orchestration-decisions.md)
+throughout these five labs. Keep your single-agent baseline, choose execution before deployment,
+and bring actual run and review evidence into the capstone. Repo-local is the lab default.
+
 | # | Exercise | You build |
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | `ui-designer`, `frontend-developer` and `accessibility-reviewer`, one skill of your own and one copied from open source. One agent compared with three on how far the storefront is from the board. |

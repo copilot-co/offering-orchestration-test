@@ -25,6 +25,10 @@ that value. You do not need to edit or push the script.
 
 ## Exercises
 
+Use the [common decisions and evidence guide](../../shared/docs/orchestration-decisions.md)
+throughout these five labs. Keep your single-agent baseline, choose execution before deployment,
+and bring actual run and review evidence into the capstone. Repo-local is the lab default.
+
 | # | Exercise | You build |
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Three investigators, a coordinator and the `failed-build-brief` skill. One agent compared with three on why PR #42 fails. |

@@ -195,6 +195,12 @@ Reference: [`solutions/exercise-4/.github/extensions/ci-triage/extension.mjs`](.
 
 ## You should now have
 
+Add these to the capstone evidence table started in Exercise 3, using the
+[evidence guide](../../../shared/docs/orchestration-decisions.md#evidence-and-review).
+Label anything not executed as untested; a prose refusal alone does not demonstrate enforcement.
+
+- [ ] The actual staged-run link and configuration revision, previewed output, and confirmation that no comment was posted
+- [ ] The denied rerun attempt and evidence that no CI run started; your checkpoint review decision
 - [ ] Trimmed agents and `docs/agent-access-audit.md` on `main`
 - [ ] `ci-doctor` limited to one comment, with `{"add_comment":{"max":1,"target":"*"}}` in the lock file
 - [ ] `ci-triage` with an allowlist, a dry-run default, and an approval checkpoint

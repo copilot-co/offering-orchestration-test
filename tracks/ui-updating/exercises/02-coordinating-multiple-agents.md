@@ -113,6 +113,12 @@ radios with the same `name` do that already, and screen readers announce the leg
 
 ## 2B: Orchestrate a Workflow with /orchestrate
 
+Before delegating, prepare [one bounded validation handoff](../../../shared/docs/orchestration-decisions.md#exercise-2-one-bounded-handoff-local-or-cloud)
+for one of the accessibility or UI/UX reviews below. Keep the existing local/session path, or use
+the access-dependent cloud path for that same review once its required revision and design inputs
+are available. Save the handoff, actual session/revision, findings and your review decision.
+A fallback or unverified demo must not be recorded as completed cloud execution.
+
 The pages depend on each other and on the foundations. Checkout needs the cart that the product
 page creates, and the reviews and tests need both pages finished:
 
@@ -223,6 +229,7 @@ one request and you want one place to check its status.
 
 ## You should now have
 
+- [ ] One bounded handoff and reviewed validation result, identifying local/session or actual cloud execution
 - [ ] Five agents in `.github/agents/` on `main`
 - [ ] `web/src/styles/tokens.css`, and `web/src/styles.css` with no raw hex values
 - [ ] `ProductCard`, `StorageSelector`, `ProductPage`, `OrderSummary` and the new `CheckoutForm` in

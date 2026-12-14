@@ -224,6 +224,12 @@ Reference: [`solutions/exercise-4/.github/extensions/incident-triage/extension.m
 
 ## You should now have
 
+Add these to the capstone evidence table started in Exercise 3, using the
+[evidence guide](../../../shared/docs/orchestration-decisions.md#evidence-and-review).
+Label anything not executed as untested; a prose refusal alone does not demonstrate enforcement.
+
+- [ ] The actual staged-run link and configuration revision, previewed labels, and confirmation that no labels changed
+- [ ] Your checkpoint review decision and any denied-action evidence from the access audit
 - [ ] Trimmed agents, a required redaction step, and `docs/agent-access-audit.md` on `main`
 - [ ] `issue-triage` limited to `add-labels`, with the allowed list in the lock file config
 - [ ] `incident-triage` with an allowlist, a fix proposal, a dry-run default, and an approval

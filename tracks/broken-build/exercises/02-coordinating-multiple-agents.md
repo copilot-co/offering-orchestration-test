@@ -64,6 +64,12 @@ on a broken one. You will see this in Exercise 5.
 
 ## 2B: Orchestrate a workflow with /orchestrate
 
+Before delegating, prepare [one bounded validation handoff](../../../shared/docs/orchestration-decisions.md#exercise-2-one-bounded-handoff-local-or-cloud)
+for the contract/API mismatch check below. Keep the existing local/session path, or use the
+access-dependent cloud path for that same task once the combined revision is available.
+Save the handoff, actual session/revision, findings and your review decision. A fallback or
+unverified demo must not be recorded as completed cloud execution.
+
 While the checkout failure is being investigated, the goat-app development team continues delivering new features, including eSIM activation from the storefront.
 
 ### Feature requirements
@@ -172,6 +178,7 @@ one request and you want one place to check its status.
 
 ## You should now have
 
+- [ ] One bounded handoff and reviewed validation result, identifying local/session or actual cloud execution
 - [ ] `tests/billing.test.ts`, `tests/inventory.test.ts`, `tests/support.test.ts` on `main`
 - [ ] eSIM activation on `main`: `docs/api/esim.md`, `src/esim/esim.ts`, routes, `web/src/components/EsimActivation.tsx`,
       `tests/esim.test.ts`

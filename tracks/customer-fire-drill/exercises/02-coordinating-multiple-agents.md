@@ -77,6 +77,13 @@ the billing tests cover what is correct now, and the reproduce test comes next, 
 
 ## 2B: Orchestrate a Workflow with /orchestrate
 
+Before delegating, prepare [one bounded validation handoff](../../../shared/docs/orchestration-decisions.md#exercise-2-one-bounded-handoff-local-or-cloud)
+for checking the reproduce-test evidence and credit calculation below, using only approved
+training data. Keep the existing local/session path, or use the access-dependent cloud path for
+that same task once the combined revision is available. Save the handoff, actual session/revision,
+findings and your review decision. A fallback or unverified demo must not be recorded as completed
+cloud execution.
+
 The repair has steps that depend on each other. You cannot trust a fix until a test fails without
 it, and you cannot compute credits until the fixed invoice is right:
 
@@ -169,6 +176,7 @@ one request and you want one place to check its status.
 
 ## You should now have
 
+- [ ] One bounded handoff and reviewed validation result, identifying local/session or actual cloud execution
 - [ ] `tests/billing.test.ts`, `tests/support.test.ts`, `tests/redact.test.ts`,
       `src/support/redact.ts`, the category filter, and `docs/api/tickets.md` on `main`
 - [ ] `npm run check` passes on `main` with about 23 tests

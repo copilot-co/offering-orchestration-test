@@ -32,11 +32,12 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
 
 ## Step 1: Write the design
 
-1. Copy the design template from the exercises repository into your goat-app copy and open it. It
-   follows the three boxes on the slide.
+1. Open `docs/AGENT-SYSTEM.md` started in Exercise 3. If you have not created it, copy the template
+   below. Do not overwrite your decisions or run evidence.
 
    ```bash
-   mkdir -p docs && cp "$GOAT_EXERCISES/shared/docs/AGENT-SYSTEM.md" docs/
+   mkdir -p docs
+   test -f docs/AGENT-SYSTEM.md || cp "$GOAT_EXERCISES/shared/docs/AGENT-SYSTEM.md" docs/
    ```
 
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:
@@ -46,7 +47,8 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
    .github/workflows/design-review.md, .github/extensions/ui-review/extension.mjs,
    automations/, design/README.md and docs/agent-access-audit.md. For each role, name the agent
    or workflow, its scope, who it hands off to, and its definition of done. Explain why each part
-   uses one agent or several. Include who approves visual baselines. Leave the Owner row for me.
+   uses one agent or several. Include who approves visual baselines. Preserve my existing decisions
+   and evidence. Leave the Owner row and acceptance for me.
    ```
 
 3. Fill in the owner yourself. The owner is a person, not an agent.
@@ -57,6 +59,15 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
      checkpoint?
 
 Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
+
+Use the [common outcomes and evidence guide](../../../shared/docs/orchestration-decisions.md)
+to finish the operating contract and learner evidence table, even when starting from a reference
+design. Keep execution choice separate from Agentic Workflow deployment; compare repo-local
+with one justified alternative without building it. Link your baseline, handoffs, workflow and
+Automation runs, staged-output/denial evidence, and actual human review decisions.
+After the loop below, add the final commit, checks and reviewed change. Record missing evidence
+as not demonstrated, and leave owner/SME acceptance pending unless actually received.
+This lab demonstrates learning in a training scenario, not production readiness or business impact.
 
 ## Step 2: Run the loop on the practice pull request
 
@@ -151,6 +162,7 @@ flowchart LR
 ## You should now have
 
 - [ ] `docs/AGENT-SYSTEM.md` filled in, with a named owner
+- [ ] Evidence table completed with actual runs and reviews, limitations, and separate execution/deployment decisions
 - [ ] The practice pull request with a Design Review comment, a `ui-review` comment, a fix made
       under an approved plan, approved Linux baselines, and a green CI run
 - [ ] The "Storefront redesign" Project showing the work as done

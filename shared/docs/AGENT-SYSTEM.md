@@ -46,7 +46,7 @@ Complete one row per retained component. A schedule alone does not identify the 
 
 | Component and approach | Trigger | Human owner | Allowed targets and least privilege | Review gate | Run trace and output | Cost and operations limits |
 |---|---|---|---|---|---|---|
-| | | | | | | | |
+| | | | | | | |
 
 For each recurring component, include frequency, concurrency/fan-out, duplicate prevention,
 retry/stop behavior and how its owner pauses it. For Copilot Automations, include selected tools,

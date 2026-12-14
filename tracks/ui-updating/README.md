@@ -65,18 +65,8 @@ If your goat-app copy differs, tell Copilot the real paths in the first prompt o
 
 | Path | Contents |
 |---|---|
-| `track.json` | The manifest that setup, catch-up and the bootstrap read |
+| `track.json` | The manifest that setup and the bootstrap read |
 | `scenario/design/` | The redesign board and its written description. Facilitator notes are in `scenario/README.md`. |
-| `solutions/exercise-N/` | Reference files, laid out like a goat-app checkout |
 
 The copied skill, `web-design-guidelines`, lives in [`shared/skills`](../../shared/skills) with its
-license. Catch-up for Exercise 1 copies it into `.github/skills/`.
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating 3
-git add -A && git commit -m "Catch up to exercise 3" && git push
-```
+license. Follow Exercise 1 to copy it into `.github/skills/`.

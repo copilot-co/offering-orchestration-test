@@ -9,15 +9,10 @@ tasks depend on each other. Last, you create a Project in the GitHub Copilot app
 of the billing incident across sessions.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/customer-fire-drill/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/customer-fire-drill/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -178,18 +173,5 @@ one request and you want one place to check its status.
       summary in its conversation
 - [ ] The bug still on `main`. If you add `tests/autopay-discount.test.ts` to `main` now, it fails.
       That is the test that proves the fix in Exercise 5.
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill 2
-npm run check
-git add -A && git commit -m "Catch up to exercise 2" && git push
-```
-
-Catch-up adds the 2A work only. The 2B pull request is yours to open. If you skip it, Exercise 5
-applies the reference fix instead.
-
-Reference files: [`solutions/exercise-2`](../solutions/exercise-2).
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md)

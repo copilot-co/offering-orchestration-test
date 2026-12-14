@@ -21,7 +21,7 @@ that owns this exercises repository, so attendees can view and fork them without
    not the `COPILOT_GITHUB_TOKEN` used by an exercise.
 
 The source app stays private. The credential needs read access to it. Everything in the created
-repositories, including the app code and reference solutions, is public. Repositories inherit the organization's Actions and security policies.
+repositories, including the app code and exercise guides, is public. Repositories inherit the organization's Actions and security policies.
 
 ## Request and provision
 
@@ -56,8 +56,8 @@ Codespaces and Docker use the existing goat-app `.devcontainer/devcontainer.json
 a Dev Containers-compatible editor or CLI, not just Docker alone. The trainer does not create
 Codespaces on behalf of attendees.
 
-All repositories contain the chosen track's guides, scenarios, reference solutions, and shared
-materials under `training/`. Reference solutions are visible to anyone.
+All repositories contain the chosen track's guides, starting scenarios, and shared
+materials under `training/`.
 Attendees must configure their own authentication, Copilot access, and any exercise secrets.
 
 ## Failure and retry

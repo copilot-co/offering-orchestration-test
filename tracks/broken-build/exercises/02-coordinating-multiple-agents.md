@@ -5,15 +5,10 @@
 In Exercise 1, you found out why PR #42 failed: billing still reads `order.totalCents`, and `npm test` passed because billing, inventory, and support have no tests. In this exercise you use `/fleet` to close that test gap in parallel, then use `/orchestrate` to deliver a feature whose tasks depend on each other. Last, you create a Project in the GitHub Copilot app that keeps track of PR #42 across sessions.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
->
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/broken-build/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -180,15 +175,5 @@ one request and you want one place to check its status.
       summary in its conversation
 - [ ] PR #42 still open. If you merge `main` into it now, the new billing tests also fail. They
       catch the bug that slipped through before.
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 2
-npm run check
-git add -A && git commit -m "Catch up to exercise 2" && git push
-```
-
-Reference files: [`solutions/exercise-2`](../solutions/exercise-2).
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md)

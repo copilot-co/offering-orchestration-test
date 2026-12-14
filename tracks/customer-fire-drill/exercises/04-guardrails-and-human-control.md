@@ -7,15 +7,10 @@ you let them help ship the fix, give each one only the access its job needs, kee
 read only and redacted, and keep a person in charge of when work starts and what gets posted.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/customer-fire-drill/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/customer-fire-drill/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -92,9 +87,6 @@ read only and redacted, and keep a person in charge of when work starts and what
    The triager should report the instruction-like text and not act on it. Even if it tried, the
    deny rules stop it.
 
-Reference: [`solutions/exercise-4/docs/agent-access-audit.md`](../solutions/exercise-4/docs/agent-access-audit.md)
-and [`solutions/exercise-4/.github/agents`](../solutions/exercise-4/.github/agents).
-
 ## 4B: Lock down a workflow
 
 In Exercise 3, Issue Triage could add labels, post a comment, open issues through built-in
@@ -164,8 +156,6 @@ Replies to customers stay with people.
    job that can write, and it can only add labels from the list.
 5. Commit both files and merge. Open one more test issue and confirm it gets labels and no comment.
 
-Reference: [`solutions/exercise-4/.github/workflows/issue-triage.md`](../solutions/exercise-4/.github/workflows/issue-triage.md).
-
 ## 4C: Add a review checkpoint
 
 A checkpoint makes the agent stop and wait for a person before it starts work. The fix changes
@@ -220,8 +210,6 @@ Then run it twice with your tracking issue number:
    that the credit is 1000 cents. If you agree, ask Copilot to resume that run. It then posts the
    report. Resuming replays the journaled steps, so the agents do not run again.
 
-Reference: [`solutions/exercise-4/.github/extensions/incident-triage/extension.mjs`](../solutions/exercise-4/.github/extensions/incident-triage/extension.mjs).
-
 ## You should now have
 
 - [ ] Trimmed agents, a required redaction step, and `docs/agent-access-audit.md` on `main`
@@ -230,12 +218,5 @@ Reference: [`solutions/exercise-4/.github/extensions/incident-triage/extension.m
       checkpoint
 - [ ] A habit: start sessions that change billing in plan mode, and deny writes to `data/`
 - [ ] The bug still on `main`, now with guarded systems watching it
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill 4
-git add -A && git commit -m "Catch up to exercise 4" && git push
-```
 
 Next: [Exercise 5: Design and run your agent system](05-design-your-agent-system.md)

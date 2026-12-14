@@ -1,7 +1,7 @@
 # Track manifests
 
 Every track folder under `tracks/` has a `track.json` that describes how to provision a learner's
-goat-app copy for that track and which guides and solutions to publish. The format is defined by
+goat-app copy for that track and which guides to publish. The format is defined by
 [`tracks/track.schema.json`](../../tracks/track.schema.json). `tracks/index.json` lists the
 tracks in picker order and marks the default.
 
@@ -19,7 +19,6 @@ tracks/<id>/
   README.md             track overview, the first page a learner reads
   exercises/01..05-*.md the five guides
   scenario/             files that setup applies to goat-app
-  solutions/exercise-N/ reference files, laid out like a goat-app checkout
 ```
 
 Shared material lives in `shared/`: the setup guide, the Exercise 5 design template
@@ -41,9 +40,7 @@ Shared material lives in `shared/`: the setup guide, the Exercise 5 design templ
 | `repoSettings` | no | `actions` and `issues` booleans the learner repository needs enabled. |
 | `labels` | no | Labels created during setup (`name`, six digit `color`, `description`). |
 | `scenario` | yes | Ordered setup steps. See below. |
-| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, `solution`, optional `sharedSkills`, and optional `remove` (app paths that catch-up deletes after copying the solution). |
-| `catchUp.exclude` | no | Paths in solutions that catch-up never copies. A pattern ending in `/` matches a folder. |
-| `fix` | no | Reference repair applied in Exercise 5. `from` is a folder, `onto` is `main` or `branch-pr`. |
+| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, and optional `sharedSkills` listing skills learners copy using the guide. |
 
 Paths are relative to the track folder.
 
@@ -79,10 +76,8 @@ requests). `branch-pr` then leaves the checkout on the scenario branch.
   ],
   "exercises": [
     { "n": 1, "title": "Approaches to agent coordination",
-      "guide": "exercises/01-approaches-to-agent-coordination.md", "solution": "solutions/exercise-1" }
-  ],
-  "catchUp": { "exclude": ["README.md", "automations/"] },
-  "fix": { "from": "scenario/fix", "onto": "branch-pr" }
+      "guide": "exercises/01-approaches-to-agent-coordination.md" }
+  ]
 }
 ```
 
@@ -94,8 +89,6 @@ The example is shortened. A real manifest lists all five exercises.
 node scripts/goat.mjs list                                  # tracks and summaries
 node scripts/goat.mjs validate [track]                      # schema, paths, index.json
 node scripts/goat.mjs setup <track> [--local] [--app path] [--branch name]  # apply the scenario
-node scripts/goat.mjs catch-up <track> <n> [--app path]     # copy solutions 1 to n and shared skills
-node scripts/goat.mjs fix <track> [--app path]              # apply the reference repair
 ```
 
 `--skip-requires` lets maintainers validate a track before goat-app has a capability in

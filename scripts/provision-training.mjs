@@ -71,7 +71,7 @@ export function writeTraining(app, request) {
   fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ tracks: [selected] }, null, 2)}\n`);
   fs.cpSync(path.join(ROOT, "shared"), path.join(training, "shared"), { recursive: true });
   fs.mkdirSync(path.join(training, "scripts"));
-  for (const file of ["goat.mjs", "catch-up.sh", "open-pr-42.sh"]) {
+  for (const file of ["goat.mjs", "open-pr-42.sh"]) {
     fs.copyFileSync(path.join(ROOT, "scripts", file), path.join(training, "scripts", file));
   }
 
@@ -129,10 +129,9 @@ to fail its build; use its actual number instead of 42.` : ""}
 ## Exercises
 
 Start with [Exercise 1](tracks/${request.track}/${firstGuide}). All five guides and their
-reference files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
+scenario files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
 
-To catch up, run \`node training/scripts/goat.mjs catch-up ${request.track} N\`, then review,
-commit, and push the changes. Exercise 3 requires your own GitHub authentication and secrets;
+Exercise 3 requires your own GitHub authentication and secrets;
 the provisioning workflow does not install a Copilot token.
 `;
   fs.writeFileSync(path.join(training, "README.md"), start);

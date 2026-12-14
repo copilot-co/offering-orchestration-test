@@ -44,21 +44,5 @@ flowchart LR
 
 | Path | Contents |
 |---|---|
-| `track.json` | The manifest that setup, catch-up and the bootstrap read |
-| `scenario/` | The autopay change, the support tickets, the customer issues, and a reference fix. Facilitator notes are in `scenario/README.md`. |
-| `solutions/exercise-N/` | Reference files, laid out like a goat-app checkout |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up customer-fire-drill 3
-git add -A && git commit -m "Catch up to exercise 3" && git push
-```
-
-Catch-up never applies the billing fix. The fix ships in Exercise 5. To apply the reference fix:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" fix customer-fire-drill
-```
+| `track.json` | The manifest that setup and the bootstrap read |
+| `scenario/` | The autopay change, the support tickets, the customer issues. Facilitator notes are in `scenario/README.md`. |

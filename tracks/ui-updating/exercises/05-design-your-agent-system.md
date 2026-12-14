@@ -6,16 +6,10 @@ This is the wrap-up. You write down the system you built, then use it end to end
 promo banner, approve the first visual baselines, and close the "Storefront redesign" Project.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
-> | `$GOAT_EXERCISES/tracks/ui-updating/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/ui-updating/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -55,8 +49,6 @@ promo banner, approve the first visual baselines, and close the "Storefront rede
    - **Vague handoffs**: does every role have a goal, inputs, and a definition of done?
    - **Unlimited automation**: does anything write, or update a screenshot, without a limit or a
      checkpoint?
-
-Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
 
 ## Step 2: Run the loop on the practice pull request
 
@@ -163,17 +155,5 @@ flowchart LR
 | 3 | Design Review, `ui-review`, and a weekly drift Automation |
 | 4 | Least-privilege agents, a one-output workflow, and approval checkpoints for comments and baselines |
 | 5 | A written design, and the full loop run on a real change |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating 5
-git add -A && git commit -m "Catch up to exercise 5" && git push
-```
-
-There is no reference fix for the banner, because your banner code is your own. Use the checklist
-in step 2.4 to fix it, then follow steps 5 to 8.
 
 Back to the [track overview](../README.md) or the [course overview](../../../README.md).

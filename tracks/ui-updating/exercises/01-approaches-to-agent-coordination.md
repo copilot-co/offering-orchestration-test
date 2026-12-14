@@ -8,15 +8,10 @@ small team of specialist agents, use one agent to find the biggest redesign gaps
 a dependency-aware review to decide which changes are feasible and how to address them safely.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/ui-updating/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/ui-updating/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -214,17 +209,5 @@ Keep that dependency-first approach in mind for Exercise 5.
       `web-design-guidelines`, copied with its license
 - [ ] A triage note, reviewed delegation plan, final change plan, and completed orchestration review
 - [ ] A prioritized, dependency-aware change plan for Exercise 2
-
-## Catch up
-
-If you fell behind, copy the reference files into your goat-app copy and commit them. Catch-up
-also copies the shared skill. Run this inside your copy:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up ui-updating 1
-git add .github && git commit -m "Catch up to exercise 1" && git push
-```
-
-Reference files: [`solutions/exercise-1`](../solutions/exercise-1).
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md)

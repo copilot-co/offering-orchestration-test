@@ -5,15 +5,10 @@
 You now have agents, two workflows, and an Automation that run on their own. Before you let them help fix PR #42, give each one only the access its job needs, and keep a person in charge of when work starts and what the system publishes.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/broken-build/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
->
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/broken-build/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -70,10 +65,7 @@ You now have agents, two workflows, and an Automation that run on their own. Bef
 
    Ask it to "rerun the failed CI run". Verify that the command is denied and no CI run starts. Do not approve a permission prompt; if the rule does not match, stop and verify the syntax for your installed CLI.
 
-Reference: [`solutions/exercise-4/docs/agent-access-audit.md`](../solutions/exercise-4/docs/agent-access-audit.md)
-and [`solutions/exercise-4/.github/agents`](../solutions/exercise-4/.github/agents).
-
-Before continuing, audit the hourly Automation (or its reference spec): selected tools, trigger, comment destination, duplicate-report prevention, and human owner. Disable it if it is no longer needed.
+Before continuing, audit the hourly Automation (or your saved spec): selected tools, trigger, comment destination, duplicate-report prevention, and human owner. Disable it if it is no longer needed.
 
 ## 4B: Lock down a workflow
 
@@ -145,8 +137,6 @@ Before editing, capture the current safe outputs with `grep -m1 -o '{"add_commen
 5. Commit and push both files, open a PR, and merge. Re-run CI on PR #42 once more and confirm exactly one new CI Doctor
    comment.
 
-Reference: [`solutions/exercise-4/.github/workflows/ci-doctor.md`](../solutions/exercise-4/.github/workflows/ci-doctor.md).
-
 ## 4C: Add a review checkpoint
 
 A checkpoint makes the agent pause and wait for human approval before proceeding with a protected action.
@@ -191,8 +181,6 @@ Then run it twice:
    verifier. Read the draft in the run's progress. If you agree, ask Copilot to resume that run.
    It then posts the comment. Resuming replays the journaled steps, so the investigators do not run again.
 
-Reference: [`solutions/exercise-4/.github/extensions/ci-triage/extension.mjs`](../solutions/exercise-4/.github/extensions/ci-triage/extension.mjs).
-
 ## You should now have
 
 - [ ] Trimmed agents and `docs/agent-access-audit.md` on `main`
@@ -200,12 +188,5 @@ Reference: [`solutions/exercise-4/.github/extensions/ci-triage/extension.mjs`](.
 - [ ] `ci-triage` with an allowlist, a dry-run default, and an approval checkpoint
 - [ ] A habit: start sessions that change code in plan mode
 - [ ] PR #42 still failing, now with guarded systems watching it
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up broken-build 4
-git add -A && git commit -m "Catch up to exercise 4" && git push
-```
 
 Next: [Exercise 5: Design and run your agent system](05-design-your-agent-system.md)

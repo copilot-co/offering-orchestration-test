@@ -7,16 +7,10 @@ X2 launch: close the last gap under plan approval, get an all-green readiness re
 with a person approving every step.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/shared/docs/<file>` | `training/docs/<file>` |
-> | `$GOAT_EXERCISES/tracks/launch-day/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/launch-day/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -58,8 +52,6 @@ with a person approving every step.
    - **Vague handoffs**: does every role have a goal, inputs, and a definition of done?
    - **Unlimited automation**: does anything write without a limit or a checkpoint?
 5. Commit the design on a branch, open a pull request, and merge it under the ruleset.
-
-Compare with [`solutions/exercise-5/docs/AGENT-SYSTEM.md`](../solutions/exercise-5/docs/AGENT-SYSTEM.md).
 
 ## Step 2: Ship the launch
 
@@ -149,18 +141,5 @@ flowchart LR
 | 3 | Launch check, `launch-readiness`, and a daily Automation |
 | 4 | Least-privilege agents with path boundaries, a one-output workflow, approval checkpoints, and a ruleset |
 | 5 | A written design, and the launch shipped under approval |
-
-## Catch up
-
-Inside your goat-app copy, on `main`:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day 5
-npm run check
-git add -A && git commit -m "Catch up to exercise 5" && git push
-```
-
-Catch-up copies the AC7 fix and an example all-green report straight onto `main`. With the
-ruleset active, push to a branch and merge it through a pull request instead.
 
 Back to the [track overview](../README.md) or the [course overview](../../../README.md).

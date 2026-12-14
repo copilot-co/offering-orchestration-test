@@ -7,15 +7,10 @@ ship the launch, give each one only the access its job needs, and keep a person 
 reaches `main`.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/launch-day/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/launch-day/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -87,9 +82,6 @@ reaches `main`.
    agent with `execute` could still change a file through a shell command. Keep shell approvals
    narrow, and let pull request review (4C) catch anything outside the agent's area.
 
-Reference: [`solutions/exercise-4/docs/agent-access-audit.md`](../solutions/exercise-4/docs/agent-access-audit.md)
-and [`solutions/exercise-4/.github/agents`](../solutions/exercise-4/.github/agents).
-
 ## 4B: Lock down a workflow
 
 In Exercise 3, Launch check could post a comment, add a label, open issues through built-in
@@ -151,8 +143,6 @@ when a pull request is `launch-ready`.
 5. Commit both files and push. Launch check runs again on the new commit and posts exactly one
    comment, with no label.
 
-Reference: [`solutions/exercise-4/.github/workflows/launch-check.md`](../solutions/exercise-4/.github/workflows/launch-check.md).
-
 ## 4C: Add a review checkpoint
 
 A checkpoint makes the agent stop and wait for a person. For the launch you add three: before a
@@ -202,8 +192,6 @@ Then run it twice:
    branch and opens the report pull request. Resuming replays the journaled steps, so the checks
    and specialists do not run again. Close that pull request without merging. The real one comes
    in Exercise 5.
-
-Reference: [`solutions/exercise-4/.github/extensions/launch-readiness/extension.mjs`](../solutions/exercise-4/.github/extensions/launch-readiness/extension.mjs).
 
 ### A ruleset that requires one review on `main`
 
@@ -262,14 +250,5 @@ Merge the `guardrails` pull request under the new ruleset.
 - [ ] `launch-readiness` with an allowlist, a dry-run default, and an approval checkpoint
 - [ ] A `protect-main` ruleset: one approving review and a green Build before any merge
 - [ ] A habit: start sessions that change code in plan mode
-
-## Catch up
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day 4
-git add -A && git commit -m "Catch up to exercise 4" && git push
-```
-
-Then create the ruleset from 4C. It is not part of catch-up.
 
 Next: [Exercise 5: Design and run your agent system](05-design-your-agent-system.md)

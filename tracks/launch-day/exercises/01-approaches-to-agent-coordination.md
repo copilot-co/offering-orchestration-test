@@ -7,15 +7,10 @@ question is whether the app is ready. In this exercise you build a small team of
 use one agent to find a critical launch risk, then orchestrate a dependency-aware go/no-go review.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, the scenario is already set up and this guide is in
-> `training/exercises/`. Use these commands instead of the `$GOAT_EXERCISES` ones:
->
-> | In this guide | In a provisioned repo |
-> |---|---|
-> | `node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day N` | `bash training/scripts/catch-up.sh N` |
-> | `$GOAT_EXERCISES/tracks/launch-day/solutions/exercise-N/<path>` | `git fetch origin solutions && git archive FETCH_HEAD exercise-N/<path> \| tar -x --strip-components=1` |
-> 
-> Reference files linked below are on the `solutions` branch, under `exercise-N/`.
+> **If your trainer provisioned your repo**, the scenario is already set up.
+> This guide is in `training/tracks/launch-day/exercises/`.
+> Run commands from the repository root and use `$PWD/training` instead of
+> `$GOAT_EXERCISES` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -179,17 +174,5 @@ dependency-first approach in Exercise 2.
 - [ ] Four agents in `.github/agents/` and one skill in `.github/skills/launch-readiness-checklist/`, on `main`
 - [ ] A triage note, reviewed delegation plan, final readiness report, and completed orchestration review
 - [ ] A verdict: not ready yet. AC1 to AC7 are gaps. AC8 (`npm run check`) passes.
-
-## Catch up
-
-If you fell behind, copy the reference files into your goat-app copy and commit them. Run this
-inside your copy:
-
-```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" catch-up launch-day 1
-git add .github && git commit -m "Catch up to exercise 1" && git push
-```
-
-Reference files: [`solutions/exercise-1`](../solutions/exercise-1).
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md)

@@ -19,4 +19,5 @@ By the end of the offering, participants can:
 
 Exercise 1 introduces the system that is already configured, including the shared
 `coordinate-investigation` skill. Learners inspect and evaluate it, then coordinate specialists
-through the objective and reflect on where coordination added value. They do not build agents or skills.
+through the objective and discuss where coordination added value. They do not build agents or
+skills.

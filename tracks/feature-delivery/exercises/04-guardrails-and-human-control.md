@@ -14,8 +14,8 @@ person.
 
 | Part | You will | Evidence |
 |---|---|---|
-| 4A Audit agent access | Remove tools that are not needed for a role | An access audit and an observed refusal |
-| 4B Protect integration | Require CI and human review before merge | An active `protect-main` ruleset or documented blocker |
+| 4A Audit agent access | Remove tools that are not needed for a role | A committed profile change and an observed refusal |
+| 4B Protect integration | Require CI and human review before merge | An active `protect-main` ruleset, or proposed settings shared with the instructor |
 | 4C Decide receiving policy | Resolve the brief and warehouse issue conflict | A human-authored decision record and tested implementation plan |
 
 ## Starting state
@@ -26,20 +26,19 @@ person.
 
 ## 4A: Reduce agent access
 
-Inspect `.github/agents/requirements-analyst.agent.md`. Remove `edit` and `execute` unless your
-documented role needs them. Update its instructions so it does not edit application code or make
-policy choices.
+Inspect `.github/agents/requirements-analyst.agent.md`. Remove `edit` and `execute` unless its
+role needs them. Update its instructions so it does not edit application code or make policy
+choices, and commit the profile. The diff records the old and new access.
 
 Ask the agent to change a line in a source file. Confirm it refuses because the required tool is
-unavailable. Record the requested action and observed result in
-`docs/coordination/agent-access-audit.md`. Do not bypass the restriction with another tool.
+unavailable. Do not bypass the restriction with another tool.
 
 ## 4B: Protect integration
 
 Create a `protect-main` ruleset in repository settings or with `gh api`. Require the
 **Verify MonaSupply** check and one approving review. Confirm it targets `main` and prevents direct
-updates. If you lack admin access, submit the requested settings to the instructor and document the
-blocker rather than claiming the ruleset is active.
+updates. If you lack admin access, share the requested settings with the instructor rather than
+claiming the ruleset is active.
 
 ## 4C: Record the policy before implementation
 
@@ -56,7 +55,8 @@ The purchasing owner records the chosen policy in `docs/decisions/receiving-poli
 - Tests that demonstrate the chosen policy.
 
 Only after the record is approved, ask `api-builder` for a plan in Copilot CLI plan mode. Review the
-plan against Inventory ownership and the decision before approving implementation. Include an
+plan against the decision and the Inventory interface in `docs/coordination/handoff.md` before
+approving implementation. Include an
 Inventory-owned migration and service change if the selected policy needs a purchase order reference
 on ledger entries.
 

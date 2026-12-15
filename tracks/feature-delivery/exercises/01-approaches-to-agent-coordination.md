@@ -16,9 +16,9 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | `team-review.md` |
-| 1C Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | `multi-agent-finding.md` with a validated implementation plan |
-| 1B Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
+| 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
+| 1C Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | Validated dependencies and an implementation plan in `docs/coordination/handoff.md` |
+| 1B Reflection | 4 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
 
 ## Starting state
 
@@ -29,7 +29,7 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
   `verify-change`, and `module-boundaries` skills.
 - You evaluate and, only where needed, refine this system. You do not build agents or skills.
 
-Create the folder for your notes:
+Create the folder for the handoff file:
 
 ```bash
 mkdir -p docs/coordination
@@ -48,16 +48,15 @@ can run independently and which depend on another agent's output. Cite file line
 files.
 ```
 
-Record in `docs/coordination/team-review.md`:
+Check the summary against the files until you can answer:
 
-- **Each agent's responsibility.** One line per agent.
-- **Which responsibilities overlap.** Name the agents and whether the overlap is a problem.
+- **Each agent's responsibility.**
+- **Which responsibilities overlap,** and whether the overlap is a problem.
 - **Which tasks can run independently.** These are candidates to run at the same time.
-- **Which tasks depend on another agent's output.** Name the output each one waits for.
+- **Which tasks depend on another agent's output,** and which output each one waits for.
 
-Refine a profile only if a deficiency would block this analysis, and note the reason in
-`team-review.md`. If you notice a tool grant broader than an agent's role, note it and leave it for
-Exercise 4.
+The summary stays in your session history for 1C. Refine a profile only if a deficiency would block
+this analysis. If you notice a tool grant broader than an agent's role, leave it for Exercise 4.
 
 ## 1C: Coordinated agents: from architecture to a plan
 
@@ -75,23 +74,21 @@ flowchart TD
     E --> F[Implementation plan]
 ```
 
-Start a new Copilot CLI session and record the start time.
+Start a new Copilot CLI session for 1C so its history and `/usage` figures cover only this work.
 
 ### Plan the stages
 
-In `docs/coordination/multi-agent-finding.md`, map the work before delegating. Use the independent
-and dependent tasks you listed in 1A.
+Before delegating, decide who owns each task and what it waits for, using the independent and
+dependent tasks you identified in 1A:
 
-| Stage | Task | Owner | Inputs | Depends on | Output |
-|---|---|---|---|---|---|
-| Architectural analysis | Shared contract changes and their consumers | | | | |
-| Architectural analysis | API module, schema, and Inventory boundary | | | | |
-| Architectural analysis | Web views, navigation, and component test approach | | | | |
-| Dependency identification | Reconcile, follow up, and validate the dependency map | | | | |
-| Implementation planning | Sequence work items with owners and check criteria coverage | | | | |
+- **Architectural analysis:** shared contract changes and their consumers.
+- **Architectural analysis:** API module, schema, and Inventory boundary.
+- **Architectural analysis:** web views, navigation, and component test approach.
+- **Dependency identification:** reconcile, follow up, and validate the dependency map.
+- **Implementation planning:** sequence work items with owners and check criteria coverage.
 
 Use the independence test in the `coordinate-investigation` skill. Which tasks can run at the same
-time, and which must wait? Then choose an approach and write one sentence explaining why:
+time, and which must wait? Then choose an approach:
 
 | Approach | Use it when |
 |---|---|
@@ -118,20 +115,15 @@ Return each report separately, then one reconciliation table of agreements, cont
 unsupported claims, and work that no agent owns.
 ```
 
-While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Note
+While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Check
 whether the tasks ran at the same time and whether the main agent did any of the work itself.
 
 ### Stage 2: Identify dependencies
 
-Copy the reconciliation into `multi-agent-finding.md`:
-
-| Claim | Source agent | Status | Evidence | Agrees, conflicts, or unsupported | Deciding observation |
-|---|---|---|---|---|---|
-| | | | | | |
-
-A plausible design is not evidence. Check each proposal against the code it depends on, especially
-any proposal about where a receipt's purchase order reference is stored. For each conflict or
-unsupported claim, send one targeted follow-up to the agent best placed to answer it. For example:
+Review the reconciliation table in the `/fleet` output. A plausible design is not evidence. Check
+each proposal against the code it depends on, especially any proposal about where a receipt's
+purchase order reference is stored. For each conflict or unsupported claim, send one targeted
+follow-up to the agent best placed to answer it. For example:
 
 ```text
 Ask @api-builder: can a receipt store a purchase order id in inventory_adjustments.order_id? Cite
@@ -149,8 +141,10 @@ npm run build --workspace @monasupply/contracts
 npm test --workspace @monasupply/api -- migrations.test.ts
 ```
 
-Record the validated dependencies: which work blocks which, which decisions block which work, the
-rejected proposals and why, and who validated them.
+Write the validated dependencies in `docs/coordination/handoff.md`: which work blocks which, which
+decisions block which work and the person who owns each, and the proposals you rejected with the
+evidence. Plan mode, the requirements analyst, and Exercise 2 read this file, so keep it to what
+they need.
 
 ### Stage 3: Plan the implementation
 
@@ -158,48 +152,51 @@ This stage depends on the validated dependencies. Press <kbd>Shift</kbd>+<kbd>Ta
 plan mode and ask:
 
 ```text
-Using the validated dependencies in docs/coordination/multi-agent-finding.md, plan the
-implementation of AC1 to AC7. Do not change code. For each work item give the owner, the files it
-changes, what it depends on, which items can run in parallel, and its evidence of completion. Keep
+Using the validated dependencies in docs/coordination/handoff.md, plan the implementation of AC1 to
+AC7. Do not change code. For each work item give the owner, the files it changes, what it depends
+on, which items can run in parallel, and its evidence of completion. Keep
 one owner per shared file. Hold any work that depends on an open human decision and name that
 decision and its owner.
 ```
 
-Then ask `@requirements-analyst` to check the plan against the brief:
-
-```text
-@requirements-analyst Check the implementation plan against AC1 to AC7 and the purchasing issues.
-Report any criterion with no work item, any work item that depends on an undecided policy, and any
-item that makes a policy choice. Use the coordinate-investigation skill. Do not edit files.
-```
-
-Resolve the gaps it reports. Copy the final plan into `multi-agent-finding.md`:
+Review the plan, then add it to `handoff.md` so the analyst and Exercise 2 can read it:
 
 | Acceptance criterion | Work item | Owner | Files | Depends on | Parallel with | Evidence of completion |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-Below it, list the blocking decisions with the person who owns each, and open questions. Record the
-end time and run `/usage`.
+Ask `@requirements-analyst` to check the plan against the brief:
+
+```text
+@requirements-analyst Check the implementation plan in docs/coordination/handoff.md against AC1 to
+AC7 and the purchasing issues. Report any criterion with no work item, any work item that depends on
+an undecided policy, and any item that makes a policy choice. Use the coordinate-investigation
+skill. Do not edit files.
+```
+
+Resolve the gaps it reports and update the plan in `handoff.md`. Commit
+`docs/coordination/handoff.md`; Exercise 2 starts from it. Run `/usage` to see what the session
+consumed.
 
 ## 1B: Reflection
 
-Answer these questions in `docs/coordination/decision-record.md`. Use your start and end times,
-`/usage` figures, prompts, and follow-ups as evidence. If `/usage` does not show a figure for your
-account, write "not observable" rather than estimating it.
+Your instructor leads a short discussion of these questions. There is nothing to write. Use your
+session history, the `/tasks` view, and your `/usage` figures as evidence. If `/usage` does not show
+a figure for your account, say so rather than estimating it.
 
 1. Which parts of this task could a single agent have handled effectively?
 2. Where did coordinating multiple agents add value, and what overhead did it introduce?
 3. How will you coordinate the implementation in Exercise 2, and why? Consider the contract
    dependency, file ownership, and the decisions that are still open.
 
-Commit `docs/coordination/`. Exercise 2 starts from these files.
+Carry your answer to the third question into Exercise 2.
 
 ## You should now have
 
-- [ ] A team review of responsibilities, overlaps, and independent and dependent tasks
-- [ ] A staged plan, reconciliation table, targeted follow-up, and validated dependencies
-- [ ] An implementation plan checked against every acceptance criterion
-- [ ] A decision record answering the three reflection questions
+- [ ] A checked view of each agent's responsibility, overlaps, and independent and dependent tasks
+- [ ] Reconciled findings, a targeted follow-up, and dependencies you validated yourself
+- [ ] A committed `docs/coordination/handoff.md` with the validated dependencies and an
+      implementation plan checked against every acceptance criterion
+- [ ] A coordination approach for Exercise 2, from the discussion
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

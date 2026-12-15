@@ -14,15 +14,15 @@ fail for the right reason, and verification must wait for the fix.
 
 | Part | You will | Evidence |
 |---|---|---|
-| 2A Plan from the recommendation | Turn the accepted recommendation into ordered tasks with one owner per file | A remediation plan |
+| 2A Plan from the recommendation | Turn the accepted recommendation into ordered tasks with one owner per file | An approved plan in your session |
 | 2B Coordinate tests and fix | Run independent test work in parallel, then the dependent fix | Two regression tests that fail first, then a minimal fix |
 | 2C Verify and review | Check the result independently of the agents that built it | Passing app checks and a reviewed branch or pull request |
 
 ## Starting state
 
-- Exercise 1's `docs/coordination/multi-agent-finding.md` names a validated root cause and an
-  accepted remediation recommendation. `docs/coordination/decision-record.md` names your
-  coordination approach. Both are committed.
+- Exercise 1's committed `docs/coordination/handoff.md` names a validated root cause and an
+  accepted remediation recommendation. You chose a coordination approach in the Exercise 1
+  discussion.
 - MonaSupply runs locally. The planted release has no test for pending cancellation.
 
 ## 2A: Plan from the recommendation
@@ -32,7 +32,7 @@ fail for the right reason, and verification must wait for the fix.
 
    ```text
    Using the validated cause and accepted remediation recommendation in
-   docs/coordination/multi-agent-finding.md, plan the remediation for AC2 of the inventory accuracy
+   docs/coordination/handoff.md, plan the remediation for AC2 of the inventory accuracy
    issue. Do not change code yet. List each task, the one file it changes, its owner, what it
    depends on, and its evidence of completion. Include a service-level
    regression test in apps/api/test/orders.test.ts, an HTTP-level regression test in
@@ -40,11 +40,8 @@ fail for the right reason, and verification must wait for the fix.
    independent verification.
    ```
 
-3. Review the plan against the recommendation and record it in `docs/coordination/remediation-plan.md`:
-
-   | Task | Owner | File | Depends on | Can run in parallel with | Evidence of completion |
-   |---|---|---|---|---|---|
-   | | | | | | |
+3. Review the plan against the recommendation before you approve it. The approved plan stays in
+   your session for 2B.
 
 Check that no two tasks change the same file, that the fix depends on both tests, and that
 verification comes last. Remove any task aimed at latency or retries; Exercise 1 ruled those out.
@@ -55,7 +52,7 @@ Adapt the coordination approach you chose in Exercise 1 if the plan shows a bett
 Adapt this prompt to your plan:
 
 ```text
-/fleet Implement docs/coordination/remediation-plan.md in dependency order.
+/fleet Implement the approved remediation plan in dependency order.
 Step 1, in parallel: one @remediator task adds a focused service test in
 apps/api/test/orders.test.ts proving pending -> cancelled moves no stock and writes no adjustment.
 A second @remediator task adds the HTTP-level test in apps/api/test/integration.test.ts. Each task
@@ -88,12 +85,13 @@ unchanged with no order-linked adjustment:
 node scripts/incident/exercise-transitions.mjs
 ```
 
-If you use `/orchestrate` or separate worktrees instead of `/fleet`, keep the same order: tests
-before the fix, verification last. Open a pull request or keep a reviewed branch for Exercise 3.
+If you use `/orchestrate` or separate worktrees instead of `/fleet`, give each session its task from
+the plan and point it to `docs/coordination/handoff.md`. Keep the same order: tests before the fix,
+verification last. Open a pull request or keep a reviewed branch for Exercise 3.
 
 ## You should now have
 
-- [ ] A remediation plan with one owner per file and an explicit dependency order
+- [ ] An approved remediation plan with one owner per file and an explicit dependency order
 - [ ] Two focused regression tests that failed on the release for the expected reason
 - [ ] The minimal order transition fix and a passing verification report
 - [ ] A reproduction showing pending cancellation no longer moves stock

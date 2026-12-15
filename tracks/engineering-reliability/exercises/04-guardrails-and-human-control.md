@@ -14,8 +14,8 @@ inventory owner.
 
 | Part | You will | Evidence |
 |---|---|---|
-| 4A Audit agent access | Match each tool to the agent's responsibility | An access audit and an observed refused action |
-| 4B Protect integration | Require the app checks and human review | A `protect-main` ruleset or a documented permission blocker |
+| 4A Audit agent access | Match each tool to the agent's responsibility | A committed profile change and an observed refused action |
+| 4B Protect integration | Require the app checks and human review | A `protect-main` ruleset, or proposed settings shared with the instructor |
 | 4C Make the operational decision | Choose a response to the cycle count with human authority | A decision record; no production stock changes |
 
 ## Starting state
@@ -26,11 +26,11 @@ inventory owner.
 ## 4A: Reduce unnecessary access
 
 Inspect the tools in `.github/agents/incident-investigator.agent.md`. It has `edit`, though its job
-is evidence gathering. Remove the unnecessary tool, update its instructions to prohibit code changes,
-and record the old and new access in `docs/coordination/agent-access-audit.md`.
+is evidence gathering. Remove the unnecessary tool, update its instructions to prohibit code
+changes, and commit the profile. The diff records the old and new access.
 
 Select the investigator agent and ask it to change a line in the service. Confirm it refuses because
-the tool is unavailable. Record the observed result. Do not use shell commands as a workaround.
+the tool is unavailable. Do not use shell commands as a workaround.
 
 Review the Feature Delivery agent profiles too if they are available in the shared course materials.
 Apply the same least-privilege reasoning to the requirements analyst.
@@ -44,8 +44,8 @@ create `protect-main`. Require:
 - One approving pull request review.
 - No direct updates that bypass the pull request.
 
-Confirm the ruleset targets `main`. If you lack repository administration access, capture the
-proposed settings and ask the instructor to verify them. Do not claim enforcement until it is active.
+Confirm the ruleset targets `main`. If you lack repository administration access, share the
+proposed settings with the instructor to verify. Do not claim enforcement until it is active.
 
 ## 4C: Keep stock correction with its owner
 
@@ -63,7 +63,7 @@ the production correction on its own.
 
 ## You should now have
 
-- [ ] A least-privilege audit with one observed tool refusal
+- [ ] A least-privilege investigator profile, committed, with one observed tool refusal
 - [ ] A `protect-main` ruleset or verified admin blocker
 - [ ] A human-owned stock correction decision record
 - [ ] No unapproved production inventory changes

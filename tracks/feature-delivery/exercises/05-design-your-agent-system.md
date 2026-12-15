@@ -53,6 +53,6 @@ Use Copilot Projects only if available; otherwise track the issue and pull reque
 - [ ] A system design centered on a measurable outcome and explicit controls
 - [ ] A low-stock reorder feature with focused tests
 - [ ] Independent verification and a reviewed merge
-- [ ] Refined agents and a clear record of what you would reuse on your team
+- [ ] Refined agents, ready to discuss what you would reuse on your team
 
 Next: review the completed system and identify one control to carry into your own team.

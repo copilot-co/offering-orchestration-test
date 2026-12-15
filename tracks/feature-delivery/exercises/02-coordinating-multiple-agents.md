@@ -14,20 +14,20 @@ app. Contracts block the builders, while a dispute about partial shipments block
 | Part | You will | Evidence |
 |---|---|---|
 | 2A Coordinate work | Sequence contract-dependent tasks from your Exercise 1 implementation plan, one owner per shared file | A coordination plan |
-| 2B Hold the ownership boundary | Check implementation proposals against the boundary you validated in Exercise 1 | An agreed Inventory interface and documented owner |
+| 2B Hold the ownership boundary | Check implementation proposals against the boundary you validated in Exercise 1 | A proposed Inventory interface and its owner in `handoff.md` |
 | 2C Integrate delivery | Build the core API and web flow, then verify it | Passing checks and a reviewed pull request |
 
 ## Starting state
 
-- Exercise 1's validated implementation plan in `docs/coordination/multi-agent-finding.md` and the
-  coordination choice in `docs/coordination/decision-record.md` are committed.
+- Exercise 1's validated dependencies and implementation plan are committed in
+  `docs/coordination/handoff.md`. You chose a coordination approach in the Exercise 1 discussion.
 - MonaSupply v1.0.0 is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
 
 ## 2A: Coordinate contracts and builders
 
 1. Start a feature branch.
-2. Use the approach from your Exercise 1 decision record for bounded work, assigning
+2. Use the approach you chose in the Exercise 1 discussion for bounded work, assigning
    `packages/contracts/` to one `contracts-steward`. Do not let multiple agents edit that file.
 3. Have the steward propose types for suppliers, purchase orders, lines, and statuses. Review the
    contract before accepting it.
@@ -44,7 +44,7 @@ app. Contracts block the builders, while a dispute about partial shipments block
    Use it to review accessibility and responsive behavior. Treat it as review guidance, not a
    replacement for component tests or the business acceptance criteria.
 
-Adapt this prompt to your Exercise 1 implementation plan:
+Adapt this prompt to the implementation plan in `docs/coordination/handoff.md`:
 
 ```text
 /fleet Deliver AC1-3, AC5, and AC6 from docs/requirements/supplier-purchase-orders.md.
@@ -60,20 +60,18 @@ Run npm run lint, npm run typecheck, npm test, and npm run build before reportin
 
 Exercise 1 established where a receipt's purchase order reference belongs and who owns that change.
 During implementation, an agent may still propose a shortcut, such as writing Inventory's table from
-Purchasing or reusing `order_id`. Check each proposal against your validated dependencies, the
-`module-boundaries` skill, and `apps/api/test/migrations.test.ts` before accepting it.
+Purchasing or reusing `order_id`. Check each proposal against the validated dependencies in
+`handoff.md`, the `module-boundaries` skill, and `apps/api/test/migrations.test.ts` before accepting
+it. Decide which of these respect the boundary:
 
-Record in `docs/coordination/findings-and-decision.md`:
-
-| Proposal | Owner | Boundary test evidence | Decision |
-|---|---|---|---|
-| Purchasing writes Inventory's table directly | | | |
-| Receipts store the purchase order id in `inventory_adjustments.order_id` | | | |
-| Purchasing adds a column in its own migration | | | |
-| Inventory owns the schema change and service interface | | | |
+- Purchasing writes Inventory's table directly.
+- Receipts store the purchase order id in `inventory_adjustments.order_id`.
+- Purchasing adds a column in its own migration.
+- Inventory owns the schema change and service interface.
 
 Only the Inventory owner changes the inventory migration and stock service. If no owner is available
-in the exercise, keep receiving unimplemented and capture the proposed interface.
+in the exercise, keep receiving unimplemented and add the proposed Inventory interface and its owner
+to `handoff.md`. Exercise 4 plans receiving from it.
 
 ## 2C: Integrate in dependency order
 
@@ -91,7 +89,7 @@ a human records a policy.
 ## You should now have
 
 - [ ] A contract-first plan with one owner for shared types
-- [ ] A recorded decision that respects Inventory ownership
+- [ ] A proposed Inventory interface with its owner in `handoff.md`, respecting Inventory ownership
 - [ ] Supplier and purchase order API work for AC1 to AC3
 - [ ] A Purchasing view for AC6 with a component test
 - [ ] The third-party web design skill copied with its license and used for review

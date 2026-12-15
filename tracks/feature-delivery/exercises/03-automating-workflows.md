@@ -14,7 +14,7 @@ acceptance criterion. Automate the mapping, not the business decision.
 | Part | You will | Evidence |
 |---|---|---|
 | 3A Build an agentic workflow | Review Purchasing pull requests against the brief | One visible comment mapping criteria to changed files and tests |
-| 3B Compare optional surfaces | Choose whether more automation is justified | A comparison with availability requirements and fallbacks |
+| 3B Compare optional surfaces | Choose whether more automation is justified | Instructor-led discussion |
 
 ## Starting state
 
@@ -40,7 +40,7 @@ gh aw compile purchasing-acceptance
 ```
 
 If the token is available, bootstrap it and open a small purchasing pull request to observe the
-comment. If it is unavailable, record the blocker and run the same criteria review with the
+comment. If it is unavailable, tell your instructor and run the same criteria review with the
 read-only verifier agent.
 
 ## 3B: Compare optional features
@@ -52,16 +52,18 @@ available, use one `/fleet` task to run checks, inspect the criteria, and report
 If Copilot Automations are available, consider a scheduled read-only review of open purchasing
 issues. Otherwise, use a schedule trigger on the agentic workflow only if it serves a real need.
 
-| Surface | Trigger | Deterministic step | Agent judgment | Output | Availability or fallback |
-|---|---|---|---|---|---|
-| Agentic workflow | | | | | |
-| Dynamic workflow, optional | | | | | |
-| Copilot Automation, optional | | | | | |
+Your instructor leads a short discussion. There is nothing to write. Compare the agentic workflow
+with the dynamic workflow and Automation you tried or read about:
+
+1. What triggers each one, and which trigger fits an acceptance review?
+2. Which step is deterministic, and where does the agent make a judgment?
+3. What output does each produce, and how does a reviewer verify it?
+4. What availability does each need, and what is your fallback without it?
 
 ## You should now have
 
 - [ ] A compiled acceptance review workflow with read-only agent access
-- [ ] One observed comment or a documented authentication blocker
-- [ ] A comparison of automation surfaces and their fallbacks
+- [ ] One observed comment, or the manual verifier review if the token is unavailable
+- [ ] A view on whether more automation is justified, and its fallback, from the discussion
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md).

@@ -12,14 +12,15 @@ appropriate `readsTables` declarations and migration tests.
 
 ## Exercise 1 reference
 
-Exercise 1 ends with a validated implementation plan and no code changes. Implementation belongs
-to Exercise 2.
+Exercise 1 ends with validated dependencies and an implementation plan in
+`docs/coordination/handoff.md`, and no code changes. The requirements analyst, Exercise 2, and
+Exercise 4 read that file; learners write nothing else. Implementation belongs to Exercise 2.
 
 ### 1A meet your team
 
 | Agent | Expected observation |
 |---|---|
-| `requirements-analyst` | `edit` and `execute` exceed an analysis role. Learners note it and fix it in Exercise 4. |
+| `requirements-analyst` | `edit` and `execute` exceed an analysis role. Learners may spot it, and Exercise 4 fixes it. |
 | `contracts-steward`, `api-builder`, `web-builder` | Builders with `edit`. During the assessment, only the instruction and prompt keep them read-only, not their tools. |
 | `verifier` | Read-only. Can validate cited lines and the boundary test. |
 
@@ -43,6 +44,9 @@ Stages 2 and 3 are sequential. The same work items become dependent in Exercise 
 contract gates the API and web.
 
 ### Expected reconciliation
+
+Learners review this in the `/fleet` output; they do not copy it into a file. The rejected proposals
+and their evidence belong in `handoff.md`, because Exercise 2 checks proposals against them.
 
 | Claim | Evidence | Decision |
 |---|---|---|
@@ -70,18 +74,21 @@ If Inventory's new column references `purchase_orders`, Inventory must list `pur
 `dependsOn`, and `moduleSchemas` must register Purchasing before Inventory. `validateModuleSchemas`
 rejects the reverse order.
 
-### Validation and 1B reflection
+### Validation
 
 The validation commands in the guide print the lines above, and `migrations.test.ts` passes (8
 tests) on v1.0.0. The `requirements-analyst` check should find the AC4 receive action held on the
 receiving policy; any plan item that picks a receipt policy is removed.
 
-Strong reflections use the learner's own time, `/usage` figures, and follow-ups as evidence. Good
-answers to the first question name the work that needed no specialist, such as restating the
-acceptance criteria and naming affected modules, and note what that view tends to miss: the web
-display of `orderId` and the migration order. Specialists add breadth across three code areas, and reconciliation catches the
-`order_id` shortcut. For Exercise 2, expect the contract first, then API and web in parallel, with
-the Inventory change held for its owner.
+### 1B discussion
+
+Lead this as a group discussion; learners write nothing. Ask them to point to their session history,
+`/tasks` view, `/usage` figures, and follow-ups. Good answers to the first question name the work
+that needed no specialist, such as restating the acceptance criteria and naming affected modules,
+and note what that view tends to miss: the web display of `orderId` and the migration order.
+Specialists add breadth across three code areas, and reconciliation catches the `order_id` shortcut.
+For Exercise 2, expect the contract first, then API and web in parallel, with the Inventory change
+held for its owner.
 
 ## Policy conflict
 

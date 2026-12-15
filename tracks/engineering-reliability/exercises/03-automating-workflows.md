@@ -15,7 +15,7 @@ inspect what it reports.
 | Part | You will | Evidence |
 |---|---|---|
 | 3A Build an agentic workflow | Trigger a review for stock-moving pull requests | One visible comment mapping transitions to focused tests |
-| 3B Compare automation choices | Assess optional dynamic workflows and Automations | A short comparison based on trigger, determinism, and output |
+| 3B Compare automation choices | Assess optional dynamic workflows and Automations | Instructor-led discussion |
 
 ## Starting state
 
@@ -54,7 +54,7 @@ gh aw secrets bootstrap
 
 Commit the Markdown and generated lock file. Open a small pull request that changes order or
 inventory code, then confirm the workflow runs and leaves a reviewable comment. If you cannot
-configure the token, record that blocker and demonstrate the same review manually with the
+configure the token, tell your instructor and demonstrate the same review manually with the
 `verifier` agent.
 
 ## 3B: Compare optional surfaces
@@ -67,16 +67,18 @@ Copilot Automations are also optional and require access for your account or org
 available, schedule a read-only weekly review. Otherwise, add a scheduled trigger to the agentic
 workflow only if the team has a real need for periodic review.
 
-| Surface | Trigger | Determinism | Output | Fallback |
-|---|---|---|---|---|
-| Agentic workflow | | | | |
-| Dynamic workflow, optional | | | | |
-| Copilot Automation, optional | | | | |
+Your instructor leads a short discussion. There is nothing to write. Compare the agentic workflow
+with the dynamic workflow and Automation you tried or read about:
+
+1. What triggers each one, and which trigger fits a stock-movement review?
+2. Which steps are deterministic, and where does the agent make a judgment?
+3. What output does each produce, and how does a reviewer verify it?
+4. What is your fallback when an optional surface is not available?
 
 ## You should now have
 
 - [ ] A compiled, read-only stock movement review workflow
-- [ ] One observed workflow run or a documented secret/access blocker
-- [ ] A comparison of automation choices and their fallbacks
+- [ ] One observed workflow run, or the manual verifier review if the token is unavailable
+- [ ] A view on which automation surface fits this review, and its fallback, from the discussion
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md).

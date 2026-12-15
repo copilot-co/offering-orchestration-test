@@ -46,8 +46,9 @@ explanation. Cover pending, confirmed, fulfilled, and cancelled orders.
 If you need to read Inventory-owned tables, coordinate with the Inventory owner, declare the
 cross-module read, and test the module boundary. Do not edit production ledger data.
 
-Refine the agent profiles based on your access audit and the conflicts you resolved. Ask the
-coordinator to implement the issue, then use a different agent or person to review it.
+Refine the agent profiles based on the access you removed in Exercise 4 and the conflicts you
+resolved. Ask the coordinator to implement the issue, then use a different agent or person to review
+it.
 
 ## 5C: Show the evidence
 
@@ -61,6 +62,6 @@ issue.
 - [ ] A completed design based on the outcome, boundaries, and controls
 - [ ] A tested report with explicit expected and observed movements
 - [ ] Independently reviewed evidence and a pull request merged under the ruleset
-- [ ] Refined agent profiles and a documented coordination decision
+- [ ] Refined agent profiles and the coordination approach named in your design
 
 Next: review the completed system and identify one control to carry into your own team.

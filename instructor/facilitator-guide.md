@@ -55,22 +55,26 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Ask who owns every shared file and whether work is truly independent.
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
+- Learners write only files that another agent, session, or exercise reads: the Exercise 1 handoff
+  file, decision records, and the Exercise 5 design. Run 1B and 3B as group discussions, and ask
+  learners to cite their session history, `/tasks`, and `/usage` rather than notes.
 - Use the exercise cut lines below if the group falls behind. Preserve the learning objective, not
   optional feature demonstrations.
 
 ## Cut lines
 
-- **Exercise 1:** Keep the reconciliation and the reflection. In 1A, have the room review the
-  team together in two minutes. In 1C, Engineering Reliability already uses two specialists in stage 1;
-  Feature Delivery can drop `web-builder` from stage 1, since `api-builder` still surfaces the
-  ledger reference conflict. Validation and the stage 3 recommendation or plan are never cut.
+- **Exercise 1:** Keep the reconciliation, the handoff file, and the 1B discussion. In 1A, have the
+  room review the team together in two minutes. In 1C, Engineering Reliability already uses two
+  specialists in stage 1; Feature Delivery can drop `web-builder` from stage 1, since `api-builder`
+  still surfaces the ledger reference conflict. Validation and the stage 3 recommendation or plan
+  are never cut.
 - **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce
   implementation to the highest-value acceptance path, but require one focused test and a verifier
   report.
 - **Exercise 3:** Require the workflow spec and permission review. If the secret is unavailable,
   use the manual verifier fallback and do not spend class time on authentication troubleshooting.
-- **Exercise 4:** Require the tool-access audit and decision record. An administrator may verify
-  ruleset settings after class if learners lack repository administration.
+- **Exercise 4:** Require the tool removal with an observed refusal, and the decision record. An
+  administrator may verify ruleset settings after class if learners lack repository administration.
 - **Exercise 5:** Complete the design and a focused vertical slice. Capture remaining work in the
   issue with an owner and evidence.
 

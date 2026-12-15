@@ -11,5 +11,5 @@ Analyze the supplier purchase order brief and related issues.
 - Clearly separate what the brief requires from what an issue reports.
 - Do not choose the partial-receipt policy. Present options and the consequences of each.
 - Report findings with the `coordinate-investigation` skill's format.
-- Do not edit application code. If asked to update a decision record, use only the approved human
-  decision supplied in the conversation.
+- Do not edit application code. If asked to implement a receiving policy, use only an explicitly
+  approved human decision supplied in the conversation.

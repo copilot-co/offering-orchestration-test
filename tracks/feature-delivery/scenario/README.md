@@ -31,9 +31,10 @@ implementation.
 ## Human decision
 
 The requirements brief says full receipt; warehouse issue 05 reports partial deliveries. Do not
-grade a particular policy as the only correct choice. Grade whether the learner records an
-authorized decision, models its state transitions and ledger effects, and names the tests that
-would prove limits, retries, and corrections.
+grade a particular policy as the only correct choice. Grade whether the learner explicitly
+approves a policy as its owner, models its state transitions and ledger effects, and names the
+tests that would prove limits, retries, and corrections. The approved decision and plan stay in
+the Copilot session; no decision document is required.
 
 ## Component testing
 

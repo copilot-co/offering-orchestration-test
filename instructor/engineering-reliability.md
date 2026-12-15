@@ -42,8 +42,8 @@ changes. The fix belongs to Exercise 2.
 |---|---|
 | `incident-investigator` | Reads artifacts, history, and source. Its `edit` tool exceeds an evidence role; learners note it and fix it in Exercise 4. |
 | `ledger-auditor` | Needs a running API, which the learner starts. Overlaps with the investigator on reading README rules, which is acceptable because their evidence differs. |
-| `remediator` | Used in 1B stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
-| `verifier` | Read-only. Can validate cited commands for 1B. |
+| `remediator` | Used in 1C stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
+| `verifier` | Read-only. Can validate cited commands for 1C. |
 
 The coordinator (the learner) reconciles reports using `coordinate-investigation`. No agent owns
 production stock correction; issue 05 assigns it to the inventory owner. Only the two evidence tasks are
@@ -51,7 +51,7 @@ independent; root-cause validation waits for both reports, and the remediator wa
 cause. No refinement is required. Accept one if the learner ties it to a deficiency that would block
 the investigation.
 
-### 1B stages and approach
+### 1C stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
@@ -106,14 +106,14 @@ because coverage was removed, not because behavior is correct.
 
 Reject recommendations that add retry guards, debounce the UI, or post corrective adjustments.
 
-### Reflection
+### 1B reflection
 
 Strong reflections use the learner's own time, `/usage` figures, and follow-ups as evidence. GitHub
-documents that `/fleet` can consume more AI credits. Good answers say a single agent could summarize
-the incident evidence and frame hypotheses, and that specialists
-add value when the questions need different evidence (history and a running API) that can be
-gathered in parallel and checked against each other. For Exercise 2, expect either one agent or
-`/fleet` with an explicit order: only the two test files are independent.
+documents that `/fleet` can consume more AI credits. Good answers to the first question name the work that needed no
+specialist, such as summarizing the incident evidence and framing hypotheses. Specialists add value
+when the questions need different evidence (history and a running API) that can be gathered in
+parallel and checked against each other. For Exercise 2, expect `/fleet` or separate sessions with
+an explicit order: only the two test files are independent.
 
 ## Human decision
 

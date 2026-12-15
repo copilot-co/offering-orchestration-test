@@ -7,8 +7,8 @@ skills, and basic agent delegation before the session.
 By the end of the offering, participants can:
 
 1. Derive tasks and dependencies from business requirements before choosing a coordination approach.
-2. Choose between a single agent, parallel subagents, and coordinated sessions based on task
-   independence, shared files, and dependency order.
+2. Choose between parallel subagents and coordinated sessions based on task independence, shared
+   files, and dependency order.
 3. Evaluate agent findings against source evidence, reproduce claims, and resolve conflicting
    conclusions.
 4. Verify engineering outcomes through focused tests and repository checks.

@@ -28,7 +28,7 @@ Inventory owner. The purchasing owner decides the receiving policy (issue 05). T
 architecture analyses are independent while read-only; dependency validation waits for all three, and
 the plan waits for validated dependencies. No refinement is required.
 
-### 1B stages and approach
+### 1C stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
@@ -70,15 +70,16 @@ If Inventory's new column references `purchase_orders`, Inventory must list `pur
 `dependsOn`, and `moduleSchemas` must register Purchasing before Inventory. `validateModuleSchemas`
 rejects the reverse order.
 
-### Validation and reflection
+### Validation and 1B reflection
 
 The validation commands in the guide print the lines above, and `migrations.test.ts` passes (8
 tests) on v1.0.0. The `requirements-analyst` check should find the AC4 receive action held on the
 receiving policy; any plan item that picks a receipt policy is removed.
 
-Strong reflections use the learner's own time, `/usage` figures, and follow-ups as evidence. A
-single agent could restate the acceptance criteria and name affected modules, but often misses the
-web display of `orderId` or the migration order. Specialists add breadth across three code areas, and reconciliation catches the
+Strong reflections use the learner's own time, `/usage` figures, and follow-ups as evidence. Good
+answers to the first question name the work that needed no specialist, such as restating the
+acceptance criteria and naming affected modules, and note what that view tends to miss: the web
+display of `orderId` and the migration order. Specialists add breadth across three code areas, and reconciliation catches the
 `order_id` shortcut. For Exercise 2, expect the contract first, then API and web in parallel, with
 the Inventory change held for its owner.
 

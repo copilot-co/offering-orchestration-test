@@ -61,7 +61,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 ## Cut lines
 
 - **Exercise 1:** Keep the reconciliation and the reflection. In 1A, have the room review the
-  team together in two minutes. In 1B, Engineering Reliability already uses two specialists in stage 1;
+  team together in two minutes. In 1C, Engineering Reliability already uses two specialists in stage 1;
   Feature Delivery can drop `web-builder` from stage 1, since `api-builder` still surfaces the
   ledger reference conflict. Validation and the stage 3 recommendation or plan are never cut.
 - **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce

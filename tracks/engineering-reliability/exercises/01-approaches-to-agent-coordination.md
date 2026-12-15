@@ -17,8 +17,8 @@ recommendation.
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
 | 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | `team-review.md` |
-| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | `multi-agent-finding.md` with a validated cause and recommendation |
-| Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
+| 1C Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | `multi-agent-finding.md` with a validated cause and recommendation |
+| 1B Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
 
 ## Starting state
 
@@ -67,7 +67,7 @@ Refine a profile only if a deficiency would block this investigation, and note t
 `team-review.md`. If you notice a tool grant broader than an agent's role, note it and leave it for
 Exercise 4.
 
-## 1B: Coordinated agents: from evidence to recommendation
+## 1C: Coordinated agents: from evidence to recommendation
 
 Your team takes the incident through three stages: two specialists gather evidence in parallel, you
 validate the root cause, and the remediator recommends a fix.
@@ -169,7 +169,7 @@ latency or retries, and anything that changes inventory data. Ask a follow-up if
 is missing a test or a preserved transition. Record the accepted recommendation, open questions, and
 decisions that belong to a person. Record the end time and run `/usage`.
 
-## Reflection
+## 1B: Reflection
 
 Answer these questions in `docs/coordination/decision-record.md`. Use your start and end times,
 `/usage` figures, prompts, and follow-ups as evidence. If `/usage` does not show a figure for your

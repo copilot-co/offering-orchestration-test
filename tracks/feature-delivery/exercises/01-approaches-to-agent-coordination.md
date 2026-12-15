@@ -17,8 +17,8 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
 | 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | `team-review.md` |
-| 1B Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | `multi-agent-finding.md` with a validated implementation plan |
-| Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
+| 1C Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | `multi-agent-finding.md` with a validated implementation plan |
+| 1B Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
 
 ## Starting state
 
@@ -59,7 +59,7 @@ Refine a profile only if a deficiency would block this analysis, and note the re
 `team-review.md`. If you notice a tool grant broader than an agent's role, note it and leave it for
 Exercise 4.
 
-## 1B: Coordinated agents: from architecture to a plan
+## 1C: Coordinated agents: from architecture to a plan
 
 Your team takes the requirements through three stages: three specialists analyze the architecture in
 parallel, you validate the dependencies, and the plan is checked against the brief.
@@ -182,7 +182,7 @@ Resolve the gaps it reports. Copy the final plan into `multi-agent-finding.md`:
 Below it, list the blocking decisions with the person who owns each, and open questions. Record the
 end time and run `/usage`.
 
-## Reflection
+## 1B: Reflection
 
 Answer these questions in `docs/coordination/decision-record.md`. Use your start and end times,
 `/usage` figures, prompts, and follow-ups as evidence. If `/usage` does not show a figure for your

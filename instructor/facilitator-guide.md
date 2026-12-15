@@ -21,7 +21,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Exercise 1 | 20 | Validate one decisive finding and carry it into Exercise 2 in session |
 | Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
 | Break | 10 | |
-| Exercise 3 | 45 | 3A agentic review workflow (25), 3B project automation (15), 3C reflection (5) |
+| Exercise 3 | 45 | 3A agentic review workflow (25), 3B Copilot automation (15), 3C reflection and comparison (5) |
 | Exercise 4 | 30 | 4A agent tools (7), 4B workflow guardrails (5), 4C ruleset (5), 4D human control (10), reflection (3) |
 | Exercise 5 | 20 | 5A design (5), 5B execute (10), 5C independently verify and reflect (5) |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
@@ -40,16 +40,25 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    on the learner repository and the scenario branch pushed. Review
    `shared/docs/coordination-by-surface.md`. `/orchestrate` is available only in the Copilot app;
    `/fleet` in the CLI and app; GitHub.com learners coordinate separate sessions with handoff briefs.
-5. Before Exercise 3, have learners complete the preflight in their track guide: `gh aw version`,
-   `gh aw init`, `gh aw doctor`, Copilot authentication, `gh repo set-default`, and
-   `gh auth refresh -s project`. Projects link only to repositories with the same owner, so for
-   organization-provisioned repositories confirm learners can create projects in that
-   organization; otherwise plan the 3B demonstration. Decide with the account owner whether workflows use
-   organization-billed `copilot-requests: write` or a `COPILOT_GITHUB_TOKEN` secret. Never put
-   credentials in training issue text or commit them.
-   Prepare the fallbacks: a rehearsal repository with a completed run of the track's workflow
-   (share the run URL for `gh aw audit`) and a project with the 3B workflows configured for a
-   demonstration. Confirm dynamic workflow access only if you plan to mention the optional challenge.
+5. Before Exercise 3, separate your preparation from the learners'.
+   - **Learners** complete `shared/docs/automation-preflight.md` before the session: `gh aw
+     version`, `gh aw init`, `gh aw doctor`, Copilot inference for workflows,
+     `gh repo set-default`, and a check that **Automations** appears in the Copilot app. Send it
+     with the joining instructions. Nothing in it should be installed during the timed exercise.
+   - **You** decide with the account owner whether workflows use organization-billed
+     `copilot-requests: write` (organization-owned repositories only) or a `COPILOT_GITHUB_TOKEN`
+     secret. Never put credentials in training issue text or commit them. Pin or record the gh-aw
+     version you rehearse with (`gh aw version`; v1.4.8 at the last check).
+   - **Copilot Automations:** cloud automations need a private or internal repository, so they
+     are unavailable in public provisioned repositories and forks. Expect learners to use local
+     automations in the Copilot app. Confirm your organization allows Copilot cloud agent and
+     automations for the rehearsal repository, and that run-now works there.
+   - **Fallbacks:** a private rehearsal repository with a completed run of the track's workflow
+     (share the run URL for `gh aw audit`) and a shared cloud automation running the track's 3B
+     prompt with run history. The learner guides also contain a labeled reference output for 3A.
+   - GitHub Projects automation is an optional comparison. Prepare a project only if you plan to
+     demonstrate it. Confirm dynamic workflow access only if you plan to mention the optional
+     extension.
 6. Confirm the organization can create public training repositories and the provisioning token has
    the required organization permissions.
 7. Check access to optional features. Prepare the documented fallbacks; do not make previews a
@@ -86,9 +95,10 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - **Exercise 2:** Keep the failure-before-fix or contract-before-API checkpoint. Skip all stretch
   work. Start verification before the end of the block; use flexible time for pending CI.
 - **Exercise 3:** Keep the 3A definition review, compile, and one evaluated review. Use the reference
-  run and verifier fallback if credentials are unavailable or no review appears within 5 minutes.
-  In 3B, keep one triggered automation; demonstrate it if project permissions are missing. Never
-  cut 3A to fit the optional Dynamic Workflows challenge.
+  run or the guide's reference output if credentials are unavailable or no review appears within
+  5 minutes. In 3B, keep one created and evaluated automation run; switch to the manual-run fallback
+  and your shared automation demonstration if the app or policy blocks it. Skip the Projects
+  comparison first. Never cut 3A to fit the optional dynamic workflows extension.
 - **Exercise 4:** Keep 4A's restriction with the refusal interpreted against the tool list, and
   4D's owner approval and unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as
   an instructor demonstration if learners lack admin access. Both tracks stop at a reviewed plan.

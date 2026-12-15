@@ -9,13 +9,15 @@ shows the equivalent path on each surface.
 |---|---:|---|---|
 | Copilot cloud agent on GitHub.com | 1, 2, 5 | Cloud agent enabled on the learner repository with the scenario branch pushed | Use Copilot CLI or the Copilot app with the prepared checkout |
 | `/orchestrate` in the Copilot app | 2 | Built-in skill in the Copilot app; availability depends on context. Not in Copilot CLI or on GitHub.com | `/fleet` for the parallel step with single-agent prompts for the ordered steps, or separate sessions with handoff briefs |
-| GitHub Projects automation | 3 | Permission to create and link a project for the learner repository's owner; `gh auth refresh -s project` | Instructor demonstrates the same built-in workflows while learners predict each result |
-| Dynamic workflows (optional challenge) | 3 | Public preview in Copilot CLI with experimental features on and in the Copilot app; not Copilot on the web or legacy request-based annual plans | Skip the challenge; no exercise depends on it |
+| Copilot Automations | 3 | Local automations in the Copilot app. Cloud automations need a private or internal repository, a paid Copilot plan, write access, and cloud agent and automations allowed; not available in public repositories | Run the prompt once in an ordinary session as a manual run, and watch the instructor's shared cloud automation |
+| Dynamic workflows (optional extension) | 3 | Public preview in the Copilot app, Copilot CLI with experimental features on, and the Copilot SDK; not Copilot on the web or legacy request-based annual plans | Skip the extension; no exercise depends on it |
 | Copilot Projects (optional) | 5 | Projects preview available in the Copilot app | Coordinate in a Copilot session and use the branch or pull request for human review |
 
 The GitHub Agentic Workflow extension is used in Exercise 3A, not as optional preview content.
-Learners install it and configure Copilot authentication during the Exercise 3 preflight. It needs
-GitHub Actions and either organization-billed `copilot-requests: write` or a repository
-`COPILOT_GITHUB_TOKEN` secret. If the class cannot configure either, learners tell the instructor,
-evaluate the instructor's reference run, and apply the workflow instructions with the read-only
-verifier rather than sharing credentials.
+Learners install it and configure Copilot authentication during the
+[Exercise 3 preflight](automation-preflight.md). It needs GitHub Actions and either
+organization-billed `copilot-requests: write` or a repository `COPILOT_GITHUB_TOKEN` secret. If the
+class cannot configure either, learners tell the instructor and evaluate the instructor's run or the
+labeled reference output in their guide, rather than sharing credentials. Learner repositories are
+public by default, so Exercise 3B uses local automations unless a learner has a private or internal
+repository. GitHub Projects built-in automation is an optional instructor comparison only.

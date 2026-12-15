@@ -28,7 +28,7 @@ upstream repository.
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | A validated root cause, remediation recommendation, and coordination approach for Exercise 2 |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | An approved remediation plan, a tested fix, and observed passing checks |
-| 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request review workflow that reports untested stock transitions, and a project that tracks reliability work automatically |
+| 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request review workflow that reports untested stock transitions, and a Copilot automation that prepares a daily reliability watch |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | A least-privilege agent, a reviewed workflow boundary, a verified ruleset, and an owner-approved stock correction plan |
 | 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A design in Copilot and an independently verified reconciliation check ready for human review |
 

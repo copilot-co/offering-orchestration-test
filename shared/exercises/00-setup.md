@@ -11,21 +11,41 @@ tracks use the same five exercises and the same learning objectives.
 
 ## Prerequisites
 
+### All learners
+
 | Tool or access | Needed for | Check |
 |---|---|---|
 | Node.js 24 and npm 10+ | MonaSupply uses a Node 24 native SQLite dependency | `node --version` and `npm --version` |
-| Git and [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, issues, pull requests, CI, and rulesets | `gh auth status` |
-| Copilot CLI (`copilot`) | One option for Exercises 1 and 2; used in later exercises | `copilot --version` |
-| GitHub Copilot app | One option for Exercises 1 and 2, including `/orchestrate`; optional Projects later | Check feature access in the app |
-| [Copilot on the web](https://github.com/copilot) | One option for Exercises 1 and 2 | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
-| gh-aw extension | Exercise 3 agentic workflow | `gh extension install github/gh-aw`, then `gh aw version` |
-| Copilot Automations access | Optional Exercise 3 comparison | Automations tab in the Copilot app |
-| Usage-based billing | Optional dynamic workflows | Confirm with your administrator |
+| Git and [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, issues, pull requests, CI, rulesets, and agentic workflows | `gh auth status` |
+| One Copilot surface | Every exercise | See the options below |
 
-Optional capabilities have documented fallbacks in the guides and track manifest. They are not
-required to complete the learning objectives. GitHub CLI (`gh`) and Copilot CLI (`copilot`) are
-separate tools. The [coordination by surface guide](../docs/coordination-by-surface.md) explains
-the difference and what each Copilot surface supports.
+Choose one Copilot surface and keep it for the course:
+
+| Surface | Covers | Check |
+|---|---|---|
+| GitHub Copilot app | Every exercise, including `/orchestrate`, Exercise 3B automations, and dynamic workflows | Check feature access in the app |
+| Copilot CLI (`copilot`) | Every exercise except Exercise 3B, which needs the app or its fallback | `copilot --version` |
+| [Copilot on the web](https://github.com/copilot) | Exercises 1, 2, 4, and 5, and writing the Exercise 3A workflow; Exercise 3B needs the app or its fallback | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
+
+If you want to do every hands-on activity without switching clients, choose the Copilot app.
+GitHub CLI (`gh`) and Copilot CLI (`copilot`) are separate tools. The
+[coordination by surface guide](../docs/coordination-by-surface.md) explains the difference and
+what each Copilot surface supports.
+
+### Exercise 3 preflight
+
+Complete the [Exercise 3 preflight](../docs/automation-preflight.md) before the session. It covers:
+
+| Applies to | Tool or access | Needed for | Without it |
+|---|---|---|---|
+| All learners | gh-aw extension, `gh aw init`, and GitHub Actions on the learner repository | Exercise 3A | Evaluate the instructor's run or the reference output |
+| Feature-specific | Copilot inference for workflows: organization billing or a `COPILOT_GITHUB_TOKEN` secret | Exercise 3A live run | Evaluate the instructor's run or the reference output |
+| Feature-specific | Automations in the Copilot app, or cloud automations in a private or internal repository | Exercise 3B | Manual run and instructor demonstration |
+| Optional | Dynamic workflows access | Optional Exercise 3 extension | Skip it |
+
+Optional and feature-specific capabilities have documented fallbacks in the guides and track
+manifest. They are not required to complete the learning objectives. A fallback is evaluation
+practice, not a substitute live run.
 
 ## Two repositories
 

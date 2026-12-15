@@ -44,6 +44,9 @@ and controls when they fit. Watch the work, pass relevant evidence at each hando
 the results diverge from your plan. You may refine an agent instruction or tool grant if you
 observe a gap, without relaxing the required controls.
 
+The [coordination by surface guide](../../../shared/docs/coordination-by-surface.md) lists the
+commands for each surface.
+
 - **Copilot CLI or app:** Use the prepared checkout and a working branch. Coordinate in one
   session or use separate sessions if the work benefits from isolation.
 - **Copilot on the web:** With cloud agent enabled, use the pushed branch that contains the

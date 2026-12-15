@@ -67,6 +67,11 @@ remediator would recommend from unvalidated claims. On the web, learners coordin
 sessions themselves. If the auditor cannot reach the local training API, the learner supplies
 observed probe output while the source investigation runs.
 
+Map check: before the stage prompts, learners fill in owner, waits for, and checkpoint for each
+task. Expect the investigator and auditor with no prerequisite beyond the evidence and a running API; the
+learner and `verifier` validating after both reports; and the remediator waiting for the validated
+cause. Accept any reason that names the dependency, not the tool.
+
 ### Expected reconciliation
 
 Learners reconcile this in their session; they do not copy it into a file. Observed with the
@@ -116,8 +121,11 @@ history, task activity, and follow-ups. Usage figures are optional. GitHub docum
 more AI credits. Good answers to the first question name the work that needed no specialist, such
 as summarizing the incident evidence and framing hypotheses. Specialists add value
 when the questions need different evidence (history and a running API) that can be gathered in
-parallel and checked against each other. For Exercise 2, expect `/fleet` or separate sessions with
-an explicit order: only the two test files are independent.
+parallel and checked against each other. For Exercise 2, expect a staged plan named by approach:
+the two test files in parallel, a failure checkpoint, the fix as single-agent work, then
+independent verification and approval. Any route fits: `/orchestrate` in the app, `/fleet` plus
+ordered prompts, or separate sessions with handoff briefs. A route that starts the fix before both
+failures are confirmed is a coordination error.
 
 ## Exercise 3 reference
 

@@ -11,7 +11,8 @@ Exercise 1 produced a validated root cause and a remediation recommendation. Now
 ## Goal (35 minutes)
 
 Use the validated recommendation to run two independent tests, gate the fix on their failures, and review the fix
-with independent verification.
+with independent verification. Choose a coordination route and keep every handoff and checkpoint
+visible.
 
 ## Starting state
 
@@ -22,12 +23,45 @@ with independent verification.
 
 ## Plan from the recommendation (5 minutes)
 
-Independent work: the two test files, one `remediator` task per file. Dependent work: the
-`remediator` fixes the service only after you confirm both expected failures; `verifier` checks the
-integrated change before you accept it.
+### Coordination map
 
-Use your [Exercise 1 surface](01-approaches-to-agent-coordination.md#choose-a-copilot-surface).
-In CLI or app, work on a fix branch and use plan mode for the prompt below. On the web,
+Each file has one owner. A step starts only when the step it waits for has passed its checkpoint.
+
+| Step | Task | Owner | Owns | Waits for | Checkpoint |
+|---|---|---|---|---|---|
+| 1a | Service regression test | `remediator` | `apps/api/test/orders.test.ts` | Approved plan | You confirm it fails because pending cancellation moved stock |
+| 1b | HTTP regression test | `remediator` | `apps/api/test/integration.test.ts` | Approved plan | You confirm it fails because pending cancellation moved stock |
+| 2 | Fix | `remediator` | `apps/api/src/modules/orders/service.ts` | Both failures confirmed and both tests on the fix branch | Both tests pass |
+| 3 | Independent verification | `verifier` | No files | The integrated fix branch | You review the observed output and the diff |
+| 4 | Integration and approval | You | The fix branch | Verification | You accept the change and open the pull request |
+
+```mermaid
+flowchart LR
+    P[Approved plan] --> T1[1a Service test]
+    P --> T2[1b HTTP test]
+    T1 --> C1{You confirm both fail for the right reason}
+    T2 --> C1
+    C1 --> F[2 Fix]
+    F --> V[3 verifier]
+    V --> C2{You review and approve}
+```
+
+### Choose a coordination route
+
+Every route follows the same map and stops at the same checkpoints. The
+[coordination by surface guide](../../../shared/docs/coordination-by-surface.md) has the commands.
+
+| Route | Surface | How the steps run | What you do |
+|---|---|---|---|
+| `/orchestrate` | Copilot app | A coordinating session creates a child session per task and stops at each checkpoint | Approve each checkpoint; check each child's assignment, agent, and diff |
+| `/fleet` | Copilot CLI or app | `/fleet` runs Step 1 in parallel; Steps 2 and 3 are single-agent prompts in order | Run each checkpoint between prompts |
+| Separate sessions | Any surface; the route on GitHub.com | One session per task, started with a handoff brief | Write handoffs, integrate branches, run each checkpoint |
+
+Use the approach you chose at the end of Exercise 1 if your surface supports it.
+
+### Approve the plan
+
+In CLI or app, work on a fix branch and use plan mode for the prompt below. On GitHub.com,
 [ask for a plan without edits](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate)
 in your main session, then start the test sessions from the same scenario branch. When sessions
 use separate branches, review and integrate only the approved changes into one fix branch. Give
@@ -41,16 +75,29 @@ an HTTP regression in apps/api/test/integration.test.ts, the fix in
 apps/api/src/modules/orders/service.ts, and independent verification.
 ```
 
-Approve the plan before starting edits. Check that each file has one owner, the fix waits for both
-tests, and verification comes last. Remove any task aimed at latency or retries.
+Approve the plan before starting edits. Check it against the coordination map: each file has one
+owner, the fix waits for both tests, and verification comes last. Remove any task aimed at latency
+or retries.
 
 ## Coordinate the tests and fix (22 minutes)
 
 This section has two steps. The tests run first, in parallel. The fix waits until you have checked
 both failures.
 
+**With `/orchestrate`,** start it once from your main session after you approve the plan:
+
+```text
+/orchestrate Carry out the approved remediation plan. Create one child session per task, based on
+the fix branch, using the named custom agent and only that task's file. Run the two test tasks in
+parallel. Stop for my approval before the fix and again before verification. Integrate only changes
+I approve into the fix branch. Do not change production inventory or other modules.
+```
+
+Open each child session as it starts. Compare its assignment with the Step 1 or Step 2 prompt below
+and send a correction if a constraint is missing. The checks in each step still apply.
+
 **Step 1: write the tests in parallel.** Use this prompt with `/fleet` in CLI or app, or give each
-test session its own assignment and the same constraints:
+test session its own handoff brief with the same constraints:
 
 ```text
 Run the two regression-test tasks from the approved plan in parallel.
@@ -62,13 +109,17 @@ In this step, do not edit apps/api/src/modules/orders/service.ts; the fix is a s
 I review both failures. Do not change production inventory or other modules.
 ```
 
-Watch task activity or session logs to check that both tasks ran independently. Review each diff and
-its failing output before handing it on: each must fail because pending cancellation moved stock,
-not because of a setup or import error. If the cloud environment cannot run the tests, run them in
-your prepared checkout with the test changes and no service fix. Send unexpected failures back to
-the test owner. Bring both test changes onto the fix branch before authorizing the service edit.
+Watch `/tasks`, the child sessions, or the session logs. Confirm which agent took each test, that
+both ran without waiting on each other, and that each changed only its own file.
 
-**Step 2: make the fix.** Once both tests fail for the right reason, hand the fix to the remediator:
+**Checkpoint: both failures.** Review each diff and its failing output before handing it on: each
+must fail because pending cancellation moved stock, not because of a setup or import error. If the
+cloud environment cannot run the tests, run them in your prepared checkout with the test changes and
+no service fix. Send unexpected failures back to the test owner. Bring both test changes onto the
+fix branch before authorizing the service edit.
+
+**Step 2: make the fix.** Once both tests fail for the right reason, hand the fix to the remediator.
+This is single-agent work that depends on the checkpoint:
 
 ```text
 Both regression tests now fail because pending cancellation moves stock. Change only
@@ -79,8 +130,9 @@ confirmed -> cancelled. Run both tests and report the output.
 
 ## Verify and review (8 minutes)
 
-Give `verifier` the integrated fix branch and both regression test paths. Ask it to run lint,
-typecheck, tests, and build and report the observed output. If checks cannot run in the cloud,
+Verification is independent: `verifier` did not write the change. Give it the integrated fix
+branch and both regression test paths. Ask it to run lint, typecheck, tests, and build and report
+the observed output. If checks cannot run in the cloud,
 run them with `verifier` in the prepared checkout on the same revision. Review the diff while checks run.
 
 Confirm:
@@ -98,11 +150,13 @@ now leave stock unchanged with no order-linked adjustment:
 node scripts/incident/exercise-transitions.mjs
 ```
 
-Open a pull request or keep a reviewed branch for Exercise 3.
+**Checkpoint: your approval.** Open a pull request or keep a reviewed branch for Exercise 3 only
+after you accept the verified change.
 
 ## You should now have
 
 - [ ] An approved remediation plan with one owner per file and an explicit dependency order
+- [ ] Observed coordination: which agent or session took each task and when each checkpoint passed
 - [ ] Two focused regression tests that failed on the release for the expected reason
 - [ ] The minimal order transition fix and observed passing checks
 - [ ] A reproduction showing pending cancellation no longer moves stock

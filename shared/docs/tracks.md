@@ -21,7 +21,8 @@ tracks/<id>/
   scenario/             files that setup applies to the app
 ```
 
-Shared material lives in `shared/`: the setup guide, the optional Exercise 5 design template
+Shared material lives in `shared/`: the setup guide, the coordination by surface guide
+(`shared/docs/coordination-by-surface.md`), the optional Exercise 5 design template
 (`shared/docs/AGENT-SYSTEM.md`), common agent overlays (`shared/agent-system/`), learning objectives,
 and third-party skills (`shared/skills/`).
 

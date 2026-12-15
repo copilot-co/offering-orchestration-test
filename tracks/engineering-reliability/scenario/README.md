@@ -39,6 +39,7 @@ finding and does not repeat this investigation.
 ## Exercise 5 extension
 
 There is a module ownership choice for a reconciliation report. Orders owns order state and lines;
-Inventory owns adjustment rows. Learners should propose a read-only service boundary and test the
-report against pending, confirmed, fulfilled, and cancelled orders. A cross-module SQL read must be
+Inventory owns adjustment rows. In class, test only the read-only cancelled-order check against
+zero and nonzero net movement from supplied test data. Other states, report integration, and
+automation are optional follow-up. If report integration adds a cross-module SQL read, it must be
 registered and agreed by the owning module.

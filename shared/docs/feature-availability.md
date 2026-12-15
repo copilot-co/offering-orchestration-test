@@ -6,10 +6,10 @@ use the fallback when unavailable.
 
 | Capability | Exercise | Availability requirement | Fallback |
 |---|---:|---|---|
-| Copilot cloud agent on GitHub.com | 1, 2 | Cloud agent enabled on the learner repository with the scenario branch pushed | Use Copilot CLI or the Copilot app with the prepared checkout |
+| Copilot cloud agent on GitHub.com | 1, 2, 5 | Cloud agent enabled on the learner repository with the scenario branch pushed | Use Copilot CLI or the Copilot app with the prepared checkout |
 | GitHub Projects automation | 3 | Permission to create and link a project for the learner repository's owner; `gh auth refresh -s project` | Instructor demonstrates the same built-in workflows while learners predict each result |
 | Dynamic workflows (optional challenge) | 3 | Public preview in Copilot CLI with experimental features on and in the Copilot app; not Copilot on the web or legacy request-based annual plans | Skip the challenge; no exercise depends on it |
-| Copilot Projects | 5 | Projects preview available in the Copilot app | Track state in the existing GitHub issue and pull request |
+| Copilot Projects (optional) | 5 | Projects preview available in the Copilot app | Coordinate in a Copilot session and use the branch or pull request for human review |
 
 The GitHub Agentic Workflow extension is used in Exercise 3A, not as optional preview content.
 Learners install it and configure Copilot authentication during the Exercise 3 preflight. It needs

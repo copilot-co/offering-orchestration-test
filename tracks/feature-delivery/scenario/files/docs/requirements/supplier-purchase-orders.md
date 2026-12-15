@@ -60,8 +60,9 @@ fits MonaSupply's module boundaries. Keep all money in integer cents.
 
 ### AC8: Reorder from low stock
 
-Exercise 5 extends the feature: allow a low-stock product to start a draft purchase order. Decide
-how a suggested quantity is calculated and which module owns the decision before implementation.
+Allow an operator to start a draft purchase order from a low-stock product after confirming its
+suggested quantity. In Exercise 5, decide how to calculate the suggestion and which module owns
+the rule, then implement and test only that rule. Draft integration is optional follow-up.
 
 ## Open policy question
 

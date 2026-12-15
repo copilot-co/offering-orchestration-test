@@ -13,7 +13,7 @@
     { "id": "node", "version": "24" },
     { "id": "gh", "for": "issues, branches, pull requests, rulesets, projects" },
     { "id": "copilot-cli", "for": "later exercises and an option for Exercises 1 and 2" },
-    { "id": "copilot-app", "for": "an option for Exercises 1 and 2, and optional Projects" },
+    { "id": "copilot-app", "for": "an option for Exercises 1, 2, and 5, and optional Projects" },
     { "id": "gh-aw", "for": "Exercise 3A agentic workflow, installed during preflight" }
   ],
   "requiredFeatures": ["rulesets"],
@@ -24,7 +24,7 @@
     {
       "id": "copilot-web-cloud-agent",
       "exercise": 1,
-      "availability": "Copilot cloud agent enabled on the learner repository with the scenario branch pushed, for Exercises 1 and 2.",
+      "availability": "Copilot cloud agent enabled on the learner repository with the scenario branch pushed, for Exercises 1, 2, and 5.",
       "fallback": "Use Copilot CLI or the Copilot app with the prepared checkout."
     },
     {
@@ -43,7 +43,7 @@
       "id": "copilot-projects",
       "exercise": 5,
       "availability": "Copilot Projects preview available in the Copilot app.",
-      "fallback": "Use the tracking issue as the status page."
+      "fallback": "Coordinate in a Copilot session and use the branch or pull request for human review."
     }
   ],
   "repoSettings": { "actions": true, "issues": true },
@@ -125,9 +125,9 @@
       "title": "Design your agent system",
       "guide": "exercises/05-design-your-agent-system.md",
       "objectives": [
-        "Design an agent system around an outcome, dependencies, and controls before choosing agent count.",
-        "Refine the provided agents using evidence from earlier exercises.",
-        "Run the system on new work and verify the outcome independently."
+        "Design an agent system in Copilot around a business outcome, dependencies, access boundaries, and human checkpoints.",
+        "Choose and adapt coordination, automation, and controls as needed while delivering one bounded change.",
+        "Independently verify the change, leave it for human review, and evaluate what to reuse."
       ]
     }
   ]

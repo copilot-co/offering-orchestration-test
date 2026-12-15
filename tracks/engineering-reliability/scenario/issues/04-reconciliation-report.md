@@ -13,3 +13,6 @@ Build a report that identifies order-linked inventory movement inconsistent with
 
 Choose the module that should own the report, explain any cross-module reads, and update
 `readsTables` where required. Add focused tests and run the complete verification suite.
+
+In Exercise 5, implement and independently verify only the cancelled-order check on supplied
+test data. Other order states, report integration, and automation are optional follow-up.

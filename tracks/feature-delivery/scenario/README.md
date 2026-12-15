@@ -19,7 +19,7 @@ service. Purchasing must not write Inventory's tables directly.
 
 ## Exercise 1 conflict
 
-The impact assessment should surface a tempting shortcut: storing a purchase order id in
+The architectural analysis in 1C should surface a tempting shortcut: storing a purchase order id in
 `inventory_adjustments.order_id`. That column references `orders(id)` with foreign keys on, and the
 Inventory view links it to an order. Learners should reject the shortcut with that evidence and
 assign the reference column to the Inventory owner. Exercise 2 holds that boundary during

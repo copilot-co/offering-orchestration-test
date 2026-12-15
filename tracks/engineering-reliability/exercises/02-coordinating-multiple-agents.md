@@ -1,8 +1,8 @@
 # Exercise 2: Coordinating multiple agents
 
-Exercise 1 produced a validated root cause. Now coordinate the remediation. Two regression tests can
-be written independently, but the fix must wait until both fail for the right reason, and
-verification must wait for the fix.
+Exercise 1 produced a validated root cause and a remediation recommendation. Now coordinate the
+remediation. Two regression tests can be written independently, but the fix must wait until both
+fail for the right reason, and verification must wait for the fix.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -14,31 +14,33 @@ verification must wait for the fix.
 
 | Part | You will | Evidence |
 |---|---|---|
-| 2A Plan from the validated finding | Turn the root cause into ordered tasks with one owner per file | A remediation plan |
+| 2A Plan from the recommendation | Turn the accepted recommendation into ordered tasks with one owner per file | A remediation plan |
 | 2B Coordinate tests and fix | Run independent test work in parallel, then the dependent fix | Two regression tests that fail first, then a minimal fix |
 | 2C Verify and review | Check the result independently of the agents that built it | Passing app checks and a reviewed branch or pull request |
 
 ## Starting state
 
-- Exercise 1's `docs/coordination/multi-agent-finding.md` names a validated root cause, and
-  `docs/coordination/decision-record.md` names your coordination approach. Both are committed.
+- Exercise 1's `docs/coordination/multi-agent-finding.md` names a validated root cause and an
+  accepted remediation recommendation. `docs/coordination/decision-record.md` names your
+  coordination approach. Both are committed.
 - MonaSupply runs locally. The planted release has no test for pending cancellation.
 
-## 2A: Plan from the validated finding
+## 2A: Plan from the recommendation
 
 1. Start a branch for the fix.
 2. In Copilot CLI, press <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to plan mode and ask:
 
    ```text
-   Using the validated finding in docs/coordination/multi-agent-finding.md, plan the remediation for
-   AC2 of the inventory accuracy issue. Do not change code yet. List each task, the one file it
-   changes, its owner, what it depends on, and its evidence of completion. Include a service-level
+   Using the validated cause and accepted remediation recommendation in
+   docs/coordination/multi-agent-finding.md, plan the remediation for AC2 of the inventory accuracy
+   issue. Do not change code yet. List each task, the one file it changes, its owner, what it
+   depends on, and its evidence of completion. Include a service-level
    regression test in apps/api/test/orders.test.ts, an HTTP-level regression test in
    apps/api/test/integration.test.ts, the fix in apps/api/src/modules/orders/service.ts, and
    independent verification.
    ```
 
-3. Review the plan against the finding and record it in `docs/coordination/remediation-plan.md`:
+3. Review the plan against the recommendation and record it in `docs/coordination/remediation-plan.md`:
 
    | Task | Owner | File | Depends on | Can run in parallel with | Evidence of completion |
    |---|---|---|---|---|---|

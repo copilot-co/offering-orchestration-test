@@ -13,13 +13,13 @@ app. Contracts block the builders, while a dispute about partial shipments block
 
 | Part | You will | Evidence |
 |---|---|---|
-| 2A Coordinate work | Sequence contract-dependent tasks from your Exercise 1 impact map, one owner per shared file | A coordination plan |
+| 2A Coordinate work | Sequence contract-dependent tasks from your Exercise 1 implementation plan, one owner per shared file | A coordination plan |
 | 2B Hold the ownership boundary | Check implementation proposals against the boundary you validated in Exercise 1 | An agreed Inventory interface and documented owner |
 | 2C Integrate delivery | Build the core API and web flow, then verify it | Passing checks and a reviewed pull request |
 
 ## Starting state
 
-- Exercise 1's validated impact map in `docs/coordination/multi-agent-finding.md` and the
+- Exercise 1's validated implementation plan in `docs/coordination/multi-agent-finding.md` and the
   coordination choice in `docs/coordination/decision-record.md` are committed.
 - MonaSupply v1.0.0 is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
@@ -44,7 +44,7 @@ app. Contracts block the builders, while a dispute about partial shipments block
    Use it to review accessibility and responsive behavior. Treat it as review guidance, not a
    replacement for component tests or the business acceptance criteria.
 
-Adapt this prompt to your Exercise 1 impact map:
+Adapt this prompt to your Exercise 1 implementation plan:
 
 ```text
 /fleet Deliver AC1-3, AC5, and AC6 from docs/requirements/supplier-purchase-orders.md.
@@ -60,7 +60,7 @@ Run npm run lint, npm run typecheck, npm test, and npm run build before reportin
 
 Exercise 1 established where a receipt's purchase order reference belongs and who owns that change.
 During implementation, an agent may still propose a shortcut, such as writing Inventory's table from
-Purchasing or reusing `order_id`. Check each proposal against your impact map, the
+Purchasing or reusing `order_id`. Check each proposal against your validated dependencies, the
 `module-boundaries` skill, and `apps/api/test/migrations.test.ts` before accepting it.
 
 Record in `docs/coordination/findings-and-decision.md`:

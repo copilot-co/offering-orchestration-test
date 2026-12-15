@@ -57,11 +57,12 @@ Steps run in order on a fresh app copy with a clean working tree.
 |---|---|---|
 | `overlay` | `from`, `commit` | Copies the folder over the app root and commits on `main`. |
 | `assets` | `from`, `commit`, optional `to` | Copies the folder into `to` (default the app root) and commits on `main`. |
-| `issues` | `from` | Opens one issue per `*.md` file. Front matter gives `title:` and `labels: [a, b]`. The rest is the body. |
+| `issues` | `from` | Opens one issue per `*.md` file. Front matter gives `title:` (use double quotes for titles containing colons) and `labels: [a, b]`. The rest is the body. |
 | `branch-pr` | `from`, `branch`, `commit`, `title`, `body` | Pushes `main`, creates `branch`, copies the folder, commits, pushes and opens a pull request with the body file. Must be the last step. |
 
-With `--local`, setup skips everything that contacts GitHub (labels, issues, pushes, pull
-requests). `branch-pr` then leaves the checkout on the scenario branch.
+Hosted setup targets the checkout's `origin` for GitHub CLI operations and pushes. With `--local`,
+setup skips labels, issues, pushes, and pull requests. `branch-pr` then leaves the checkout on
+the scenario branch.
 
 ## Example
 

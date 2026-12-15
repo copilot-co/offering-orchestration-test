@@ -153,7 +153,7 @@ if (args[0] === "repo" && args[1] === "clone") {
   execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", dest], { stdio: "inherit" });
 } else if (args[0] === "pr" || args[0] === "issue") {
   console.log("https://github.com/acme/example/1");
-} else if (args[0] !== "label") {
+} else if (args[0] !== "label" && !(args[0] === "repo" && args[1] === "set-default")) {
   console.error("Unexpected gh command", args);
   process.exit(1);
 }
@@ -196,6 +196,10 @@ test("creates separate Codespaces repositories from the pinned tag", (t) => {
   }
   const calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.equal((calls.match(/\["issue","create"/g) ?? []).length, 12);
+  const issues = calls.trim().split("\n").map((line) => JSON.parse(line))
+    .filter(([command, subcommand]) => command === "issue" && subcommand === "create");
+  assert.ok(issues.some((args) => args[args.indexOf("--title") + 1] ===
+    "Inventory accuracy: on-hand stock must match the shelf"));
   assert.match(calls, /v1\.0\.0/);
 });
 
@@ -246,8 +250,10 @@ test("creates one shared repository and lets fork attendees create scenario issu
     env: f.env, stdio: "pipe",
   });
   assert.equal(f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim(), commitsBeforeSetup);
-  calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
-  assert.match(calls, /\["issue","create"/);
+  calls = fs.readFileSync(f.env.FAKE_LOG, "utf8").slice(calls.length);
+  const setupCalls = calls.trim().split("\n").map((line) => JSON.parse(line));
+  assert.deepEqual(setupCalls[0], ["repo", "set-default", "origin"]);
+  assert.ok(setupCalls.some(([command, subcommand]) => command === "issue" && subcommand === "create"));
 });
 
 test("refuses a request changed after trainer confirmation", (t) => {

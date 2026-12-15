@@ -54,7 +54,8 @@ the required Copilot features and billing before the session.
 File-based scenario changes are already committed in the shared repository and are inherited by
 forks. Tracks that also need issues or pull requests include a setup command in the start guide;
 attendees enable Issues and Actions in their fork before running it. Tracks with only file-based
-changes need no setup command.
+changes need no setup command. Confirm `origin` points at the attendee's fork, not at the shared
+repository or the MonaSupply source. Hosted setup uses `origin` for labels, issues, and pushes.
 Codespaces and Docker use the pinned MonaSupply `.devcontainer/devcontainer.json`; Docker requires
 a Dev Containers-compatible editor or CLI, not just Docker alone. The trainer does not create
 Codespaces on behalf of attendees.
@@ -68,7 +69,7 @@ Attendees must configure their own authentication, Copilot access, and any exerc
 
 The **Validate** workflow (`.github/workflows/validate.yml`) runs on every pull request, on
 pushes to `main`, and on demand. It validates every manifest, runs the script tests, and for each
-track clones `app.repo` at `app.ref`, applies the scenario with `training.mjs setup --local`, and
+track clones the shared `appRepo` at `app.ref`, applies the scenario with `training.mjs setup --local`, and
 runs the track's `app.verify` commands. Run it manually before a class if the app or a track
 changed since its last green run.
 
@@ -78,5 +79,6 @@ Provisioning stops on the first failure. The Actions run summary lists repositor
 and marks incomplete ones. Check the summary before retrying: repository names are deterministic,
 so existing repositories will cause a retry to fail rather than be overwritten. An administrator
 must decide how to handle any partial repositories before starting again. No repositories are
-deleted automatically. After resolving a failure, rerun the failed job from Actions. Issues opened
-before this workflow update will not start automatically; open a new training request instead.
+deleted automatically. Rerun the failed job only if no conflicting repositories exist. Otherwise
+resolve the partial repositories with an administrator or open a new request for new names.
+Editing an existing issue does not start provisioning.

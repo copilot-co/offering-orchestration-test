@@ -126,9 +126,10 @@ which the trainer grants. Fork and Docker attendees can fork it without extra ac
 
 ## Set up
 
-Check that Node.js \`${nodeVersion}\`, Git, GitHub CLI, and Copilot CLI are available. Sign in with
-\`gh auth login\` if needed. Other account features and tools are listed in
-[\`track.json\`](tracks/${request.track}/track.json); some are needed only in later exercises.
+Before class, check that Node.js \`${nodeVersion}\`, Git, GitHub CLI, and your chosen Copilot
+surface are available. Copilot CLI is needed only if you choose it as your surface. Sign in with
+\`gh auth login\` if needed, then select your learner repository with \`gh repo set-default origin\`.
+See [coordination by surface](shared/docs/coordination-by-surface.md) for the available routes.
 
 ${scenarioInstructions}
 
@@ -140,9 +141,9 @@ succeed before you start.
 Start with [Exercise 1](tracks/${request.track}/${firstGuide}). All five guides and their
 scenario files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
 
-Exercise 3 requires your own GitHub authentication and secrets;
-the provisioning workflow does not install a Copilot token. Complete the
-[Exercise 3 preflight](shared/docs/automation-preflight.md) before that session.
+Complete the [Exercise 3 preflight](shared/docs/automation-preflight.md) before class. Provisioning
+does not configure Copilot inference or enable restricted features. If you cannot configure an
+approved credential or merge a workflow PR into this repository, use the reference-run fallback.
 `;
   fs.writeFileSync(path.join(training, "README.md"), start);
   fs.writeFileSync(path.join(training, "shared", "exercises", "00-setup.md"),

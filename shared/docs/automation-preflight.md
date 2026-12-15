@@ -13,8 +13,8 @@ Commands and availability change.
 | Applies to | Requirement | Used in | Without it |
 |---|---|---|---|
 | All learners | Steps in [Exercise 0](../exercises/00-setup.md), `gh auth status` succeeds | Every exercise | Finish setup first |
-| All learners | GitHub Actions enabled on your learner repository; `gh repo set-default` points at it | 3A | Evaluate the reference output |
-| All learners | `gh-aw` extension installed and `gh aw init` committed | 3A | Evaluate the reference output |
+| Live 3A | GitHub Actions enabled; permission to push the workflow and have its PR reviewed and merged | 3A live run | Compile if possible, then evaluate the reference output |
+| Live 3A | `gh-aw` extension installed and `gh aw init` committed to the learner repository's `main` | 3A compile and run | Inspect the instructor's compiled lock and evaluate the reference output |
 | Feature-specific | Copilot inference for workflows: organization-billed `copilot-requests: write` or a `COPILOT_GITHUB_TOKEN` secret | 3A live run | Evaluate the instructor's run or the reference output |
 | Feature-specific | Copilot app with **Automations** in the sidebar | 3B local automation | 3B fallback |
 | Feature-specific | Private or internal repository with Copilot cloud agent and automations allowed | 3B cloud automation (optional) | Use a local automation |
@@ -24,31 +24,30 @@ You do not need Copilot CLI for Exercise 3. Write the 3A workflow with the Copil
 in Exercises 1 and 2. If you plan to do 3B hands-on, use the Copilot app, which supports local
 automations, `/orchestrate`, and dynamic workflows, so you do not need to switch clients again.
 
-## 1. GitHub Agentic Workflows (all learners)
+## 1. GitHub Agentic Workflows
 
-Run from your MonaSupply repository root on `main`:
+Run from the prepared MonaSupply repository root on `main`. Confirm `origin` is your learner
+repository, then run:
 
 ```bash
-gh extension install github/gh-aw
+gh repo set-default origin
+gh extension install github/gh-aw --pin v1.4.8
 gh aw version
 gh aw init
 gh aw doctor
 ```
 
-If the extension is already installed, run `gh extension upgrade gh-aw` instead of the install
-command. `gh aw init` marks compiled `.lock.yml` files as generated in `.gitattributes` and adds the
-agentic workflows dispatcher skill under `.github/skills/`. Commit what it creates to `main`.
-`gh aw doctor` checks GitHub CLI authentication, repository ownership, and the local checkout.
+If the extension is already installed, check its version first. v1.4.8 is the version used for
+the workshop's reference locks. Confirm a different version with your instructor before class.
+`gh aw init` sets up local repository files, including `.gitattributes` for generated locks and
+the dispatcher skill in `.github/skills/`. Review, commit, and push the initialization to `main`
+using your repository's normal process. `gh aw doctor` checks tooling, authentication, and
+repository prerequisites.
 
-Confirm GitHub Actions is enabled in your repository settings, then point the GitHub CLI at your
-repository so pull requests target it, not `vfm2/MonaSupply-test-repo`:
-
-```bash
-gh repo set-default <owner>/<repo>
-```
-
-Agentic workflows ignore pull requests from forks by default, so your Exercise 2 pull request must
-be a branch inside your learner repository.
+Confirm GitHub Actions is enabled and arrange reviewer or maintainer help if you cannot merge
+the workflow PR yourself. Agentic workflows ignore PRs from other repositories by default; open
+your Exercise 2 PR from a branch in your learner repository to that same repository's `main`.
+The learner repository may itself be a fork. Do not target the upstream MonaSupply repository.
 
 ## 2. Copilot inference for the workflow (feature-specific)
 
@@ -58,12 +57,13 @@ A workflow that uses the Copilot engine needs its own inference credential. See
 - **Organization-owned repository with centralized Copilot billing:** the workflow sets
   `permissions: copilot-requests: write`. No secret is needed. This is not available for
   repositories owned by a personal account.
-- **Personal fork, or no centralized billing:** create a fine-grained personal access token with
-  the **Copilot Requests** account permission, then store it. The command prompts for the value, so
-  it does not appear in your shell history:
+- **Personal fork, or no centralized billing:** if approved, create a fine-grained personal
+  access token with the **Copilot Requests: Read** account permission. A repository administrator
+  can set up approved inference if your access does not allow managing Actions secrets. To store
+  your token in your own repository, substitute its `OWNER/REPO`; the command prompts for it:
 
   ```bash
-  gh aw secrets set COPILOT_GITHUB_TOKEN
+  gh aw secrets set COPILOT_GITHUB_TOKEN --repo OWNER/REPO
   ```
 
   In Codespaces, add the secret in **Settings** > **Secrets and variables** > **Actions** instead.
@@ -89,7 +89,8 @@ automation**. Check before class:
 
 1. Open the Copilot app and confirm **Automations** appears in the sidebar.
 2. Confirm the app can open your MonaSupply checkout and that `gh issue list` works in a session
-   there.
+   there. A browser Codespace is not a local app checkout. Prepare a local clone for 3B or use the
+   manual-run fallback.
 3. Only if your learner repository is private or internal: on GitHub, open the repository's
    **Agents** tab and confirm an **Automations** pane is listed. If it is missing, an administrator
    may need to enable Copilot cloud agent or automations.
@@ -109,15 +110,15 @@ Do not change your repository's visibility for the exercise.
 [Dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows)
 are in public preview in the Copilot app, Copilot CLI, and the Copilot SDK, not on Copilot on
 GitHub.com. They are not available to Copilot Pro and Pro+ subscribers on existing annual plans
-with legacy request-based billing. In Copilot CLI, start with `copilot --experimental` or run
-`/experimental on`. No exercise depends on them.
+with legacy request-based billing. For the optional CLI example, start with
+`copilot --experimental`. No exercise depends on it.
 
 ## Restricted environments
 
-If your organization blocks GitHub Actions, Copilot inference for workflows, the Copilot app, or
-automations, you still complete the exercise by evaluating the instructor's live run or the
-labeled reference output, and by running the 3B prompt once as an ordinary session. Treat these as
-evaluation practice. They are not live automation runs, and you should not record them as one.
+If Actions or inference is blocked, evaluate an accessible instructor run or the labeled 3A
+sample. If the app or automations are blocked, run the 3B prompt once in an ordinary session.
+Use the corresponding fallback only for the blocked part. Neither demonstrates a live
+automation in your learner repository.
 
 ## Clean up after the course
 

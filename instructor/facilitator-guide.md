@@ -7,70 +7,84 @@ developers. Learners already understand Copilot, custom agents, repository instr
 delegation. The course does not reteach those foundations. The preconfigured agent system lets
 learners focus on engineering decisions, evidence, coordination, verification, and human control.
 
-Both tracks use the same objectives and exercise progression. Choose one scenario for the session:
+Both tracks use the same [learning objectives](../shared/docs/learning-objectives.md). Choose one
+track per cohort and rehearse it on the learners' surface and account type:
 
-- **Engineering Reliability:** an inventory discrepancy after an order lifecycle release.
-- **Feature Delivery:** supplier purchase orders with dependencies across contracts, API, Inventory,
-  and web.
+- [**Engineering Reliability**](engineering-reliability.md) fits incident response teams. Have
+  the training API ready and focus on evidence, the failure-before-fix checkpoint, and the stock
+  correction decision.
+- [**Feature Delivery**](feature-delivery.md) fits teams shipping across components. Focus on the
+  contract-before-API checkpoint and the receiving decision. The supplier-to-draft path has more
+  implementation setup than the Reliability fix; defer list, detail, receiving, and web work.
 
 ## Timing
 
-| Segment | Minutes | Facilitation focus |
+| Elapsed | Minutes | Segment and facilitation focus |
 |---|---:|---|
-| Welcome and setup check | 15 | Confirm app checks, selected track, agent profiles, and access |
-| Exercise 1 | 20 | Validate one decisive finding and carry it into Exercise 2 in session |
-| Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
-| Break | 10 | |
-| Exercise 3 | 45 | 3A agentic review workflow (25), 3B Copilot automation (15) done while the 3A run is in Actions, 3C reflection and comparison (5); includes 7 minutes of catch-up |
-| Exercise 4 | 30 | 4A agent tools (7), 4B workflow guardrails (5), 4C ruleset (5), 4D human control (10), reflection (3) |
-| Exercise 5 | 20 | 5A design (5), 5B execute (10), 5C independently verify and reflect (5) |
-| Wrap | 10 | Transfer one coordination practice to participants' own work |
-| **Scheduled core** | **185** | Includes 150 minutes of exercises |
-| Flexible time | 55 | Within the four-hour booking; use for breaks, CI, or optional extensions |
-| **Total booking** | **240** | |
+| 0:00 to 0:15 | 15 | Welcome and confirm preflight; do not install tools |
+| 0:15 to 0:25 | 10 | Teach the coordination patterns and orchestration layers |
+| 0:25 to 0:45 | 20 | Exercise 1: Choose a pattern, validate one decisive finding, and carry it forward in session |
+| 0:45 to 0:50 | 5 | Demonstrate a surface-specific handoff and a human checkpoint |
+| 0:50 to 1:25 | 35 | Exercise 2: Coordinate, integrate, and independently verify the fix or supplier-to-draft path |
+| 1:25 to 1:35 | 10 | Scheduled break |
+| 1:35 to 1:45 | 10 | Demonstrate how to choose a workflow or automation |
+| 1:45 to 2:30 | 45 | Exercise 3: Run 3B while 3A runs in Actions; use the exercise's 7-minute catch-up window before 3C |
+| 2:30 to 2:40 | 10 | Flexible troubleshooting or additional break |
+| 2:40 to 2:50 | 10 | Demonstrate the difference between instructions, enforced limits, and human decisions |
+| 2:50 to 3:20 | 30 | Exercise 4: Verify controls and review an owner-approved plan without executing it |
+| 3:20 to 3:40 | 20 | Exercise 5: Design, execute, and independently verify one bounded change |
+| 3:40 to 3:50 | 10 | Flexible troubleshooting or additional break |
+| 3:50 to 4:00 | 10 | Wrap-up: transfer one decision or practice to participants' own work |
+| **Total** | **240** | **150 exercises + 25 welcome/wrap-up + 35 instruction/demo + 10 scheduled break + 20 flexible** |
 
-## Preflight
+## Before class: instructor preflight
 
-1. Select the track and review its `track.json` and `scenario/README.md`.
-2. Verify the pinned MonaSupply v1.0.0 tag can be cloned. Run `node scripts/training.mjs validate`
-   and `node --test scripts/*.test.mjs`.
-3. Run the **Validate** workflow. It applies the scenario and runs the app checks for each track.
-4. Confirm Node 24, GitHub CLI, Copilot CLI for later exercises, and GitHub Actions availability.
-   For Exercises 1, 2, and 5, check learners' chosen surface: CLI, app, or web with cloud agent enabled
-   on the learner repository and the scenario branch pushed. Review
-   `shared/docs/coordination-by-surface.md`. `/orchestrate` is available only in the Copilot app;
-   `/fleet` in the CLI and app; GitHub.com learners coordinate separate sessions with handoff briefs.
-5. Before Exercise 3, separate your preparation from the learners'.
-   - **Learners** complete `shared/docs/automation-preflight.md` before the session: `gh aw
-     version`, `gh aw init`, `gh aw doctor`, Copilot inference for workflows,
-     `gh repo set-default`, a check that **Automations** appears in the Copilot app, and a decision
-     between a local and a cloud automation. Send it with the joining instructions. Nothing in it
-     should be installed during the timed exercise.
-   - **You** decide with the account owner whether workflows use organization-billed
-     `copilot-requests: write` (organization-owned repositories only) or a `COPILOT_GITHUB_TOKEN`
-     secret. Never put credentials in training issue text or commit them. Pin or record the gh-aw
-     version you rehearse with (`gh aw version`; v1.4.8 at the last check).
-   - **Copilot Automations:** cloud automations need a private or internal repository, so they
-     are unavailable in public provisioned repositories and forks. Expect learners to use local
-     automations in the Copilot app. Confirm your organization allows Copilot cloud agent and
-     automations for the rehearsal repository, and that run-now works there.
-   - **Fallbacks:** a private rehearsal repository with a completed run of the track's workflow
-     (share the run URL for `gh aw audit`) and a shared cloud automation running the track's 3B
-     prompt with run history. The learner guides also contain a labeled reference output for 3A.
-   - GitHub Projects automation is an optional comparison. Prepare a project only if you plan to
-     demonstrate it. Confirm dynamic workflow access only if you plan to mention the optional
-     extension.
-6. Confirm the organization can create public training repositories and the provisioning token has
-   the required organization permissions.
-7. Check access to optional features. Prepare the documented fallbacks; do not make previews a
-   prerequisite. For Exercise 4C, prepare a repository where you can create and inspect
-   `protect-main` for learners who lack admin access.
-8. Use synthetic learner repositories. `instructor/` and `scenario/README.md` are excluded from
-   provisioning.
-9. Rehearse the timed checkpoints with the selected track and account type. Have an Exercise 5
-   reference diff and focused test result ready for the selected track. Use flexible time for
-   environment delays rather than adding work to the core exercises. For Engineering Reliability,
-   start the app and confirm API health before the Exercise 1 clock starts.
+Use synthetic training repositories. Read the selected `track.json` and `scenario/README.md`,
+then follow the [provisioning guide](../shared/docs/training-provisioning.md). Allow lead time for
+public repository creation, attendee access, Codespaces startup, organization policy changes, and
+billing/credential approvals. None belongs in the 240 minutes. `instructor/` and
+`scenario/README.md` stay out of learner bundles.
+
+### Instructor rehearsal checklist
+
+- [ ] Confirm MonaSupply v1.0.0 and both scenario jobs in **Validate**; run the manifest and
+      provisioning tests (`node scripts/training.mjs validate` and `node --test scripts/*.test.mjs`).
+      On the class account type, pilot one disposable learner repository through the actual
+      provisioning route; check the issues, branch, learner access, and **Verify MonaSupply** check.
+- [ ] Send the [setup guide](../shared/exercises/00-setup.md) and
+      [Exercise 3 preflight](../shared/docs/automation-preflight.md) before class. Confirm learners
+      can install Node 24 dependencies, build and test, sign in, and open their prepared checkout
+      or pushed branch. Check that the selected custom agents are actually loaded. If using the
+      Reliability track, start the training API and verify `/api/health` before Exercise 1.
+- [ ] Rehearse the primary route and one alternate from
+      [coordination by surface](../shared/docs/coordination-by-surface.md). Demonstrate how to see
+      task scope, stop at a checkpoint, and move only validated context into another session.
+- [ ] Rehearse 3A with gh-aw v1.4.8, the approved inference credential, and a same-repository PR
+      that matches the path filters. Confirm a learner can get the workflow PR reviewed and merged
+      before the run starts. Observe one COMMENT review and no issue writes. Save the source,
+      compiled lock, review, and run evidence for 4B. Share a run URL only with learners who can
+      access it; otherwise use the labeled sample and the reference files.
+- [ ] Rehearse 3B **Create and run** in the Copilot app with the correct local checkout. Public
+      learner repos cannot run cloud automations. If available, prepare a shared cloud automation
+      and run history in a private rehearsal repository. If cloud access is blocked for the
+      instructor too, walk through the settings and expected output without calling it a live run.
+- [ ] Rehearse loading the updated 4A profile in a fresh session. In a disposable admin-enabled
+      repo, demonstrate that `protect-main` is active, **Verify MonaSupply** is reported, and a PR
+      cannot merge without the required review. Do not weaken existing protections to make a demo work.
+      Keep learner review branches unmerged; check for auto-merge or automatic Agent Merge
+      enrollment before relying on an unchanged demonstration PR.
+- [ ] Rehearse both Exercise 2 cut lines and the minute-15 handoff in Exercise 5. Prepare a
+      validated Exercise 1 summary, a stable Exercise 2 diff with focused check output for the
+      selected track, and a capstone diff with a focused test result. Capture them from an actual
+      rehearsal or label them as samples. Never imply that the learner executed a reference run.
+
+## In class: readiness check, not setup
+
+Use the welcome to confirm the prepared checkout and correct GitHub repository, working app
+checks, selected surface, and Exercise 3 route. Forking or provisioning, installing packages,
+creating a Codespace, authenticating tools, and getting policy or billing approvals cannot
+reliably fit here. Use a ready environment, pair with someone who has one, or use the named
+reference path. Do not improvise credentials, broaden permissions, or change repo visibility.
 
 ## Facilitation prompts
 
@@ -91,21 +105,22 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 
 ## Cut lines
 
-- **Exercise 1:** Review agent roles as a group. Follow up on one claim that could change the
-  recommendation or plan, then confirm the result in the session. Keep the final discussion to two minutes.
+- **Exercise 1:** At minute 18, stop gathering new findings. If agents stalled, use the reference
+  summary and validate one decisive claim together. Keep the final two minutes for discussion.
 - **Exercise 2:** Keep the failure-before-fix or contract-before-API checkpoint. Skip all stretch
-  work. Start verification before the end of the block; use flexible time for pending CI.
+  work. At minute 27, stop implementation and verify the latest stable diff. If there is no
+  reviewable learner branch for Exercise 3, use the instructor's matching PR evidence or the
+  reference review. Keep unfinished learner changes unmerged and mark unverified work accurately.
 - **Exercise 3:** Learners start the 3A run and do 3B while it runs; make sure nobody waits on
-  Actions. Give the starter definition to anyone without a file at minute 7. Keep the 3A definition
-  review, compile, and one evaluated review. Use the reference run or the guide's reference output
-  if credentials are unavailable or no review has appeared when the learner returns from 3B. In 3B,
-  keep one created and evaluated automation run; switch to the manual-run fallback and your shared
-  automation demonstration if the app or policy blocks it. Skip the Projects comparison first. Never
-  cut 3A to fit the optional dynamic workflows extension.
+  Actions. Give the starter definition to anyone without a file at minute 7. At minute 18, move
+  to 3B even if the workflow cannot start. Use the reference run or sample if no review is ready
+  when learners return. In 3B, allow one retry; use an ordinary session if the app or policy
+  blocks automation. Start reflection by minute 40. Leave the Projects comparison and dynamic
+  workflow extension outside the timed exercises.
 - **Exercise 4:** Keep 4A's restriction, the fresh session that confirms the updated profile is
-  active, and the refusal interpreted against the loaded tool list. Keep 4D's owner approval and
-  unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as an instructor
-  demonstration if learners lack admin access. Both tracks stop at a reviewed plan.
+  active, and the refusal interpreted against the loaded tool list. At minute 17, move to 4D
+  and preserve the owner approval and unexecuted plan. Use the reference workflow and lock in
+  4B if necessary, and run 4C as an instructor demonstration if learners lack admin access.
 - **Exercise 5:** At minute 15, pause any remaining implementation and switch to independent
   verification and reflection. Review the latest stable diff. If there is no reviewable change,
   use the reference diff and test result to practice checking the controls. Keep decisions and
@@ -114,17 +129,20 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
   single-agent approach is acceptable. Mark unfinished work as unverified, leave it unmerged, and
   use flexible time if available to finish verification.
 
-## Content carried forward
+For a stalled session, check whether it is running, waiting on permission/input, or failed before
+restarting. Fix a clear blocker once, or switch to a fresh session with the last verified
+checkpoint, exact output, branch, and task boundary. Recover through a session summary, observed
+evidence, or the reference path, not a catch-up script. In reflection, distinguish what the
+learner observed, what the group verified in a demonstration, and what remains unverified.
 
-Retain the five-exercise progression, goal tables, starting state, paste-ready prompts, review
-questions, checklists, manifest-driven scenario provisioning, issue form authorization, attendee
-cap, deterministic repository names, and third-party skill licensing policy.
+## Presentation handoff (35 minutes)
 
-Adapt the previous launch and incident patterns to MonaSupply and align every track to common
-learning objectives. Retain parallel and ordered
-coordination, workflow comparison, human checkpoints, and the optional design template. Install
-agents, instructions, and skills through overlays instead of asking learners to create them.
+Cover these concepts in the deck or demo, not as additional lab steps. Product references
+checked December 15, 2026; recheck preview, plan, and policy access before teaching.
 
-Remove the four GOAT scenarios, instructions that ask learners to create foundational agent
-configuration, obsolete `goat.mjs catch-up` references, the `open-pr-42.sh` wrapper, and facilitator
-notes from learner repositories.
+| Block | Teach and demonstrate |
+|---|---|
+| Coordination (10 min) | Choose a **single agent** for cohesive work, **parallel** agents for independent tasks, **sequential** stages when an accepted output gates the next task, and **event-triggered** execution for recurring repository work. Distinguish **agent orchestration** (who owns each task and handoff), **workflow orchestration** (what starts and controls the process), and **model orchestration** (which models handle inference). [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) is a generally available model-picker option that routes and can orchestrate models at runtime. It does not assign file owners or replace verification. Check the client and model policy. |
+| Sessions and handoffs (5 min) | Show one handoff on the class surface: `/fleet` for independent subagents in app/CLI, `/orchestrate` for coordinated child sessions where available in the app, or separate sessions on GitHub.com. The [connected cloud experience](https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/) follows the same GitHub-hosted session across supported clients on paid plans, subject to policy; it does not move a local checkout or its `localhost` to another machine. |
+| Workflow choice (10 min) | Use [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) (GA) for a versioned Actions workflow with a repository trigger and declared safe outputs. Use [Copilot Automations](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations) for recurring prompt-driven work: local in an app checkout, or cloud on eligible private/internal repositories. Use [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows) (public preview) for a coded sequence of deterministic steps, agent tasks, and checkpoints. Compare trigger, environment, ownership, permissions, and evidence. |
+| Human control (10 min) | Contrast a request to stop with an actual approval gate. Show an agent tool allowlist, a compiled COMMENT-only safe output, and a ruleset with required review and checks. [Agent Merge](https://github.blog/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/) can address selected PR blockers on eligible accounts; it is not GitHub auto-merge and does not replace rulesets or accountable approval. If time permits, mention [GitHub Copilot Evals](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/) (public preview) for repeatable checks of agent, skill, or MCP behavior, not as proof of enforcement or a replacement for app tests. No feature setup or additional exercises. |

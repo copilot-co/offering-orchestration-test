@@ -13,6 +13,13 @@ work and deliver one rule the operator will rely on.
 Independently design, execute, and evaluate an agent system. Apply the coordination patterns,
 automation options, guardrails, and human oversight practices from earlier exercises as useful.
 
+## Starting state
+
+Start a fresh branch from the current `main` in the prepared learner repository. You need the
+scenario and agent profiles, not a merged supplier-to-draft path or a completed Exercise 3 run.
+Reuse earlier evidence and decisions from your session or the instructor's reference; do not
+assume changes on the Exercise 4 pull request are active on this branch.
+
 ## 5A: Design your approach (5 minutes)
 
 Read [the low-stock reorder issue](../scenario/issues/06-reorder-from-low-stock.md) for the full

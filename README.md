@@ -44,7 +44,8 @@ provides a business brief and leaves system design to participants.
 
 Use the **Request a training environment** issue form to provision learner repositories. Read the
 [provisioning guide](shared/docs/training-provisioning.md) for permissions, preflight checks, and
-attendee setup. Instructor answer keys live in `instructor/` and are never copied to learner repos.
+attendee setup. The [facilitator guide](instructor/facilitator-guide.md) has the four-hour run of
+show, rehearsal checklist, and presentation handoff. Instructor materials stay out of learner repos.
 
 ## Repository layout
 

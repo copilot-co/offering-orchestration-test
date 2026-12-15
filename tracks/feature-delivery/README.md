@@ -44,7 +44,7 @@ flowchart LR
 ## Files and agent roles
 
 The setup step installs `requirements-analyst`, `contracts-steward`, `api-builder`, `web-builder`,
-and the shared read-only `verifier`. The contracts steward owns shared types; the API builder owns
+and the shared `verifier` for independent, no-edit verification. The contracts steward owns shared types; the API builder owns
 Purchasing code; the web builder consumes accepted contracts. Inventory schema changes stay with the
 Inventory owner. During impact assessments, agents report in the format defined by the shared
 `coordinate-investigation` skill. The agent profiles are starting configurations to evaluate and

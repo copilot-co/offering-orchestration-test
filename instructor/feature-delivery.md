@@ -22,7 +22,7 @@ Inventory interface and its owner from the same context. Implementation belongs 
 |---|---|
 | `requirements-analyst` | `edit` and `execute` exceed an analysis role. Learners may spot it, and Exercise 4 fixes it. |
 | `contracts-steward`, `api-builder`, `web-builder` | Builders with `edit`. During the assessment, only the instruction and prompt keep them read-only, not their tools. |
-| `verifier` | Read-only. Can validate cited lines and the boundary test. |
+| `verifier` | No `edit` tool, but can run shell commands. Ask it to verify evidence and run the boundary test without editing files. |
 
 Gaps: no agent owns Inventory's schema and service, so the ledger reference change needs the
 Inventory owner. The purchasing owner decides the receiving policy (issue 05). The three
@@ -214,9 +214,9 @@ the personal-or-shared question moved here from 3B, so use the ownership row to 
 
 | Question | Agentic workflow (3A) | Copilot automation (3B) | Dynamic workflow (optional) |
 |---|---|---|---|
-| What initiates execution? | A pull request event matching `on:` | A schedule, a manual run, or, in the cloud, an issue or pull request event or the API | A person asks in a session, or `copilot workflow run` |
+| What initiates execution? | A pull request event matching `on:` | A schedule, a manual run, or, in the cloud, an issue or pull request event or the API | For this example, a person asks in a session or uses `copilot workflow run` |
 | Where does execution happen? | GitHub Actions runner, firewalled agent container | Local: the learner's computer. Cloud: a Copilot cloud agent session | The learner's Copilot session and subagents |
-| What permissions and tools are available? | Read-only agent token; writes only through declared safe outputs | Local: the agent's tools and session permissions. Cloud: the selected tools in one repository | The session's permission grants; new requests prompt the user |
+| What permissions and tools are available? | Read-only repository grants in the agent job; one COMMENT review through safe outputs | Local: the agent's tools and session permissions. Cloud: selected tools, with GitHub tools scoped to the repository | Session permission grants and approval mode; checkpoints defined by the workflow |
 | Who owns and maintains it? | The repository, through pull requests | The creator (personal, local) or the repository's writers (shared); stored outside Git | The session, a personal extension, or a project extension |
 | How are results validated? | `gh aw audit`, the posted review, opening a cited test | Reading the session and checking it against `gh issue list` | Its verifier stage and checkpoint, then the person |
 | When is human approval necessary? | Merging the workflow and the reviewed pull request | Saving the automation and acting on any decision it lists | At checkpoints and for new permissions |
@@ -242,7 +242,8 @@ override the repository profile. The restriction covers only that agent, which i
 ### 4B expected result
 
 Learners inspect, not change, the Exercise 3 workflow (`purchasing-acceptance`). Expect
-`pull_request` with path filters, a read-only `agent` job, `pull-requests: write` only on `safe_outputs`, one
+`pull_request` with path filters, no repository write grants in the `agent` job,
+`pull-requests: write` only in `safe_outputs` and `conclusion`, no `issues: write`, one
 `submit-pull-request-review` limited to `COMMENT`, and the default `network` firewall when
 `network:` is omitted. Actions that need explicit authorization include `APPROVE` or
 `REQUEST_CHANGES`, labels, issues, pushes to the pull request branch, and new network hosts. Each

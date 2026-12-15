@@ -53,7 +53,7 @@ Every route follows the same map and stops at the same checkpoints. The
 
 | Route | Surface | How the steps run | What you do |
 |---|---|---|---|
-| `/orchestrate` | Copilot app | A coordinating session creates a child session per task and stops at each checkpoint | Approve each checkpoint; check each child's assignment, agent, and diff |
+| `/orchestrate` | Copilot app | A coordinating session starts child sessions; you release each dependent stage | Check assignments, agents, and diffs before releasing work |
 | `/fleet` | Copilot CLI or app | `/fleet` runs Step 1 in parallel; Steps 2 and 3 are single-agent prompts in order | Run each checkpoint between prompts |
 | Separate sessions | Any surface; the route on GitHub.com | One session per task, started with a handoff brief | Write handoffs, integrate branches, run each checkpoint |
 
@@ -84,17 +84,17 @@ or retries.
 This section has two steps. The tests run first, in parallel. The fix waits until you have checked
 both failures.
 
-**With `/orchestrate`,** start it once from your main session after you approve the plan:
+**With `/orchestrate`,** start with the parallel test stage after you approve the plan:
 
 ```text
-/orchestrate Carry out the approved remediation plan. Create one child session per task, based on
-the fix branch, using the named custom agent and only that task's file. Run the two test tasks in
-parallel. Stop for my approval before the fix and again before verification. Integrate only changes
-I approve into the fix branch. Do not change production inventory or other modules.
+/orchestrate Run only Step 1 of the approved remediation plan. Create a remediator child session
+for each test, based on the fix branch and limited to its test file. Run the two tasks in parallel
+and return their diffs and failure output for review. Do not edit the service or integrate changes.
 ```
 
 Open each child session as it starts. Compare its assignment with the Step 1 or Step 2 prompt below
-and send a correction if a constraint is missing. The checks in each step still apply.
+and send a correction if a constraint is missing. Release the fix and verification separately after
+the corresponding checks below.
 
 **Step 1: write the tests in parallel.** Use this prompt with `/fleet` in CLI or app, or give each
 test session its own handoff brief with the same constraints:
@@ -150,8 +150,9 @@ now leave stock unchanged with no order-linked adjustment:
 node scripts/incident/exercise-transitions.mjs
 ```
 
-**Checkpoint: your approval.** Open a pull request or keep a reviewed branch for Exercise 3 only
-after you accept the verified change.
+**Checkpoint: your approval.** After accepting the verified change, open a pull request from the
+fix branch to `main` in your learner repository. Leave it unmerged for Exercise 3. If you cannot
+open it in time, keep the reviewed branch and use the Exercise 3 reference path if needed.
 
 ## You should now have
 

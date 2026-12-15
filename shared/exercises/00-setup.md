@@ -1,124 +1,119 @@
 # Exercise 0: Setup
 
-Get your own copy of the GOAT store running, pick a track, and apply that track's starting
-scenario. Every track uses the same deck and the same five exercises. Only the scenario changes.
+Choose a MonaSupply track and prepare a working copy at the version the scenarios target. Both
+tracks use the same five exercises and the same learning objectives.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repo**, setup is already done: the track scenario is applied
-> and the guides are in `training/exercises/`. Check the [Prerequisites](#prerequisites), run
-> `npm ci && npm run check` in your repo, then go straight to Exercise 1.
+> **If your trainer provisioned your repository**, the scenario, agent system, and guides are already
+> included. Check the required tools, then run the verification commands in the selected track's
+> `track.json` from the MonaSupply repository root before Exercise 1.
 <!-- provisioned-note -->
 
 ## Prerequisites
 
-| Tool | Needed for | Check |
+| Tool or access | Needed for | Check |
 |---|---|---|
-| Node.js 20 or later | The GOAT app and `goat.mjs` | `node --version` |
-| Git and [GitHub CLI](https://cli.github.com/) | Branches, PRs, issues, CI logs | `gh auth status` |
-| Copilot CLI | Every exercise | `copilot --version` |
-| GitHub Copilot app | Exercise 2C Projects and `/orchestrate` | Projects in the app sidebar |
-| gh-aw extension | Exercises 3 and 4 | `gh extension install github/gh-aw`, then `gh aw version` |
-| Copilot Automations access | Exercise 3C | Automations tab in the Copilot app |
-| Usage-based billing | Dynamic workflows in Exercises 3B and 4C | Ask your admin |
-| Playwright | UI updating track only | `npx playwright --version` |
+| Node.js 24 and npm 10+ | MonaSupply uses a Node 24 native SQLite dependency | `node --version` and `npm --version` |
+| Git and [GitHub CLI](https://cli.github.com/) | Branches, issues, pull requests, CI, and rulesets | `gh auth status` |
+| Copilot CLI | Custom agents, delegation, and plan mode | `copilot --version` |
+| GitHub Copilot app | Optional `/orchestrate` and Projects | Check feature access in the app |
+| gh-aw extension | Exercise 3 agentic workflow | `gh extension install github/gh-aw`, then `gh aw version` |
+| Copilot Automations access | Optional Exercise 3 comparison | Automations tab in the Copilot app |
+| Usage-based billing | Optional dynamic workflows | Confirm with your administrator |
 
-Each track lists its exact tools in `tracks/<track>/track.json` under `requiredTools`.
+Optional capabilities have documented fallbacks in the guides and track manifest. They are not
+required to complete the learning objectives.
 
 ## Two repositories
 
 | Repository | What it holds | Where you work |
 |---|---|---|
-| [copilot-co/goat-app](https://github.com/copilot-co/goat-app) | The GOAT store app and its CI | Your own copy. Every exercise changes it. |
-| This repository | Tracks, guides, starting scenarios, and `scripts/goat.mjs` | Clone it next to your copy and read from it. You do not change it. |
+| [vfm2/MonaSupply-test-repo](https://github.com/vfm2/MonaSupply-test-repo) | MonaSupply application at release v1.0.0 | Your own fork or trainer-provisioned copy |
+| This training repository | Guides, scenario files, agent overlays, scripts, and shared references | Read-only for participants |
 
-`scripts/goat.mjs` acts on your goat-app copy. It finds the copy from `--app <path>`, then the
-`GOAT_APP_DIR` environment variable, then the current directory.
+The training scenario is applied to your app checkout. It does not update the source app. The helper
+uses `--app <path>`, then `TRAINING_APP_DIR`, then the current directory to find the app.
 
-## Steps
+## Prepare a personal copy
 
-1. Clone this exercises repository and remember where it is:
-
-   ```bash
-   gh repo clone copilot-co/offering-orchestration-test goat-exercises
-   export GOAT_EXERCISES="$PWD/goat-exercises"
-   ```
-
-   Add the `export` line to your shell profile, or run it again in each new terminal. The guides
-   use `$GOAT_EXERCISES` to reach the scripts and reference files.
-2. Create your own copy of goat-app on GitHub so you can push branches, open pull requests, and run
-   Actions:
+1. Clone the training materials and set `TRAINING_DIR`:
 
    ```bash
-   gh repo clone copilot-co/goat-app goat
-   cd goat
-   git remote rename origin upstream
-   gh repo create <you>/goat --private --source . --remote origin --push
+   gh repo clone copilot-co/offering-orchestration-test training
+   export TRAINING_DIR="$PWD/training"
    ```
 
-   Make sure Actions and Issues are enabled on the new repository. Then install and check it:
+2. Fork MonaSupply and clone your fork. If you already have a copy, use that instead:
+
+   ```bash
+   gh repo fork vfm2/MonaSupply-test-repo --clone --remote
+   ```
+
+3. Check out the exact app release. From the MonaSupply repository root:
+
+   ```bash
+   git fetch upstream --tags
+   git switch --detach v1.0.0
+   git switch -C main v1.0.0
+   ```
+
+   If your fork does not have an `upstream` remote, add it with
+   `git remote add upstream https://github.com/vfm2/MonaSupply-test-repo.git`, then fetch tags.
+   The `main` branch in your fork is a training branch based on the release tag. The upstream app
+   remains unchanged.
+
+4. Install and verify the app:
 
    ```bash
    npm ci
-   npm run check
-   ```
-
-   `npm run check` runs the TypeScript check, the tests, and the build. It should pass. From here
-   on, every command in the guides runs inside this `goat` directory unless it says otherwise.
-3. Run the store:
-
-   ```bash
+   npm run lint
+   npm run typecheck
+   npm test
    npm run build
-   npm start
    ```
 
-   Open http://localhost:3000. Browse phones and plans and place an order. Stop the server with
-   Ctrl+C.
-4. Pick a track. Your trainer may have chosen one already.
+   The Codespaces dev container installs dependencies on creation. These commands should pass on
+   the unmodified release.
+
+5. Choose a track and apply its scenario:
 
    ```bash
-   node "$GOAT_EXERCISES/scripts/goat.mjs" list
+   node "$TRAINING_DIR/scripts/training.mjs" list
+   node "$TRAINING_DIR/scripts/training.mjs" setup <track>
    ```
 
-   | Track | Starting scenario |
-   |---|---|
-   | [Broken build](../../tracks/broken-build/README.md) | PR #42 fails the TypeScript build |
-   | [Launch day](../../tracks/launch-day/README.md) | A new phone and eSIM plan ship across every module |
-   | [Customer fire drill](../../tracks/customer-fire-drill/README.md) | Support tickets spike after a billing change |
-   | [UI updating](../../tracks/ui-updating/README.md) | Redesign the product page and checkout from a design board image |
+   Select `engineering-reliability` or `feature-delivery`. The command requires a clean working
+   tree. It adds overlays and commits them; with GitHub access, it also creates the track labels
+   and issues. Read the selected track README for its starting state.
 
-5. Apply the track's scenario to your copy:
+## MonaSupply architecture
 
-   ```bash
-   node "$GOAT_EXERCISES/scripts/goat.mjs" setup <track>
-   ```
+MonaSupply is a modular monolith with an Express API, SQLite database, React/Vite web app, and
+shared TypeScript contracts.
 
-   Depending on the track, this adds files to `main`, creates labels and issues, or opens a pull
-   request. The command needs a clean working tree. It prints what it did. Read your track's
-   README for what to look at next.
-
-## The GOAT app
-
-| Module | File | What it does |
+| Area | Path | Responsibility |
 |---|---|---|
-| Catalog | `src/catalog/phones.ts` | Phones, storage options, prices, eSIM support |
-| Plans | `src/plans/plans.ts` | Monthly plans and phone compatibility |
-| Inventory | `src/inventory/inventory.ts` | Stock across three warehouses and reservations |
-| Orders | `src/orders/orders.ts` | Checkout: subtotal, sales tax, total |
-| Billing | `src/billing/invoice.ts` | First invoice: device charge plus first month |
-| Support | `src/support/tickets.ts` | Support tickets and priority rules |
-| API | `src/app.ts` | Express routes under `/api` |
-| Storefront | `public/` | Web page that calls the API |
+| Products | `apps/api/src/modules/products/` | Catalog and product snapshots |
+| Inventory | `apps/api/src/modules/inventory/` | Stock and adjustment ledger |
+| Orders | `apps/api/src/modules/orders/` | Orders and status transitions |
+| Web | `apps/web/src/` | Views, forms, and API client |
+| Contracts | `packages/contracts/` | Shared request and response types |
+
+Run the app with `npm run dev`. The web UI is at `http://127.0.0.1:5173`; the API listens on
+`http://127.0.0.1:3001`.
 
 ## You should now have
 
-- [ ] The exercises repository cloned, with `$GOAT_EXERCISES` set
-- [ ] Your own copy of goat-app, with `npm run check` passing on `main`
-- [ ] A track chosen and its scenario applied with `goat.mjs setup`
+- [ ] Training materials cloned, with `$TRAINING_DIR` set
+- [ ] A MonaSupply fork on a `main` branch based on v1.0.0
+- [ ] The app checks passing before scenario setup
+- [ ] One track selected and its preconfigured agent system installed
+
+Next: Exercise 1 in the chosen track's README.
 
 ## Local-only setup
 
 If you cannot push, open pull requests, or create issues, run
-`node "$GOAT_EXERCISES/scripts/goat.mjs" setup <track> --local`. It applies the same files and
-branches without contacting GitHub. Exercises that read CI logs or issues will need the full setup.
-
-Next: Exercise 1 in your track's README.
+`node "$TRAINING_DIR/scripts/training.mjs" setup <track> --local --app <path>`. This applies file
+scenarios without contacting GitHub. Track guides that use issues or CI still need the hosted setup
+for those activities.

@@ -1,0 +1,134 @@
+{
+  "$schema": "../track.schema.json",
+  "id": "engineering-reliability",
+  "title": "Engineering Reliability",
+  "summary": "Investigate an inventory accuracy incident, correct the cause, and prevent it from recurring.",
+  "app": {
+    "ref": "v1.0.0",
+    "checkoutMarker": "apps/api/src/app.ts",
+    "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
+  },
+  "environments": ["codespaces", "docker", "fork"],
+  "requiredTools": [
+    { "id": "node", "version": "24" },
+    { "id": "gh", "for": "issues, branches, pull requests, rulesets" },
+    { "id": "copilot-cli", "for": "custom agents, /fleet, and plan mode" },
+    { "id": "copilot-app", "for": "optional /orchestrate and Projects" },
+    { "id": "gh-aw", "for": "Exercise 3 agentic workflow" }
+  ],
+  "requiredFeatures": ["rulesets"],
+  "secrets": [
+    { "name": "COPILOT_GITHUB_TOKEN", "setBy": "Learner with gh aw secrets bootstrap", "exercise": 3 }
+  ],
+  "optionalFeatures": [
+    {
+      "id": "copilot-app-orchestrate",
+      "exercise": 2,
+      "availability": "GitHub Copilot app access with /orchestrate available.",
+      "fallback": "Use separate Copilot CLI sessions in separate worktrees, started in dependency order."
+    },
+    {
+      "id": "dynamic-workflows",
+      "exercise": 3,
+      "availability": "Experimental dynamic workflows and usage-based billing enabled.",
+      "fallback": "Run the same deterministic checks and review as one /fleet task."
+    },
+    {
+      "id": "copilot-automations",
+      "exercise": 3,
+      "availability": "Copilot Automations enabled for the account or organization.",
+      "fallback": "Use a schedule trigger on the agentic workflow."
+    },
+    {
+      "id": "copilot-projects",
+      "exercise": 5,
+      "availability": "Copilot Projects preview available in the Copilot app.",
+      "fallback": "Use the tracking issue as the status page."
+    }
+  ],
+  "repoSettings": { "actions": true, "issues": true },
+  "labels": [
+    { "name": "reliability", "color": "0e8a16", "description": "Engineering reliability work" },
+    { "name": "incident", "color": "d93f0b", "description": "Incident evidence and reports" }
+  ],
+  "scenario": [
+    {
+      "type": "overlay",
+      "from": "scenario/release",
+      "commit": "Order lifecycle cleanup (#118)"
+    },
+    {
+      "type": "overlay",
+      "from": "scenario/files",
+      "commit": "Add stock drift evidence"
+    },
+    {
+      "type": "overlay",
+      "from": "scenario/agents",
+      "commit": "Add the reliability agent team"
+    },
+    {
+      "type": "overlay",
+      "from": "../../shared/agent-system",
+      "commit": "Add shared MonaSupply agent system"
+    },
+    { "type": "issues", "from": "scenario/issues" }
+  ],
+  "exercises": [
+    {
+      "n": 1,
+      "dependsOn": [0],
+      "title": "Approaches to agent coordination",
+      "guide": "exercises/01-approaches-to-agent-coordination.md",
+      "objectives": [
+        "Derive work items and dependencies from business requirements before choosing agents.",
+        "Compare one generalist agent with the provided specialist team using evidence.",
+        "Choose a coordination approach based on dependencies, shared files, and context."
+      ]
+    },
+    {
+      "n": 2,
+      "dependsOn": [1],
+      "title": "Coordinating multiple agents",
+      "guide": "exercises/02-coordinating-multiple-agents.md",
+      "objectives": [
+        "Run independent work in parallel and dependent work in order, with one owner per shared file.",
+        "Reconcile conflicting agent findings with reproducible evidence.",
+        "Integrate changes and verify them with the app's checks."
+      ]
+    },
+    {
+      "n": 3,
+      "dependsOn": [2],
+      "title": "Automating workflows",
+      "guide": "exercises/03-automating-workflows.md",
+      "objectives": [
+        "Choose an automation surface by trigger, determinism, and output.",
+        "Automate a check whose output is observable and verifiable.",
+        "Limit an automation to the one output it needs."
+      ]
+    },
+    {
+      "n": 4,
+      "dependsOn": [2, 3],
+      "title": "Guardrails and human control",
+      "guide": "exercises/04-guardrails-and-human-control.md",
+      "objectives": [
+        "Restrict agent access and demonstrate a disallowed action is refused.",
+        "Place a human checkpoint before irreversible or policy decisions.",
+        "Record a human decision with evidence and rationale."
+      ]
+    },
+    {
+      "n": 5,
+      "dependsOn": [1, 2, 3, 4],
+      "title": "Design your agent system",
+      "guide": "exercises/05-design-your-agent-system.md",
+      "objectives": [
+        "Design an agent system around an outcome, dependencies, and controls before choosing agent count.",
+        "Refine the provided agents using evidence from earlier exercises.",
+        "Run the system on new work and verify the outcome independently."
+      ]
+    }
+  ]
+}

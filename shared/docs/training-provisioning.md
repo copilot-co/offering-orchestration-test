@@ -1,16 +1,17 @@
 # Provision training repositories
 
-Trainers can request a GOAT environment without putting attendee names in a public issue.
-The workflow copies the private goat-app source into new public repositories in the organization
-that owns this exercises repository, so attendees can view and fork them without an invitation.
+Trainers can request a MonaSupply training environment without putting attendee names in a public
+issue. The workflow copies the public MonaSupply v1.0.0 release into new public repositories in the
+organization that owns this exercises repository.
 
 ## One-time administrator setup
 
 1. Make sure the organization permits members to create public repositories. Grant trainers write access to this exercises repository so they can run
    training requests. Confirm organization Actions policies allow the exercises to run.
 2. Add the Actions secret `TRAINING_PROVISION_TOKEN` to this repository. Use a dedicated account
-   or GitHub App authorized to create public repositories in the organization, read
-   `copilot-co/goat-app`, and administer and write to each newly created repository. It must also
+   or GitHub App authorized to create public repositories in the organization and administer and
+   write to each newly created repository. The MonaSupply source is public, so it does not need
+   private-repository access. The credential must also
    be able to push workflow files, create issues and labels, and open pull requests. The workflow
    also uses it to check the issue author's permission on this repository, so the account needs
    write access here (fine-grained tokens: Metadata read on this repository). A classic
@@ -20,12 +21,14 @@ that owns this exercises repository, so attendees can view and fork them without
 3. Keep the token restricted to administrators. It is not sent to attendee repositories and is
    not the `COPILOT_GITHUB_TOKEN` used by an exercise.
 
-The source app stays private. The credential needs read access to it. Everything in the created
-repositories, including the app code and exercise guides, is public. Repositories inherit the organization's Actions and security policies.
+The source app is public. Everything in the created repositories, including the app code and exercise
+guides, is public. Repositories inherit the organization's Actions and security policies. Track
+manifests contain the source owner and release tag so a future owner or release change is made in
+one place per track.
 
 ## Request and provision
 
-1. Open a **Request a GOAT training environment** issue. Select the track and environment and enter
+1. Open a **Request a training environment** issue. Select one of the two tracks and an environment and enter
    an attendee count from 1 to 30. Do not put attendee usernames or secrets in the issue.
 2. Provisioning starts automatically if the issue author has write, maintain, or admin access to
    this repository. No manual workflow run or approval is needed. Other authors receive a comment
@@ -52,13 +55,22 @@ File-based scenario changes are already committed in the shared repository and a
 forks. Tracks that also need issues or pull requests include a setup command in the start guide;
 attendees enable Issues and Actions in their fork before running it. Tracks with only file-based
 changes need no setup command.
-Codespaces and Docker use the existing goat-app `.devcontainer/devcontainer.json`; Docker requires
+Codespaces and Docker use the pinned MonaSupply `.devcontainer/devcontainer.json`; Docker requires
 a Dev Containers-compatible editor or CLI, not just Docker alone. The trainer does not create
 Codespaces on behalf of attendees.
 
 All repositories contain the chosen track's guides, starting scenarios, and shared
-materials under `training/`.
+materials under `training/`. Facilitator material is never copied: the top-level `instructor/`
+folder, any `instructor/` folder inside a track, and each track's `scenario/README.md`.
 Attendees must configure their own authentication, Copilot access, and any exercise secrets.
+
+## Check a track before a class
+
+The **Validate** workflow (`.github/workflows/validate.yml`) runs on every pull request, on
+pushes to `main`, and on demand. It validates every manifest, runs the script tests, and for each
+track clones `app.repo` at `app.ref`, applies the scenario with `training.mjs setup --local`, and
+runs the track's `app.verify` commands. Run it manually before a class if the app or a track
+changed since its last green run.
 
 ## Failure and retry
 

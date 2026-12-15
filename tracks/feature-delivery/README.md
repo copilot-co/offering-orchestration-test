@@ -1,0 +1,58 @@
+# Track: Feature Delivery
+
+Purchasing staff place supplier orders by email and later enter generic stock adjustments. The
+business wants supplier purchase orders in MonaSupply so orders, receipts, and inventory movements
+are traceable. The work crosses shared contracts, a new API module, inventory ownership, and the web
+app. You will coordinate the delivery and resolve a policy disagreement about partial shipments.
+
+**Best for:** teams coordinating a business feature across API contracts, service boundaries, tests,
+and user interface work.
+
+## Setup
+
+Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md), select this track, and apply its
+scenario:
+
+```bash
+node "$TRAINING_DIR/scripts/training.mjs" setup feature-delivery
+```
+
+The scenario pins [MonaSupply v1.0.0](https://github.com/vfm2/MonaSupply-test-repo/releases/tag/v1.0.0),
+adds the business brief and preconfigured agent system, and creates the purchasing issues. It does
+not add features to MonaSupply upstream.
+
+## Exercises
+
+| # | Exercise | You will produce |
+|---|---|---|
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Dependency map, decision record, and evidence comparison of a generalist and specialist team |
+| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Accepted contracts, tested supplier and purchase order API, and Purchasing view |
+| 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that maps purchase order acceptance criteria to evidence |
+| 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and approved receiving behavior |
+| 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A low-stock reorder workflow and a refined agent system |
+
+```mermaid
+flowchart LR
+  setup[Setup: business brief and issues] --> e1[1: map requirements and dependencies]
+  e1 --> e2[2: contracts, API and web view]
+  e2 --> e3[3: automate acceptance evidence]
+  e2 --> e4[4: decide receipt policy and build receiving]
+  e3 --> e4
+  e4 --> e5[5: design and deliver low-stock reorder]
+```
+
+## Files and agent roles
+
+The setup step installs `requirements-analyst`, `contracts-steward`, `api-builder`, `web-builder`,
+and the shared read-only `verifier`. The contracts steward owns shared types; the API builder owns
+Purchasing code; the web builder consumes accepted contracts. Inventory schema changes stay with the
+Inventory owner. The agent profiles are starting configurations to evaluate and refine.
+
+| Path | Contents |
+|---|---|
+| `scenario/files/` | Supplier purchase order requirements and receipt policy options |
+| `scenario/issues/` | Feature epic, dependent work, policy conflict, and follow-up |
+| `scenario/agents/` | Preconfigured Feature Delivery agent profiles |
+| `track.json` | App version, verification commands, prerequisites, and provisioning steps |
+
+Next: [Exercise 1: Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md).

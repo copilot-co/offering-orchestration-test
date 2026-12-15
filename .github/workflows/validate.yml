@@ -1,0 +1,66 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    outputs:
+      tracks: ${{ steps.tracks.outputs.tracks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate track manifests
+        run: node scripts/training.mjs validate
+      - name: Test scripts
+        run: node --test scripts/*.test.mjs
+      - name: List tracks
+        id: tracks
+        run: echo "tracks=$(node -p 'JSON.stringify(require("./tracks/index.json").tracks.map((t) => t.id))')" >> "$GITHUB_OUTPUT"
+
+  # Each scenario must apply cleanly to its pinned app and leave the app's own checks passing.
+  scenarios:
+    needs: scripts
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        track: ${{ fromJSON(needs.scripts.outputs.tracks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Clone the pinned app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRACK: ${{ matrix.track }}
+        run: |
+          repo=$(node -p "require('./tracks/index.json').appRepo")
+          ref=$(node -p "require('./tracks/$TRACK/track.json').app.ref")
+          gh repo clone "$repo" "$RUNNER_TEMP/app" -- --branch "$ref" --single-branch
+          git -C "$RUNNER_TEMP/app" switch --quiet -C main
+      - name: Apply the scenario
+        env:
+          TRACK: ${{ matrix.track }}
+        run: |
+          git config --global user.name "orchestration-training"
+          git config --global user.email "orchestration-training@users.noreply.github.com"
+          node scripts/training.mjs setup "$TRACK" --local --app "$RUNNER_TEMP/app"
+          git -C "$RUNNER_TEMP/app" switch --quiet main
+      - name: Run the app's checks
+        env:
+          TRACK: ${{ matrix.track }}
+        run: |
+          node -p "require('./tracks/$TRACK/track.json').app.verify.join('\n')" > "$RUNNER_TEMP/verify.sh"
+          cd "$RUNNER_TEMP/app"
+          bash -euo pipefail "$RUNNER_TEMP/verify.sh"

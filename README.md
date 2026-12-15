@@ -1,82 +1,77 @@
-# GOAT: Orchestrating agents and agentic workflows
+# Orchestrating Agents & Agentic Workflows
 
-Hands-on exercises for the **Orchestrating Agents and Agentic Workflows** deck.
+An advanced, four-hour instructor-led GitHub Copilot offering for experienced developers. It focuses
+on engineering decisions: how to divide work, coordinate agents, evaluate evidence, protect
+decisions, and verify outcomes.
 
-GOAT is a phone company with many moving parts: a phone catalog, plans, inventory across
-warehouses, checkout, billing, support, and a storefront. Across five exercises you build an agent
-system around the GOAT app, automate it, put guardrails around it, and run it end to end with a
-person approving the plan.
-
-The deck and the five exercises are the same for everyone. A **track** picks the starting
-scenario, so a trainer can match the exercises to the audience.
-
-The app lives in its own repository, [copilot-co/goat-app](https://github.com/copilot-co/goat-app),
-so it can be reused for other demos and courses. This repository holds the tracks, guides,
-starting scenarios, and the `goat.mjs` tool that applies them to your copy of goat-app.
-
-## For trainers
-
-Request public training repositories using the **Request a GOAT training environment** issue
-form. The **Provision training** workflow runs automatically when the issue author has repository
-write access.
-See the [trainer provisioning guide](shared/docs/training-provisioning.md) for permissions,
-access, and attendee instructions.
+The application is [MonaSupply](https://github.com/vfm2/MonaSupply-test-repo), an internal operations
+app for products, inventory, and orders. Choose one of two tracks. Both use the same five exercises
+and learning objectives; the business scenario changes.
 
 ## Tracks
 
-| Track | Starting scenario | Best for |
+| Track | Scenario | Best for |
 |---|---|---|
-| [Broken build](tracks/broken-build/README.md) (default) | PR #42 fails the TypeScript build | Teams that live in pull requests and CI |
-| [Launch day](tracks/launch-day/README.md) | A new phone and eSIM plan ship across catalog, inventory, plans, billing and storefront | Feature teams coordinating work across modules |
-| [Customer fire drill](tracks/customer-fire-drill/README.md) | Support tickets spike after a billing change | Support, operations and incident response |
-| [UI updating](tracks/ui-updating/README.md) | Redesign the product page and checkout from a design board image | Frontend and design teams |
+| [Engineering Reliability](tracks/engineering-reliability/README.md) | Investigate an inventory accuracy incident, fix the cause, and prevent recurrence | Reliability, quality, and operations teams |
+| [Feature Delivery](tracks/feature-delivery/README.md) | Coordinate supplier purchase orders across contracts, API, inventory, and web | Product engineering teams delivering across components |
 
-## Exercises
+Both tracks target MonaSupply release [v1.0.0](https://github.com/vfm2/MonaSupply-test-repo/releases/tag/v1.0.0).
+The app remains unchanged upstream. Track scenarios add overlays to each learner's copy.
+
+## Audience and prerequisites
+
+Participants are expected to understand GitHub Copilot, custom agents, repository instructions,
+agent skills, and basic delegation. Those are preconfigured in the learner repository. Exercises
+focus on evaluating and refining the provided system, not building it from scratch.
+
+See [shared learning objectives](shared/docs/learning-objectives.md) and [Exercise 0: Setup](shared/exercises/00-setup.md).
+
+## Exercise progression
 
 | # | Exercise | Deck section |
 |---|---|---|
 | 0 | [Setup](shared/exercises/00-setup.md) | |
-| 1 | Approaches to agent coordination: build your agent team, single agent, then multiple agents | Approaches to agent coordination |
-| 2 | Coordinating multiple agents: `/fleet`, `/orchestrate`, and a Copilot app Project | Coordinating multiple agents |
-| 3 | Automating workflows: an agentic workflow, a dynamic workflow, and a Copilot Automation | Automating workflows |
-| 4 | Guardrails and human control: audit access, one safe output, a review checkpoint | Guardrails and human control |
-| 5 | Design and run your agent system | Designing your agent system |
+| 1 | Approaches to agent coordination | Approaches to agent coordination |
+| 2 | Coordinating multiple agents | Coordinating multiple agents |
+| 3 | Automating workflows | Automating workflows |
+| 4 | Guardrails and human control | Guardrails and human control |
+| 5 | Design your agent system | Design your agent system |
 
-Each exercise builds on the one before it. The guides live in each track's `exercises/` folder.
+Autonomy increases across the exercises. Exercise 1 provides ready-to-use prompts; Exercise 5
+provides a business brief and leaves system design to participants.
 
-## Quick start
+## For trainers
 
-```bash
-gh repo clone copilot-co/offering-orchestration-test goat-exercises
-export GOAT_EXERCISES="$PWD/goat-exercises"
-
-gh repo clone copilot-co/goat-app goat
-cd goat
-npm ci
-npm run check                                   # typecheck, tests, build
-node "$GOAT_EXERCISES/scripts/goat.mjs" list    # pick a track
-```
-
-[Exercise 0](shared/exercises/00-setup.md) turns that clone into your own GitHub repository and
-applies your track's scenario.
+Use the **Request a training environment** issue form to provision learner repositories. Read the
+[provisioning guide](shared/docs/training-provisioning.md) for permissions, preflight checks, and
+attendee setup. Instructor answer keys live in `instructor/` and are never copied to learner repos.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `tracks/index.json` | The tracks, in picker order |
-| `tracks/track.schema.json` | The manifest format, described in [shared/docs/tracks.md](shared/docs/tracks.md) |
-| `tracks/<track>/` | `track.json`, the track README, five guides, and the starting scenario |
-| `shared/exercises/00-setup.md` | Setup for every track |
-| `shared/docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
-| `shared/skills/` | Third-party skills copied with their licenses. See `THIRD_PARTY.md`. |
-| `scripts/goat.mjs` | `list`, `validate`, and `setup` |
-| `scripts/open-pr-42.sh` | Short wrapper around `goat.mjs` for the broken-build scenario |
+| `tracks/index.json` | Two tracks and picker order |
+| `tracks/track.schema.json` | Manifest format |
+| `tracks/<track>/` | Track overview, five guides, scenario files, and agent profiles |
+| `shared/agent-system/` | Preconfigured MonaSupply instructions, skills, and verifier agent |
+| `shared/exercises/00-setup.md` | Setup for all tracks |
+| `shared/docs/AGENT-SYSTEM.md` | Exercise 5 system design template |
+| `shared/docs/learning-objectives.md` | Shared audience and objectives |
+| `shared/skills/` | Third-party skills, copied unchanged with licenses |
+| `instructor/` | Facilitator guide and answer keys, excluded from provisioning |
+| `scripts/training.mjs` | Track listing, validation, and scenario setup |
+| `scripts/provision-training.mjs` | Guarded training repository provisioning |
 
-`goat.mjs` looks for your goat-app copy in this order: `--app <path>`, the `GOAT_APP_DIR`
-environment variable, then the current directory.
+```bash
+gh repo clone copilot-co/offering-orchestration-test training
+export TRAINING_DIR="$PWD/training"
+gh repo fork vfm2/MonaSupply-test-repo --clone --remote
+```
 
-## Feature references
+See the [setup guide](shared/exercises/00-setup.md) for pinning your working copy to v1.0.0,
+installing dependencies, and applying a track.
+
+## Capability references
 
 - [Custom agents](https://docs.github.com/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents)
 - [Agent skills](https://docs.github.com/copilot/concepts/customizations/agent-skills)

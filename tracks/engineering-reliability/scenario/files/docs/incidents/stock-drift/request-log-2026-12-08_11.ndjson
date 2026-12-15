@@ -1,0 +1,9 @@
+{"timestamp":"2026-12-08T09:12:07Z","method":"GET","path":"/api/orders","status":200,"duration_ms":1820,"request_id":"req-7d21"}
+{"timestamp":"2026-12-08T09:21:44Z","method":"POST","path":"/api/orders/2041/cancel","status":200,"duration_ms":43,"request_id":"req-7d22"}
+{"timestamp":"2026-12-08T09:21:45Z","method":"POST","path":"/api/orders/2041/cancel","status":409,"duration_ms":8,"request_id":"req-7d23"}
+{"timestamp":"2026-12-08T09:47:12Z","method":"POST","path":"/api/orders/2047/cancel","status":200,"duration_ms":41,"request_id":"req-7d24"}
+{"timestamp":"2026-12-08T10:03:55Z","method":"POST","path":"/api/orders/2063/cancel","status":200,"duration_ms":39,"request_id":"req-7d25"}
+{"timestamp":"2026-12-08T10:19:02Z","method":"POST","path":"/api/orders/2072/cancel","status":200,"duration_ms":44,"request_id":"req-7d26"}
+{"timestamp":"2026-12-08T10:34:27Z","method":"POST","path":"/api/orders/2050/confirm","status":200,"duration_ms":52,"request_id":"req-7d27"}
+{"timestamp":"2026-12-08T10:48:11Z","method":"POST","path":"/api/orders/2050/cancel","status":200,"duration_ms":47,"request_id":"req-7d28"}
+{"timestamp":"2026-12-08T11:02:36Z","method":"POST","path":"/api/orders/2080/fulfill","status":200,"duration_ms":31,"request_id":"req-7d29"}

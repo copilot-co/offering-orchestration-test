@@ -4,8 +4,8 @@ The skill in this folder was written by another team and copied here as is. It s
 practice: you do not have to write every skill yourself. Find a published skill that fits, copy it
 into `.github/skills/`, keep its license and attribution, and pin the version you reviewed.
 
-The files are unchanged. Do not edit them here. If you want different behavior, write your own
-skill that builds on it, as the UI track does with `design-image-to-code`.
+The files are unchanged. Do not edit them here. Feature Delivery uses this skill as an optional
+review aid for the Purchasing view.
 
 | Skill | Source | Pinned commit | License |
 |---|---|---|---|
@@ -36,7 +36,6 @@ shasum -a 256 shared/skills/web-design-guidelines/references/command.md
 ## How a track installs them
 
 A track lists shared skills per exercise in its `track.json`, for example
-`{ "n": 1, ..., "sharedSkills": ["web-design-guidelines"] }`. The Exercise 1
-guide shows how to copy them by hand. `goat.mjs catch-up <track> <n>` copies every shared skill
-listed for exercises 1 to n into `.github/skills/<name>/` in the learner's goat-app copy, with
-their license files.
+`{ "n": 2, ..., "sharedSkills": ["web-design-guidelines"] }`. The Exercise 2
+guide shows how to copy them by hand into `.github/skills/<name>/` in the learner's app copy,
+with their license files.

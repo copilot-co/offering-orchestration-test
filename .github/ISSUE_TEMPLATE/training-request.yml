@@ -1,5 +1,5 @@
-name: Request a GOAT training environment
-description: Request public training repositories for a workshop.
+name: Request a training environment
+description: Request public MonaSupply training repositories for a workshop.
 title: "Training request: "
 body:
   - type: markdown
@@ -13,20 +13,8 @@ body:
     attributes:
       label: Track
       options:
-        - broken-build
-        - customer-fire-drill
-        - launch-day
-        - ui-updating
-    validations:
-      required: true
-  - type: dropdown
-    id: learning-format
-    attributes:
-      label: Learning format
-      description: GitHub Skills delivery is not provisioned automatically yet; this choice records your preference.
-      options:
-        - Markdown guides
-        - GitHub Skills
+        - engineering-reliability
+        - feature-delivery
     validations:
       required: true
   - type: input

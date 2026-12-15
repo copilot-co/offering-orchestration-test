@@ -259,7 +259,11 @@ The profile ends at `tools: ["read", "search"]` with a responsibility bullet, co
 request. Good bypass analysis names `execute` (shell writes), `agent` (delegation to an agent with
 `edit`), and MCP tools; an omitted `tools` list or `"*"` grants all tools. The key teaching point is
 that a refusal is not evidence of enforcement because the instructions alone can produce it. The
-evidence is the tool list. The restriction covers only that agent, which is why 4C matters.
+evidence is the tool list of the profile the session actually loaded. Learners must start a fresh
+session (CLI restart, new app session, or new cloud session on the pull request branch) and
+confirm the updated profile is active before testing; a test in a session started before the
+commit is not verified. On the CLI, `/env` also reveals a same-named user-level agent that would
+override the repository profile. The restriction covers only that agent, which is why 4C matters.
 
 ### 4B expected result
 

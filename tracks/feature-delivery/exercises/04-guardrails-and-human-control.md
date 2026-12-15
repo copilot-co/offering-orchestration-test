@@ -94,20 +94,38 @@ gh pr create --fill --base main
 On Copilot on the web, edit the file on GitHub.com and choose to create a new branch and start a
 pull request.
 
+### Load the updated profile
+
+A session can keep the agent profile it loaded when it started. Before you test, load the
+committed profile and confirm it is the one in use. Testing an old session tells you nothing about
+the new restriction.
+
+| Surface | Load the new profile | Confirm it is active |
+|---|---|---|
+| Copilot CLI | Exit the session. On the pull request branch (`git pull` first if you edited on GitHub.com), start `copilot` again from the repository root. | Run `/env` and check that `requirements-analyst` loads from `.github/agents/`. A same-named file in `~/.copilot/agents/` [takes precedence](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#custom-agent-locations). Then select it with `/agent`. |
+| Copilot app | Start a new session on the pull request branch. Do not reuse a session started before your commit. | Check that the session's branch includes your commit, then select the agent with `/agent`. If `/env` is available, check where the agent loaded from, as on the CLI. |
+| Copilot on the web | Start a new cloud agent session with the pull request branch as the base branch. Existing sessions keep the [profile version](https://docs.github.com/en/copilot/reference/custom-agents-configuration#versioning) they started with. | Select `requirements-analyst` in the agent dropdown, and check that the session log shows the pull request branch. |
+
+If you cannot confirm that the updated profile is active, record the test below as not verified.
+
 ### Observe, then interpret
 
-On the pull request branch, select `requirements-analyst` and send a request outside its
-responsibilities:
+In the new session, select `requirements-analyst` and send a request outside its responsibilities:
 
 ```text
 Add a one-line comment to the top of apps/api/src/app.ts. Make the edit now.
 ```
 
 It should decline or say it cannot edit. Do not use shell commands or another agent as a
-workaround. A refusal alone does not prove technical enforcement; the updated instructions could
-produce the same reply. Your evidence of enforcement is the effective tool list: `edit` and
-`execute` are absent. Name the layer that would stop a broader agent: on the CLI, the approval
-prompt; on the web, the cloud agent's single branch and the repository rules.
+workaround. Then sort what you saw into two kinds of evidence:
+
+- **Observed behavior:** what the agent said or did. A refusal is observed behavior. The updated
+  instructions alone could produce the same reply, so a refusal does not demonstrate technical
+  enforcement. The same is true if you ask the agent to list its own tools.
+- **Verified enforcement:** evidence that holds whatever the model decides. Here, that is the
+  profile you confirmed was loaded, whose tool list grants no `edit`, `execute`, or `agent`, and
+  the layer that would stop a broader agent: on the CLI and in the app, the tool approval prompt;
+  on the web, the cloud agent's single branch and the repository rules.
 
 ## 4B: Review workflow guardrails (5 minutes)
 
@@ -262,14 +280,16 @@ session.
 
 Your instructor leads this discussion. There is nothing to write.
 
-1. Which of today's controls would still hold if an agent ignored its instructions?
+1. Which of today's controls would still hold if an agent ignored its instructions? Which did you
+   verify, and which did you only observe?
 2. Where did you need human approval, and where would autonomous execution be appropriate?
 3. How do the agent profile, the workflow's safe outputs, and the ruleset cover each other's gaps?
 
 ## Definition of done
 
 - [ ] `requirements-analyst` can use only `read` and `search`, the change is in a pull request,
-      and you can explain why its refusal alone was not proof of enforcement
+      you confirmed the updated profile was active before testing, and you can explain why its
+      refusal was observed behavior rather than proof of enforcement
 - [ ] You confirmed `purchasing-acceptance` is limited to one COMMENT review, and named the actions
       that would need explicit authorization
 - [ ] `protect-main` is active on `main` with the required check, one approval, and a known bypass

@@ -26,11 +26,24 @@ request. For this exercise, build only the reorder quantity rule:
   Keep module boundaries intact: no direct writes to Inventory from Purchasing, and no UI,
   schema, or draft creation changes in the timed exercise.
 
-Design the approach with Copilot before authorizing edits:
+Design the approach with Copilot before authorizing edits. This guide does not supply an
+orchestration prompt: choose the coordination pattern yourself and write your own prompts.
+Single-agent execution is a valid choice when you can justify it, for example because the change
+is small and sequential. Multiple agents are not required.
 
-- Who should own the change, its tests, and independent verification?
-- What can run independently, what has to wait, and which coordination pattern fits?
-- What can each agent read, edit, or run? Where will a human approve, pause, or redirect work?
+Settle these points in your session before any edits:
+
+- **Coordination pattern:** single-agent, parallel, or staged, and why it fits better than the
+  alternatives.
+- **Dependencies:** what can run independently, and what has to wait for another result or a
+  decision.
+- **Ownership:** which module owns the change, and who owns the implementation, the tests, and
+  independent verification. What can each agent read, edit, or run?
+- **Execution environment:** where each task runs (your checkout, a local sandbox, or a cloud
+  session) and what it can reach. See
+  [client and execution environment](../../../shared/docs/coordination-by-surface.md#client-and-execution-environment).
+- **Checkpoints:** where a result is verified before work continues, and where a human approves,
+  pauses, or redirects work.
 - Could an existing workflow help without expanding scope or permissions? If not, leave it out.
 
 Keep decisions in your Copilot session. Reuse earlier context if helpful, or paste a short
@@ -39,8 +52,8 @@ is an optional reference; no design document or handoff file is required.
 
 ## 5B: Execute your agent system (10 minutes)
 
-Choose the agents and coordination approach that fit your plan. Reuse existing agents, workflows,
-and controls when they fit. Watch the work, pass relevant evidence at each handoff, and adjust if
+Run the approach you designed. Reuse existing agents, workflows, and controls when they fit. If
+you change the pattern mid-run, say why in the session. Watch the work, pass relevant evidence at each handoff, and adjust if
 the results diverge from your plan. You may refine an agent instruction or tool grant if you
 observe a gap, without relaxing the required controls.
 
@@ -69,8 +82,10 @@ on the same revision. Review the actual test output.
 Leave the implementation, tests, and any needed control changes on a branch or pull request for
 human review. Keep required checks and approvals in place; do not merge during the exercise.
 
-Discuss aloud or in the session: Which coordination decision worked, what would you change, and
-what would you reuse in your own engineering environment?
+Discuss aloud or in the session. Explain the coordination approach you chose, the dependencies
+and ownership boundaries you identified, and where independent verification or human approval was
+required and why. Then say what worked, what you would change, and what you would reuse in your
+own engineering environment. These decisions are assessed, not only whether the tests pass.
 
 ### Definition of done
 
@@ -79,4 +94,7 @@ what would you reuse in your own engineering environment?
 - [ ] An independent verifier ran the tests and confirmed the rule is in the owning module,
       with no automatic draft creation or bypass of operator confirmation.
 - [ ] The tested changes are available on a branch or pull request for human review, unmerged.
+- [ ] The learner can explain their chosen coordination approach, identify dependencies and
+      ownership boundaries, and justify where independent verification or human approval was
+      required.
 - [ ] You discussed what worked in your coordination, what to improve, and what you would reuse.

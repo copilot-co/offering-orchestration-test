@@ -102,13 +102,16 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
   keep one created and evaluated automation run; switch to the manual-run fallback and your shared
   automation demonstration if the app or policy blocks it. Skip the Projects comparison first. Never
   cut 3A to fit the optional dynamic workflows extension.
-- **Exercise 4:** Keep 4A's restriction with the refusal interpreted against the tool list, and
-  4D's owner approval and unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as
-  an instructor demonstration if learners lack admin access. Both tracks stop at a reviewed plan.
+- **Exercise 4:** Keep 4A's restriction, the fresh session that confirms the updated profile is
+  active, and the refusal interpreted against the loaded tool list. Keep 4D's owner approval and
+  unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as an instructor
+  demonstration if learners lack admin access. Both tracks stop at a reviewed plan.
 - **Exercise 5:** At minute 15, pause any remaining implementation and switch to independent
   verification and reflection. Review the latest stable diff. If there is no reviewable change,
   use the reference diff and test result to practice checking the controls. Keep decisions and
-  reflection verbal or in session. Mark unfinished work as unverified, leave it unmerged, and
+  reflection verbal or in session. Assess the learner's explanation of their coordination choice,
+  dependencies, ownership, and verification and approval points, not only the tests. A justified
+  single-agent approach is acceptable. Mark unfinished work as unverified, leave it unmerged, and
   use flexible time if available to finish verification.
 
 ## Content carried forward

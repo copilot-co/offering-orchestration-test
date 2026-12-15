@@ -12,8 +12,8 @@
   "requiredTools": [
     { "id": "node", "version": "24" },
     { "id": "gh", "for": "issues, branches, pull requests, rulesets" },
-    { "id": "copilot-cli", "for": "custom agents, /fleet, and plan mode" },
-    { "id": "copilot-app", "for": "optional /orchestrate and Projects" },
+    { "id": "copilot-cli", "for": "later exercises and an option for Exercises 1 and 2" },
+    { "id": "copilot-app", "for": "an option for Exercises 1 and 2, and optional Projects" },
     { "id": "gh-aw", "for": "Exercise 3 agentic workflow" }
   ],
   "requiredFeatures": ["rulesets"],
@@ -22,10 +22,10 @@
   ],
   "optionalFeatures": [
     {
-      "id": "copilot-app-orchestrate",
-      "exercise": 2,
-      "availability": "GitHub Copilot app access with /orchestrate available.",
-      "fallback": "Use separate Copilot CLI sessions in separate worktrees, started in dependency order."
+      "id": "copilot-web-cloud-agent",
+      "exercise": 1,
+      "availability": "Copilot cloud agent enabled on the learner repository with the scenario branch pushed, for Exercises 1 and 2.",
+      "fallback": "Use Copilot CLI or the Copilot app with the prepared checkout."
     },
     {
       "id": "dynamic-workflows",

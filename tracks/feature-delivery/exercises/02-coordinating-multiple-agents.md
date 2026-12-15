@@ -17,49 +17,66 @@ Inventory. The full Purchasing brief is not the in-class build scope.
 
 ## Starting state
 
-- Exercise 1's validated dependencies and implementation plan are committed in
-  `docs/coordination/handoff.md`. You chose a coordination approach in the Exercise 1 discussion.
+- Continue in your Exercise 1 session with the validated dependencies and scoped plan, or bring a
+  Copilot-generated summary with the dependency order, owners, rejected proposal, and deferred work.
 - MonaSupply v1.0.0 is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
 
-## Approve the contract (6 minutes)
+## Plan the work and approve the contract (6 minutes)
 
-1. Start a feature branch.
-2. Use the approach you chose in the Exercise 1 discussion for bounded work, assigning
-   `packages/contracts/` to one `contracts-steward`. Do not let multiple agents edit that file.
-3. Have the steward propose types for suppliers, purchase orders, lines, and statuses. Review the
-   contract before accepting it.
+Dependent work: `contracts-steward` owns `packages/contracts/` and `api-builder` waits for your
+approval of the contract. Independent work: once you accept the API, two test tasks can run in
+parallel, each with a separate file and no production edits. `verifier` checks the integrated
+change before you open the pull request.
+
+Use your [Exercise 1 surface](01-approaches-to-agent-coordination.md#choose-a-copilot-surface).
+In CLI or app, work on a feature branch and use plan mode for the prompt below. On the web,
+[ask for a plan without edits](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate)
+in your main session, then start with the contract task. When sessions use separate branches,
+review and integrate only approved changes into one feature branch. Give dependent sessions that
+branch as their base, pushed first if they run remotely.
+
+```text
+Using the verified dependencies and scoped plan from Exercise 1, confirm the work order for
+supplier creation and draft purchase order creation. Do not edit files. Name the owner, files,
+dependency, and completion check for each task. Keep the two focused test tasks separate and
+include independent verification. Propose shared types for suppliers, purchase orders, lines,
+and statuses with contracts-steward. Leave Inventory writes, receiving, and web work out.
+```
+
+Approve the task split and proposed types before authorizing the steward to edit. Review the
+resulting contract diff before handing it to the API builder.
 
 ## Build the API path (21 minutes)
 
-Only after you approve the contract, give `api-builder` this task using the Exercise 1 handoff:
+Only after you approve the contract, give `api-builder` its location and this task:
 
 ```text
-@api-builder Use the accepted contract and docs/coordination/handoff.md. Implement only supplier
+Use the accepted contract and the validated dependencies from Exercise 1. Implement only supplier
 creation and draft purchase order creation (parts of AC1 and AC2). Apply the brief's validation and
 integer-cents rules. Purchasing owns its migrations and tables (AC5). Do not write to Inventory or
 build list/detail, status transitions, receiving, or web actions. Report the changed files and routes
-for test handoff.
+in the session so I can brief the test tasks.
 ```
 
-Once the API is ready, use `/fleet` for two focused tests in parallel: a service test for draft
-validation or totals, and an HTTP test that creates a supplier and then a draft. Assign a different
-file to each task; neither task edits production code.
+Review the API changes before releasing the two test tasks. Pass the approved routes and contract
+to both: one `api-builder` task owns the service test for draft validation or totals, and another
+owns the HTTP test that creates a supplier and then a draft. Use `/fleet` in CLI or app, or start
+separate sessions from the same approved API branch. Watch which agent takes each test, check
+that neither touches production code, and review both results before integrating them.
 
 ## Verify and review (8 minutes)
 
-Ask `@verifier` to run lint, typecheck, tests (including the migration-boundary tests), and build.
+Give `verifier` the integrated branch and test paths. Ask it to run lint, typecheck, tests
+(including the migration-boundary tests), and build; review the observed output. If checks cannot
+run in the cloud, run them with `verifier` in the prepared checkout on the same revision.
 Review the diff for accepted shared types, integer cents, and Purchasing's ownership boundary.
-Ensure the proposed Inventory service interface and its owner are in `handoff.md` for Exercise 4.
 Reject reusing `inventory_adjustments.order_id` or writing directly to Inventory. Open the PR for
 Exercise 3; do not wait on hosted checks to start that exercise.
 
-Use `/orchestrate` in the Copilot app if available. Otherwise start separate Copilot CLI sessions in
-separate worktrees in dependency order, and integrate their branches yourself. Do not parallelize
-dependent contract work.
-
 The partial shipment disagreement remains open. Do not implement AC4 or add a receive button before
-a human records a policy.
+a human records a policy. When Exercise 4 asks for the proposed Inventory interface, use the
+interface and owner from your Exercise 1 session or its summary instead of a repository file.
 
 ## Stretch: Purchasing view
 
@@ -79,9 +96,9 @@ client and accepted shared types.
 ## You should now have
 
 - [ ] A contract-first plan with one owner for shared types
-- [ ] A proposed Inventory interface with its owner in `handoff.md`, respecting Inventory ownership
+- [ ] An accepted contract, with Inventory ownership preserved and receiving deferred
 - [ ] Supplier creation and draft purchase order creation, with focused service and HTTP tests
-- [ ] A verifier report, reviewed pull request, and explicit hold on receiving
+- [ ] Observed verification results and a reviewed pull request
 - [ ] Optional: a Purchasing view for AC6 with a component test, reviewed with the web design skill
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md).

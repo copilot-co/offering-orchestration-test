@@ -6,7 +6,7 @@ use the fallback when unavailable.
 
 | Capability | Exercise | Availability requirement | Fallback |
 |---|---:|---|---|
-| `/orchestrate` in the GitHub Copilot app | 2 | Copilot app access and the feature enabled for the account | Use separate Copilot CLI sessions in separate worktrees, started in dependency order |
+| Copilot cloud agent on GitHub.com | 1, 2 | Cloud agent enabled on the learner repository with the scenario branch pushed | Use Copilot CLI or the Copilot app with the prepared checkout |
 | Dynamic workflows | 3 | Experimental capability enabled; usage-based billing may be required | Run deterministic checks and agent review as one `/fleet` task |
 | Copilot Automations | 3 | Automations access for the account or organization | Use a scheduled trigger on the agentic workflow if periodic review is needed |
 | Copilot Projects | 5 | Projects preview available in the Copilot app | Track state in the existing GitHub issue and pull request |

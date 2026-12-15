@@ -15,8 +15,9 @@ tracks use the same five exercises and the same learning objectives.
 |---|---|---|
 | Node.js 24 and npm 10+ | MonaSupply uses a Node 24 native SQLite dependency | `node --version` and `npm --version` |
 | Git and [GitHub CLI](https://cli.github.com/) | Branches, issues, pull requests, CI, and rulesets | `gh auth status` |
-| Copilot CLI | Custom agents, delegation, and plan mode | `copilot --version` |
-| GitHub Copilot app | Optional `/orchestrate` and Projects | Check feature access in the app |
+| Copilot CLI | One option for Exercises 1 and 2; used in later exercises | `copilot --version` |
+| GitHub Copilot app | One option for Exercises 1 and 2; optional Projects later | Check feature access in the app |
+| [Copilot on the web](https://github.com/copilot) | One option for Exercises 1 and 2 | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
 | gh-aw extension | Exercise 3 agentic workflow | `gh extension install github/gh-aw`, then `gh aw version` |
 | Copilot Automations access | Optional Exercise 3 comparison | Automations tab in the Copilot app |
 | Usage-based billing | Optional dynamic workflows | Confirm with your administrator |

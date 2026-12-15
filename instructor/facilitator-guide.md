@@ -18,7 +18,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Segment | Minutes | Facilitation focus |
 |---|---:|---|
 | Welcome and setup check | 15 | Confirm app checks, selected track, agent profiles, and access |
-| Exercise 1 | 20 | Validate one decisive finding and commit the handoff for Exercise 2 |
+| Exercise 1 | 20 | Validate one decisive finding and carry it into Exercise 2 in session |
 | Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
 | Break | 10 | |
 | Exercise 3 | 45 | Build, inspect, and observe a read-only review workflow; discuss alternatives |
@@ -35,7 +35,9 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 2. Verify the pinned MonaSupply v1.0.0 tag can be cloned. Run `node scripts/training.mjs validate`
    and `node --test scripts/*.test.mjs`.
 3. Run the **Validate** workflow. It applies the scenario and runs the app checks for each track.
-4. Confirm Node 24, GitHub CLI, Copilot CLI, and GitHub Actions availability.
+4. Confirm Node 24, GitHub CLI, Copilot CLI for later exercises, and GitHub Actions availability.
+   For Exercises 1 and 2, check learners' chosen surface: CLI, app, or web with cloud agent enabled
+   on the learner repository and the scenario branch pushed.
 5. Before Exercise 3, confirm `gh aw version` works and whether the `COPILOT_GITHUB_TOKEN` repository
    secret can be configured. Never put credentials in training issue text or commit them.
 6. Confirm the organization can create public training repositories and the provisioning token has
@@ -56,16 +58,17 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Ask who owns every shared file and whether work is truly independent.
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
-- Learners write only files that another agent, session, or exercise reads: the Exercise 1 handoff
-  file, decision records, and the Exercise 5 design. Lead the Exercise 1 reflection and Exercise 3
-  comparison as discussions. Use session history, `/tasks`, and `/usage` rather than written notes.
+- Keep Exercises 1 and 2 outcomes in the session, apart from code and tests. A Copilot summary can
+  transfer context when needed. Lead the Exercise 1 reflection and Exercise 3 comparison as
+  discussions. Use observed session activity rather than written notes; usage tracking is optional
+  in Exercise 1.
 - Use the exercise cut lines below if the group falls behind. Preserve the learning objective, not
   optional feature demonstrations.
 
 ## Cut lines
 
 - **Exercise 1:** Review agent roles as a group. Follow up on one claim that could change the
-  recommendation or plan, then commit the handoff. Keep the final discussion to two minutes.
+  recommendation or plan, then confirm the result in the session. Keep the final discussion to two minutes.
 - **Exercise 2:** Keep the failure-before-fix or contract-before-API checkpoint. Skip all stretch
   work. Start verification before the end of the block; use flexible time for pending CI.
 - **Exercise 3:** Keep the workflow spec, compiled permission review, and observed output. Use the

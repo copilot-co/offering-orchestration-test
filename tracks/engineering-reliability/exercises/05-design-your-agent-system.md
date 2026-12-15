@@ -1,57 +1,78 @@
 # Exercise 5: Design your agent system
 
 Operations needs a recurring report that catches stock movements inconsistent with order state.
-Design a system for that outcome and try it on one check the report needs.
+In this capstone, you choose how to coordinate the work and deliver one check the report needs.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
-> This guide is in `training/tracks/engineering-reliability/exercises/`. Run commands from the
-> repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
+> This guide is in `training/tracks/engineering-reliability/exercises/`.
 <!-- provisioned-note -->
 
 ## Goal (20 minutes)
 
-Design the agent system, refine it using earlier evidence, and independently verify one report
-check against test data.
+Independently design, execute, and evaluate an agent system. Apply the coordination patterns,
+automation options, guardrails, and human oversight practices from earlier exercises as useful.
 
-## Starting state
+## 5A: Design your approach (5 minutes)
 
-- The inventory decision is recorded. You verified branch protections or reviewed the settings with
-  the instructor.
-- Issue **Reconciliation report: flag order movements inconsistent with order status** is open.
-- Use `$TRAINING_DIR/shared/docs/AGENT-SYSTEM.md` as your design template.
+Read [the reconciliation report issue](../scenario/issues/04-reconciliation-report.md) for the
+full request. For this exercise, build only the cancelled-order check:
 
-## Design before delegation (7 minutes)
+- Flag a cancelled order when its order-linked stock movements for a line do not net to zero.
+  Return the order, SKU, expected movement (`0`), observed net movement, and an explanation.
+- Pass order and ledger data directly into focused tests. Cover a nonzero net movement that is
+  flagged and offsetting movements that net to zero and are not flagged.
+- Keep reporting read-only. Orders owns order state and lines; Inventory owns adjustments. Choose
+  where the check belongs without adding database queries or cross-module wiring. Do not write to
+  inventory or the ledger, or execute the earlier correction plan.
 
-Read the issue and the module ownership rules. Complete `docs/coordination/agent-system.md` from
-the template. Name:
+Design the approach with Copilot before authorizing edits:
 
-- The report's exact output and definition of done.
-- The data inputs, module owner, and any cross-module read agreement.
-- Roles, handoffs, file ownership, tools, review gates, and escalation.
-- Why each agent is needed and what remains a human decision.
+- Who should own the change, its tests, and independent verification?
+- What can run independently, what has to wait, and which coordination pattern fits?
+- What can each agent read, edit, or run? Where will a human approve, pause, or redirect work?
+- Could an existing workflow help without expanding scope or permissions? If not, leave it out.
 
-Do not begin with a fixed agent count. Choose the simplest coordination plan that meets the
-requirements.
+Keep decisions in your Copilot session. Reuse earlier context if helpful, or paste a short
+Copilot summary into a new session. The [agent system template](../../../shared/docs/AGENT-SYSTEM.md)
+is an optional reference; no design document or handoff file is required.
 
-## Build and verify one check (13 minutes)
+## 5B: Execute your agent system (10 minutes)
 
-Use what you learned in Exercise 4 to refine one relevant agent instruction or tool grant. Give
-the builder `docs/coordination/agent-system.md` and ask it to flag a cancelled order whose net
-stock movement is nonzero. Supply order and ledger data through a test. Return order, SKU,
-expected and observed movement, and the explanation. Do not add a database read, mutate stock, or
-build the full report in this block.
+Choose the agents and coordination approach that fit your plan. Reuse existing agents, workflows,
+and controls when they fit. Watch the work, pass relevant evidence at each handoff, and adjust if
+the results diverge from your plan. You may refine an agent instruction or tool grant if you
+observe a gap, without relaxing the required controls.
 
-Use a different agent or person to run the focused test and inspect the diff against the design.
-Leave the branch or PR ready for review. Run full checks before merging and never merge without
-required checks and human approval. Cover the remaining statuses and report integration outside
-the timed exercise.
+- **Copilot CLI or app:** Use the prepared checkout and a working branch. Coordinate in one
+  session or use separate sessions if the work benefits from isolation.
+- **Copilot on the web:** With cloud agent enabled, use the pushed branch that contains the
+  scenario and agent profiles. [Plan and review changes in the session](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate).
+  If you start separate sessions, manage the handoffs yourself. If cloud access is unavailable,
+  use CLI or the app with the prepared checkout.
 
-## You should now have
+Other order states, full report integration, and report automation are optional follow-up.
+No new workflow or preview feature is required.
 
-- [ ] A completed design based on the outcome, boundaries, and controls
-- [ ] One tested report check with explicit expected and observed movements
-- [ ] Independent verification and a branch or PR ready for review
-- [ ] One evidence-based agent refinement and a coordination approach in the design
+## 5C: Validate and reflect (5 minutes)
 
-Next: review the completed system and identify one control to carry into your own team.
+At minute 15, switch from building to reviewing. Have someone other than the implementer run the
+focused tests and inspect the diff: use a separate agent that can run tests without editing code,
+or a peer verifier. Check the report output, module ownership, and absence of inventory or ledger
+writes. Confirm that the tool or workflow limits you relied on were in force. If the cloud session
+cannot run the tests, have the verifier use the prepared checkout on the same revision. Review
+the actual test output.
+
+Leave the implementation, tests, and any needed control changes on a branch or pull request for
+human review. Keep required checks and approvals in place; do not merge during the exercise.
+
+Discuss aloud or in the session: Which coordination decision worked, what would you change, and
+what would you reuse in your own engineering environment?
+
+### Definition of done
+
+- [ ] Focused tests show that nonzero net movement on a cancelled order is flagged with the order,
+      SKU, expected and observed movement, and explanation. Zero net movement is not flagged.
+- [ ] An independent verifier ran the tests and checked the read-only and module boundaries.
+- [ ] The tested changes are available on a branch or pull request for human review, unmerged.
+- [ ] You discussed what worked in your coordination, what to improve, and what you would reuse.

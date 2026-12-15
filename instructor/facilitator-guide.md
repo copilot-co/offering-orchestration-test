@@ -23,7 +23,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Break | 10 | |
 | Exercise 3 | 45 | 3A agentic review workflow (25), 3B project automation (15), 3C reflection (5) |
 | Exercise 4 | 30 | 4A agent tools (7), 4B workflow guardrails (5), 4C ruleset (5), 4D human control (10), reflection (3) |
-| Exercise 5 | 20 | Design the system and independently verify one focused slice |
+| Exercise 5 | 20 | 5A design (5), 5B execute (10), 5C independently verify and reflect (5) |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
 | **Scheduled core** | **185** | Includes 150 minutes of exercises |
 | Flexible time | 55 | Within the four-hour booking; use for breaks, CI, or optional extensions |
@@ -36,7 +36,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    and `node --test scripts/*.test.mjs`.
 3. Run the **Validate** workflow. It applies the scenario and runs the app checks for each track.
 4. Confirm Node 24, GitHub CLI, Copilot CLI for later exercises, and GitHub Actions availability.
-   For Exercises 1 and 2, check learners' chosen surface: CLI, app, or web with cloud agent enabled
+   For Exercises 1, 2, and 5, check learners' chosen surface: CLI, app, or web with cloud agent enabled
    on the learner repository and the scenario branch pushed.
 5. Before Exercise 3, have learners complete the preflight in their track guide: `gh aw version`,
    `gh aw init`, `gh aw doctor`, Copilot authentication, `gh repo set-default`, and
@@ -55,7 +55,8 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    `protect-main` for learners who lack admin access.
 8. Use synthetic learner repositories. `instructor/` and `scenario/README.md` are excluded from
    provisioning.
-9. Rehearse the timed checkpoints with the selected track and account type. Use flexible time for
+9. Rehearse the timed checkpoints with the selected track and account type. Have an Exercise 5
+   reference diff and focused test result ready for the selected track. Use flexible time for
    environment delays rather than adding work to the core exercises. For Engineering Reliability,
    start the app and confirm API health before the Exercise 1 clock starts.
 
@@ -87,8 +88,11 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - **Exercise 4:** Keep 4A's restriction with the refusal interpreted against the tool list, and
   4D's owner approval and unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as
   an instructor demonstration if learners lack admin access. Both tracks stop at a reviewed plan.
-- **Exercise 5:** Keep the design, one tested slice, and a separate verifier. Leave the branch or PR
-  ready for review if required checks or approval are still pending. Do not bypass them.
+- **Exercise 5:** At minute 15, pause any remaining implementation and switch to independent
+  verification and reflection. Review the latest stable diff. If there is no reviewable change,
+  use the reference diff and test result to practice checking the controls. Keep decisions and
+  reflection verbal or in session. Mark unfinished work as unverified, leave it unmerged, and
+  use flexible time if available to finish verification.
 
 ## Content carried forward
 
@@ -98,8 +102,8 @@ cap, deterministic repository names, and third-party skill licensing policy.
 
 Adapt the previous launch and incident patterns to MonaSupply and align every track to common
 learning objectives. Retain parallel and ordered
-coordination, workflow comparison, human checkpoints, and design template. Install agents,
-instructions, and skills through overlays instead of asking learners to create them.
+coordination, workflow comparison, human checkpoints, and the optional design template. Install
+agents, instructions, and skills through overlays instead of asking learners to create them.
 
 Remove the four GOAT scenarios, instructions that ask learners to create foundational agent
 configuration, obsolete `goat.mjs catch-up` references, the `open-pr-42.sh` wrapper, and facilitator

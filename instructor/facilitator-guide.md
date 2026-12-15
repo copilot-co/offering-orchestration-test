@@ -37,7 +37,9 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 3. Run the **Validate** workflow. It applies the scenario and runs the app checks for each track.
 4. Confirm Node 24, GitHub CLI, Copilot CLI for later exercises, and GitHub Actions availability.
    For Exercises 1, 2, and 5, check learners' chosen surface: CLI, app, or web with cloud agent enabled
-   on the learner repository and the scenario branch pushed.
+   on the learner repository and the scenario branch pushed. Review
+   `shared/docs/coordination-by-surface.md`. `/orchestrate` is available only in the Copilot app;
+   `/fleet` in the CLI and app; GitHub.com learners coordinate separate sessions with handoff briefs.
 5. Before Exercise 3, have learners complete the preflight in their track guide: `gh aw version`,
    `gh aw init`, `gh aw doctor`, Copilot authentication, `gh repo set-default`, and
    `gh auth refresh -s project`. Projects link only to repositories with the same owner, so for
@@ -66,6 +68,8 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Ask what each agent claim is based on, and how it can be disproved.
 - When findings conflict, ask which observation would distinguish them.
 - Ask who owns every shared file and whether work is truly independent.
+- Ask learners to name the coordination approach for each stage and the dependency that justifies
+  it before they run the prompt. In Exercise 2, ask them to show where each checkpoint passed.
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
 - Keep Exercises 1 and 2 outcomes, and the Exercise 4 decision and plan, in the session, apart

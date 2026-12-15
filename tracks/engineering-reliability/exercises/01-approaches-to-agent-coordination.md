@@ -12,9 +12,19 @@ The warehouse needs reliable stock counts before it can safely confirm orders. A
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
-| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in the session |
+| 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, which tasks are independent or dependent, and where results need checking | A summary you checked against the files |
+| 1B Coordinated agents | 15 min | Map dependencies and checkpoints, choose an approach per stage, then coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in the session |
 | 1C Reflection | 2 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
+
+## Three approaches to coordination
+
+| Approach | Use it when | In this exercise |
+|---|---|---|
+| Single-agent execution | One context can do the task, or the task is one step | A specialist follow-up; the remediation recommendation |
+| Parallel delegation | Tasks need no output from each other and change no shared files | The two evidence tasks |
+| Sequential or staged coordination | A task needs a validated result or a decision first | Validation waits for evidence; the recommendation waits for the validated cause |
+
+The choice follows from the dependencies, not from the tool. Map those first.
 
 ## Starting state
 
@@ -27,15 +37,16 @@ The warehouse needs reliable stock counts before it can safely confirm orders. A
 
 ## Choose a Copilot surface
 
-- **Copilot CLI or app:** Open the prepared checkout. Use [`/fleet`](https://docs.github.com/copilot/concepts/agents/copilot-cli/fleet)
-  for independent tasks in one session, or start separate sessions and reconcile their results yourself.
-  In the CLI, inspect delegation with `/tasks`; in the app, watch the session activity.
-- **[Copilot on the web](https://github.com/copilot):** Select your learner repository and the branch
-  with the scenario and agent profiles pushed to GitHub. Start [separate cloud agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task)
-  for the independent tasks and select the named custom agent in each. This route needs cloud agent
-  access and uses learner-managed coordination, not `/fleet`. Watch the session logs and bring the
-  results together in the session you kept for the exercise. If cloud agent is unavailable, use CLI
-  or the app with your prepared checkout.
+Use the [coordination by surface guide](../../../shared/docs/coordination-by-surface.md) for the
+commands on your surface. The surfaces differ:
+
+- **Copilot CLI or app:** Open the prepared checkout. Use `/fleet` for the parallel stage, or start
+  separate sessions and reconcile their results yourself. Monitor with `/tasks` in the CLI or the
+  session timeline in the app.
+- **[Copilot on GitHub.com](https://github.com/copilot):** Use the pushed scenario branch. Start one
+  cloud agent session per independent task with its custom agent selected. There is no `/fleet`;
+  you coordinate the sessions and bring their results into your main session. If cloud agent is
+  unavailable, use the CLI or app.
 
 Keep your main session for both exercises. If you switch sessions or environments and cannot resume
 it, ask Copilot for a short summary of the relevant evidence, decisions, and next step and paste it
@@ -67,7 +78,8 @@ Read `.github/agents/*.agent.md` and `.github/skills/coordinate-investigation/SK
 Summarize the custom agents in .github/agents/ and the coordinate-investigation skill. For each
 agent, give its responsibility and any responsibilities it shares with another agent. Then, for
 investigating a stock discrepancy through to a remediation recommendation, list which tasks can run
-independently and which depend on another agent's output. Cite file lines. Do not edit files.
+independently, which depend on another agent's output, and where a result must be checked before
+the next task uses it. Cite file lines. Do not edit files.
 ```
 
 Check the summary against the files until you can answer:
@@ -76,38 +88,45 @@ Check the summary against the files until you can answer:
 - **Which responsibilities overlap,** and whether the overlap is a problem.
 - **Which tasks can run independently.** These are candidates to run at the same time.
 - **Which tasks depend on another agent's output,** and which output each one waits for.
+- **Where a result must be checked** before the next task can rely on it.
 
 Use the same session for 1B so the team review stays in context. Leave broader tool grants for
 Exercise 4.
 
 ## 1B: Coordinated agents: from evidence to recommendation
 
-Your team takes the incident through three stages: two specialists gather evidence in parallel, you validate the root cause, and the remediator recommends a fix.
+### Map the work before you delegate
+
+Do this before reading the prompts. For each task, decide who owns it, what it waits for, and what
+must be checked before anyone relies on its result:
+
+| Task | Owner | Waits for | Checkpoint before the next task |
+|---|---|---|---|
+| Rank hypotheses from the evidence, release note, history, and source | ? | ? | ? |
+| Reproduce stock movement for each transition path | ? | ? | ? |
+| Reconcile reports, follow up, and validate the cause | ? | ? | ? |
+| Recommend the smallest fix and the tests that prove it | ? | ? | ? |
+
+Apply the independence test in the `coordinate-investigation` skill. Then group the tasks into
+stages and name the approach for each, with the reason, in one sentence in the session:
+`Stage N: <approach>, because <what it waits for or why it is independent>.`
+
+Check your map against this one:
 
 ```mermaid
 flowchart TD
     A[Stock discrepancy] --> B[Incident investigator]
     A --> C[Ledger auditor]
-    B --> D[Validate root cause]
+    B --> D{You validate the root cause}
     C --> D
-    D --> E[Remediation recommendation]
+    D --> E[Remediator recommends a fix]
 ```
 
-Use the supplied prompt for the timed run; save alternative coordination approaches for discussion.
+Only the two evidence tasks are independent. Validation waits for both reports, and the
+recommendation waits for the validated cause. Use the supplied prompts for the timed run; save
+alternative approaches for discussion.
 
-### Plan the stages
-
-Before delegating, decide who owns each task and what it waits for, using the independent and dependent tasks you identified in 1A:
-
-- **Evidence gathering:** rank hypotheses from the evidence, release note, history, and source.
-- **Evidence gathering:** reproduce stock movement for each transition path.
-- **Root-cause analysis:** reconcile reports, follow up, and validate the cause.
-- **Remediation recommendation:** recommend the smallest fix and the tests that prove it.
-
-Use the independence test in the `coordinate-investigation` skill. Run only the two evidence
-tasks together; validation and the recommendation wait for the preceding results.
-
-### Stage 1: Gather evidence
+### Stage 1: Gather evidence (parallel delegation)
 
 Use this prompt with `/fleet`, or give each separate session the shared context and its own task:
 
@@ -128,9 +147,9 @@ Return the findings in the session with their evidence. Do not create a report f
 Watch who actually took each task, whether the tasks overlapped, and what the coordinator did.
 With separate sessions, ask Copilot to reconcile the results after you bring them together.
 
-### Stage 2: Analyze the root cause
+### Stage 2: Analyze the root cause (checkpoint)
 
-Review where the agents agreed, disagreed, or lacked evidence. For a contradiction, ask what
+This stage is the gate for Stage 3. Review where the agents agreed, disagreed, or lacked evidence. For a contradiction, ask what
 observation would settle it. A second cancel that returned 409 tells you
 about the retry, not whether the first cancel moved stock correctly. Follow up on one claim that
 could change the recommendation. For example:
@@ -148,9 +167,10 @@ git log --oneline -- apps/api/src/modules/orders/service.ts
 
 Open the file and line the team cited. Compare each cycle-count difference with the ledger excerpt.
 
-### Stage 3: Recommend the remediation
+### Stage 3: Recommend the remediation (single agent, sequential)
 
-This stage depends on the validated cause. Hand it to the remediator for a recommendation only:
+This stage depends on the validated cause, so it runs only after Stage 2. One specialist with the
+whole context is enough. Hand it to the remediator for a recommendation only:
 
 ```text
 Using the validated cause and evidence from this investigation, recommend a
@@ -171,14 +191,16 @@ in the session. Usage tracking is optional; use `/usage` in CLI or session usage
 
 1. Which parts of this task could a single agent have handled effectively?
 2. Where did coordinating multiple agents add value, and what overhead did it introduce?
-3. How will you coordinate the implementation in Exercise 2, and why? Consider dependency order and
-   which files each task would change.
+3. How will you coordinate the implementation in Exercise 2, and why? Name the approach for each
+   step (single agent, parallel, or staged) and the checkpoint between steps. Consider dependency
+   order and which files each task would change.
 
 Carry your answer to the third question into Exercise 2.
 
 ## You should now have
 
 - [ ] A checked view of each agent's responsibility, overlaps, and independent and dependent tasks
+- [ ] A map of dependencies and checkpoints, with an approach and reason for each stage
 - [ ] Reconciled findings, a targeted follow-up, and a root cause you validated yourself
 - [ ] An accepted recommendation with tests, order, and scope, available in the session
 - [ ] A coordination approach for Exercise 2, from the discussion

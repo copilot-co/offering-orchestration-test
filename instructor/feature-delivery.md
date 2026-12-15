@@ -44,6 +44,11 @@ in CLI or app; on the web, learners coordinate separate cloud sessions themselve
 Stages 2 and 3 are sequential. The same work items become dependent in Exercise 2, where the
 contract gates the API and web.
 
+Map check: before the stage prompts, learners fill in owner, waits for, and checkpoint for each
+task. Expect the three builders analyzing in parallel only because the work is read-only; the learner and
+`verifier` validating after all three reports; and the plan waiting for validated dependencies.
+Accept any reason that names the dependency, not the tool.
+
 ### Expected reconciliation
 
 Learners reconcile this in the session. Keep rejected proposals and the decisive evidence in
@@ -93,7 +98,9 @@ that needed no specialist, such as restating the acceptance criteria and naming 
 and note what that view tends to miss: the web display of `orderId` and the migration order.
 Specialists add breadth across three code areas, and reconciliation catches the `order_id` shortcut.
 For Exercise 2, expect the contract first, then the supplier-to-draft API, then independent test
-tasks. Hold the Inventory change for its owner.
+tasks, each stage gated by a checkpoint. Any route fits: `/orchestrate` in the app, `/fleet` plus
+ordered prompts, or separate sessions with handoff briefs. A route that starts the API before the
+contract is approved is a coordination error. Hold the Inventory change for its owner.
 
 ## Exercise 3 reference
 

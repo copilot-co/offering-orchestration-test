@@ -14,16 +14,18 @@ tracks use the same five exercises and the same learning objectives.
 | Tool or access | Needed for | Check |
 |---|---|---|
 | Node.js 24 and npm 10+ | MonaSupply uses a Node 24 native SQLite dependency | `node --version` and `npm --version` |
-| Git and [GitHub CLI](https://cli.github.com/) | Branches, issues, pull requests, CI, and rulesets | `gh auth status` |
-| Copilot CLI | One option for Exercises 1 and 2; used in later exercises | `copilot --version` |
-| GitHub Copilot app | One option for Exercises 1 and 2; optional Projects later | Check feature access in the app |
+| Git and [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, issues, pull requests, CI, and rulesets | `gh auth status` |
+| Copilot CLI (`copilot`) | One option for Exercises 1 and 2; used in later exercises | `copilot --version` |
+| GitHub Copilot app | One option for Exercises 1 and 2, including `/orchestrate`; optional Projects later | Check feature access in the app |
 | [Copilot on the web](https://github.com/copilot) | One option for Exercises 1 and 2 | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
 | gh-aw extension | Exercise 3 agentic workflow | `gh extension install github/gh-aw`, then `gh aw version` |
 | Copilot Automations access | Optional Exercise 3 comparison | Automations tab in the Copilot app |
 | Usage-based billing | Optional dynamic workflows | Confirm with your administrator |
 
 Optional capabilities have documented fallbacks in the guides and track manifest. They are not
-required to complete the learning objectives.
+required to complete the learning objectives. GitHub CLI (`gh`) and Copilot CLI (`copilot`) are
+separate tools. The [coordination by surface guide](../docs/coordination-by-surface.md) explains
+the difference and what each Copilot surface supports.
 
 ## Two repositories
 

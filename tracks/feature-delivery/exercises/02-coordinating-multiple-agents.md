@@ -13,7 +13,8 @@ exercise builds just enough of the Purchasing API to create a supplier and a dra
 ## Goal (35 minutes)
 
 Approve a shared contract, deliver the supplier-to-draft path, and verify it without writing to
-Inventory. The full Purchasing brief is not the in-class build scope.
+Inventory. The full Purchasing brief is not the in-class build scope. Choose a coordination route
+and keep every handoff and checkpoint visible.
 
 ## Starting state
 
@@ -24,13 +25,52 @@ Inventory. The full Purchasing brief is not the in-class build scope.
 
 ## Plan the work and approve the contract (6 minutes)
 
-Dependent work: `contracts-steward` owns `packages/contracts/` and `api-builder` waits for your
-approval of the contract. Independent work: once you accept the API, two test tasks can run in
-parallel, each with a separate file and no production edits. `verifier` checks the integrated
-change before you open the pull request.
+### Coordination map
 
-Use your [Exercise 1 surface](01-approaches-to-agent-coordination.md#choose-a-copilot-surface).
-In CLI or app, work on a feature branch and use plan mode for the prompt below. On the web,
+Each file has one owner. A step starts only when the step it waits for has passed its checkpoint.
+No dependent implementation starts before you approve the contract.
+
+| Step | Task | Owner | Owns | Waits for | Checkpoint |
+|---|---|---|---|---|---|
+| 1 | Shared supplier and purchase order types | `contracts-steward` | `packages/contracts/` | Approved task split and proposed types | You approve the contract diff |
+| 2 | Supplier and draft purchase order API | `api-builder` | `apps/api/src/modules/purchasing/`, its registration in `apps/api/src/app.ts`, and `moduleSchemas` in `apps/api/src/db.ts` | Approved contract | You review the API changes and routes |
+| 3a | Service test for draft validation or totals | `api-builder` | Its service test file | Accepted API | No production code changed |
+| 3b | HTTP test: create a supplier, then a draft | `api-builder` | Its HTTP test file | Accepted API | No production code changed |
+| 4 | Independent verification | `verifier` | No files | The integrated feature branch | You review the observed output and the diff |
+| 5 | Integration and approval | You | The feature branch | Verification | You accept the change and open the pull request |
+
+Receiving (AC4) and the Inventory interface are not in this build. The purchasing owner decides the
+receiving policy; the Inventory owner owns Inventory's schema.
+
+```mermaid
+flowchart LR
+    P[Approved task split] --> K[1 Contract]
+    K --> C1{You approve the contract}
+    C1 --> A[2 API path]
+    A --> C2{You accept the API}
+    C2 --> T1[3a Service test]
+    C2 --> T2[3b HTTP test]
+    T1 --> V[4 verifier]
+    T2 --> V
+    V --> C3{You review and approve}
+```
+
+### Choose a coordination route
+
+Every route follows the same map and stops at the same checkpoints. The
+[coordination by surface guide](../../../shared/docs/coordination-by-surface.md) has the commands.
+
+| Route | Surface | How the steps run | What you do |
+|---|---|---|---|
+| `/orchestrate` | Copilot app | A coordinating session creates a child session per task and stops at each checkpoint | Approve each checkpoint; check each child's assignment, agent, and diff |
+| `/fleet` | Copilot CLI or app | Steps 1, 2, and 4 are single-agent prompts in order; `/fleet` runs Step 3 in parallel | Run each checkpoint between prompts |
+| Separate sessions | Any surface; the route on GitHub.com | One session per task, started with a handoff brief | Write handoffs, integrate branches, run each checkpoint |
+
+Use the approach you chose at the end of Exercise 1 if your surface supports it.
+
+### Approve the task split and contract
+
+In CLI or app, work on a feature branch and use plan mode for the prompt below. On GitHub.com,
 [ask for a plan without edits](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate)
 in your main session, then start with the contract task. When sessions use separate branches,
 review and integrate only approved changes into one feature branch. Give dependent sessions that
@@ -44,12 +84,30 @@ include independent verification. Propose shared types for suppliers, purchase o
 and statuses with contracts-steward. Leave Inventory writes, receiving, and web work out.
 ```
 
-Approve the task split and proposed types before authorizing the steward to edit. Review the
-resulting contract diff before handing it to the API builder.
+Approve the task split and proposed types before authorizing the steward to edit. Check the split
+against the coordination map.
+
+**With `/orchestrate`,** start it now from your main session. It begins with the contract task:
+
+```text
+/orchestrate Carry out the approved plan for supplier creation and draft purchase orders. Create
+one child session per task, based on the feature branch, using the named custom agent and only that
+task's files. Start with the contract, then stop until I approve it. Then build the API path and
+stop until I accept it. Then run the two test tasks in parallel, then verification. Integrate only
+changes I approve. No Inventory writes, receiving, or web work.
+```
+
+Open each child session as it starts. Compare its assignment with the prompts in this exercise and
+send a correction if a constraint is missing. The checks at each checkpoint still apply.
+
+**Checkpoint: contract approval.** Review the resulting contract diff. Approve it before any API
+work starts; send changes back to `contracts-steward` until you do.
 
 ## Build the API path (21 minutes)
 
-Only after you approve the contract, give `api-builder` its location and this task:
+**With `/orchestrate`,** tell the coordinator once you approve the contract; it then starts the API
+child. **With `/fleet` or separate sessions,** only after you approve the contract, give
+`api-builder` its location and this single-agent task:
 
 ```text
 Use the accepted contract and the validated dependencies from Exercise 1. Implement only supplier
@@ -59,20 +117,27 @@ build list/detail, status transitions, receiving, or web actions. Report the cha
 in the session so I can brief the test tasks.
 ```
 
-Review the API changes before releasing the two test tasks. Pass the approved routes and contract
-to both: one `api-builder` task owns the service test for draft validation or totals, and another
-owns the HTTP test that creates a supplier and then a draft. Use `/fleet` in CLI or app, or start
-separate sessions from the same approved API branch. Watch which agent takes each test, check
-that neither touches production code, and review both results before integrating them.
+**Checkpoint: API accepted.** Review the API changes and routes before releasing the two test
+tasks.
+
+Pass the approved routes and contract to both test tasks: one `api-builder` task owns the service
+test for draft validation or totals, and another owns the HTTP test that creates a supplier and then
+a draft. Use `/fleet` in CLI or app, or start separate sessions from the same approved API branch
+with a handoff brief each. Watch `/tasks`, the child sessions, or the session logs. Confirm which
+agent took each test, that neither waited on the other, and that neither touched production code.
+Review both results before integrating them.
 
 ## Verify and review (8 minutes)
 
-Give `verifier` the integrated branch and test paths. Ask it to run lint, typecheck, tests
-(including the migration-boundary tests), and build; review the observed output. If checks cannot
+Verification is independent: `verifier` did not write the change. Give it the integrated branch
+and test paths. Ask it to run lint, typecheck, tests (including the migration-boundary tests), and
+build; review the observed output. If checks cannot
 run in the cloud, run them with `verifier` in the prepared checkout on the same revision.
 Review the diff for accepted shared types, integer cents, and Purchasing's ownership boundary.
-Reject reusing `inventory_adjustments.order_id` or writing directly to Inventory. Open the PR for
-Exercise 3; do not wait on hosted checks to start that exercise.
+Reject reusing `inventory_adjustments.order_id` or writing directly to Inventory.
+
+**Checkpoint: your approval.** Open the PR for Exercise 3 only after you accept the verified change;
+do not wait on hosted checks to start that exercise.
 
 The partial shipment disagreement remains open. Do not implement AC4 or add a receive button before
 the purchasing owner approves a policy in the Copilot session. When Exercise 4 asks for the
@@ -97,6 +162,7 @@ client and accepted shared types.
 ## You should now have
 
 - [ ] A contract-first plan with one owner for shared types
+- [ ] Observed coordination: which agent or session took each task and when each checkpoint passed
 - [ ] An accepted contract, with Inventory ownership preserved and receiving deferred
 - [ ] Supplier creation and draft purchase order creation, with focused service and HTTP tests
 - [ ] Observed verification results and a reviewed pull request

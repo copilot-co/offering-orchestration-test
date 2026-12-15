@@ -28,6 +28,12 @@
       "fallback": "Use Copilot CLI or the Copilot app with the prepared checkout."
     },
     {
+      "id": "copilot-app-orchestrate",
+      "exercise": 2,
+      "availability": "The /orchestrate built-in skill in the Copilot app. Not in Copilot CLI or Copilot on GitHub.com.",
+      "fallback": "Use /fleet for the parallel step with single-agent prompts for the ordered steps, or separate sessions with handoff briefs."
+    },
+    {
       "id": "github-projects",
       "exercise": 3,
       "availability": "Permission to create and link a GitHub project for the learner repository's owner, with the gh project scope.",

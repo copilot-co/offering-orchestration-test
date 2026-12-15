@@ -55,6 +55,7 @@ attendee setup. Instructor answer keys live in `instructor/` and are never copie
 | `tracks/<track>/` | Track overview, five guides, scenario files, and agent profiles |
 | `shared/agent-system/` | Preconfigured MonaSupply instructions, skills, and verifier agent |
 | `shared/exercises/00-setup.md` | Setup for all tracks |
+| `shared/docs/coordination-by-surface.md` | Coordination commands and equivalents for Copilot CLI, the Copilot app, and GitHub.com |
 | `shared/docs/AGENT-SYSTEM.md` | Optional Exercise 5 system design reference |
 | `shared/docs/learning-objectives.md` | Shared audience and objectives |
 | `shared/skills/` | Third-party skills, copied unchanged with licenses |

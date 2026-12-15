@@ -12,6 +12,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENVIRONMENTS = ["codespaces", "docker", "fork"];
 const FILE_SCENARIO_TYPES = new Set(["assets", "overlay"]);
 
+// Facilitator notes stay in this repository: instructor/ folders and scenario/README.md.
+function isLearnerFile(trackDir) {
+  return (source) => {
+    const rel = path.relative(trackDir, source).split(path.sep);
+    return !rel.includes("instructor") && rel.join("/") !== "scenario/README.md";
+  };
+}
+
 export function parseRequest(issue) {
   if (issue.pull_request || issue.state !== "open" || !issue.title?.startsWith("Training request:")) {
     throw new Error("The request must be an open training request issue.");
@@ -60,7 +68,7 @@ export function writeTraining(app, request) {
   }
 
   fs.mkdirSync(path.join(training, "tracks"), { recursive: true });
-  fs.cpSync(dir, path.join(training, "tracks", request.track), { recursive: true });
+  fs.cpSync(dir, path.join(training, "tracks", request.track), { recursive: true, filter: isLearnerFile(dir) });
   const bundledTrackFile = path.join(training, "tracks", request.track, "track.json");
   const bundledTrack = JSON.parse(fs.readFileSync(bundledTrackFile, "utf8"));
   bundledTrack.scenario = bundledTrack.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));

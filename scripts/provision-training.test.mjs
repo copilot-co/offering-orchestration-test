@@ -50,6 +50,8 @@ test("bundles guides without answers and includes failed pull request guidance o
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "solutions")), false);
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "fix")), false);
     assert.equal(fs.existsSync(path.join(training, "scripts", "catch-up.sh")), false);
+    assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "README.md")), false);
+    assert.equal(fs.existsSync(path.join(training, "instructor")), false);
     assert.doesNotMatch(start, /catch-up/);
     const { app: appConfig, requiredTools } = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", track, "track.json"), "utf8"));
     for (const command of appConfig.verify) assert.ok(start.includes(`\`${command}\``), `${track}: start guide lists ${command}`);

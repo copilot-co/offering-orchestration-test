@@ -57,8 +57,17 @@ a Dev Containers-compatible editor or CLI, not just Docker alone. The trainer do
 Codespaces on behalf of attendees.
 
 All repositories contain the chosen track's guides, starting scenarios, and shared
-materials under `training/`.
+materials under `training/`. Facilitator material is never copied: the top-level `instructor/`
+folder, any `instructor/` folder inside a track, and each track's `scenario/README.md`.
 Attendees must configure their own authentication, Copilot access, and any exercise secrets.
+
+## Check a track before a class
+
+The **Validate** workflow (`.github/workflows/validate.yml`) runs on every pull request, on
+pushes to `main`, and on demand. It validates every manifest, runs the script tests, and for each
+track clones `app.repo` at `app.ref`, applies the scenario with `training.mjs setup --local`, and
+runs the track's `app.verify` commands. Run it manually before a class if the app or a track
+changed since its last green run.
 
 ## Failure and retry
 

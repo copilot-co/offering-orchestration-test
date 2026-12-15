@@ -94,8 +94,15 @@ automation**. Check before class:
    **Agents** tab and confirm an **Automations** pane is listed. If it is missing, an administrator
    may need to enable Copilot cloud agent or automations.
 
-If none of these work, plan to use the Exercise 3B fallback. Do not change your repository's
-visibility for the exercise.
+Decide now which kind you will use in 3B, so the timed exercise starts at creating the automation:
+
+| Your repository | Use in 3B | Execution environment |
+|---|---|---|
+| Public (the default for this course) | **Local automation** in the Copilot app | A session on your computer, in your checkout, using your GitHub CLI login. Scheduled runs need the app open and your computer awake. |
+| Private or internal, with cloud agent and automations allowed | **Cloud automation** in the Copilot app or the repository **Agents** tab | A Copilot cloud agent session on GitHub, limited to the tools you select. Runs while your computer is off. |
+| Neither available | The Exercise 3B manual-run fallback | An ordinary Copilot session. It is not an automation run. |
+
+Do not change your repository's visibility for the exercise.
 
 ## 4. Dynamic workflows (optional)
 

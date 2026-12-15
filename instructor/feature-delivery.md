@@ -168,6 +168,13 @@ Learners whose lock still shows `issues: write` are missing one of the three. Co
 catches: `add-comment` instead of a COMMENT review, `allowed-events` missing (APPROVE allowed),
 `pull_request_target`, or instructions that let the agent recommend a receiving policy.
 
+**Starter definition (fallback for slow generation).** If a learner's session has not written the
+file by minute 7 of 3A, give them a copy of the reference workflow above with two lines removed:
+`allowed-events: [COMMENT]` and `report-issues: false`. It still compiles with `--strict` and 0
+warnings, so the gaps are found only by review: the definition check flags both, and the lock check
+finds `issues: write` on `conclusion` and no `allowed_events`. Do not hand out the complete
+reference; finding the gaps replaces the definition work the learner skipped.
+
 A good review marks the supplier-creation and draft parts of AC1 and AC2, and AC5's boundary, as
 evidenced with test paths; AC3, AC6, and AC8 as not evidenced in this pull request; and AC4 as awaiting a
 human decision. Learners should open a cited test rather than trust the table.
@@ -202,7 +209,8 @@ judgment. Projects link only to repositories with the same owner.
 
 ### 3C discussion
 
-Lead this as a group discussion; learners write nothing. Expected comparison:
+Lead this as a group discussion; learners write nothing. The ownership table, sharing notes, and
+the personal-or-shared question moved here from 3B, so use the ownership row to cover them. Expected comparison:
 
 | Question | Agentic workflow (3A) | Copilot automation (3B) | Dynamic workflow (optional) |
 |---|---|---|---|

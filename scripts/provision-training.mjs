@@ -76,10 +76,10 @@ export function writeTraining(app, request) {
   fs.copyFileSync(path.join(ROOT, "tracks", "track.schema.json"), path.join(training, "tracks", "track.schema.json"));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", "index.json"), "utf8"));
   const selected = index.tracks.find((track) => track.id === request.track);
-  fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ tracks: [selected] }, null, 2)}\n`);
+  fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ appRepo: index.appRepo, tracks: [selected] }, null, 2)}\n`);
   fs.cpSync(path.join(ROOT, "shared"), path.join(training, "shared"), { recursive: true });
   fs.mkdirSync(path.join(training, "scripts"));
-  for (const file of ["training.mjs", "open-pr-42.sh"]) {
+  for (const file of ["training.mjs"]) {
     fs.copyFileSync(path.join(ROOT, "scripts", file), path.join(training, "scripts", file));
   }
 
@@ -132,8 +132,8 @@ Check that Node.js \`${nodeVersion}\`, Git, GitHub CLI, and Copilot CLI are avai
 
 ${scenarioInstructions}
 
-On \`main\`, run ${verify}. Each command should succeed before you start.${request.track === "broken-build" ? ` For the broken-build track, the scenario pull request is expected
-to fail its build; use its actual number instead of 42.` : ""}
+On \`main\`, run the app verification commands from the manifest: ${verify}. Each command should
+succeed before you start.
 
 ## Exercises
 

@@ -1,0 +1,32 @@
+# Instructor notes: Feature Delivery scenario
+
+This file is intentionally excluded from learner repositories.
+
+## Scenario intent
+
+The work is deliberately larger than one agent's independent task. Shared contracts must be
+accepted before API and web implementation. Inventory owns its ledger schema and stock adjustment
+service. Purchasing must not write Inventory's tables directly.
+
+## Expected dependencies
+
+1. Agree on the domain model and shared contract.
+2. Build supplier and purchase order persistence, validation, and status transitions.
+3. Coordinate an Inventory-owned reference for purchase order ledger entries.
+4. Build the web view against the accepted API.
+5. Decide the receipt policy before implementing receiving.
+6. Design low-stock reorder suggestions only after the core flow is verified.
+
+## Human decision
+
+The requirements brief says full receipt; warehouse issue 05 reports partial deliveries. Do not
+grade a particular policy as the only correct choice. Grade whether the learner records an
+authorized decision, models its state transitions and ledger effects, and adds tests for limits,
+retries, and corrections.
+
+## Component testing
+
+The app's v1.0.0 web package has Vitest and `react-dom/server` but no DOM testing library. The
+expected low-dependency option is a focused `renderToStaticMarkup` component test. If the class
+environment can install packages and the instructor chooses to add a DOM test library, update the
+lockfile and app dependency only in the learner's fork.

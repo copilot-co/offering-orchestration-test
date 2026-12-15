@@ -54,6 +54,8 @@ export function loadTrack(id) {
   const file = path.join(TRACKS, id, "track.json");
   if (!fs.existsSync(file)) fail(`Unknown track "${id}". Tracks: ${trackIds().join(", ")}`);
   const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+  const index = JSON.parse(fs.readFileSync(path.join(TRACKS, "index.json"), "utf8"));
+  manifest.app = { ...manifest.app, repo: index.appRepo };
   return { manifest, dir: path.dirname(file) };
 }
 
@@ -100,6 +102,7 @@ export function validateTrack(id) {
   const errors = [];
   const { manifest, dir } = loadTrack(id);
   const schema = JSON.parse(fs.readFileSync(path.join(TRACKS, "track.schema.json"), "utf8"));
+  if (!manifest.app.repo) errors.push(`${id}: tracks/index.json must define appRepo`);
   checkSchema(manifest, schema, id, errors);
   if (errors.length) return errors;
 
@@ -110,6 +113,9 @@ export function validateTrack(id) {
   mustExist(manifest.readme ?? "README.md", "readme");
   manifest.exercises.forEach((ex, i) => {
     if (ex.n !== i + 1) errors.push(`${id}: exercise ${i + 1} is numbered ${ex.n}`);
+    for (const dependency of ex.dependsOn ?? []) {
+      if (dependency >= ex.n) errors.push(`${id}: exercise ${ex.n} depends on non-earlier exercise ${dependency}`);
+    }
     mustExist(ex.guide, `exercise ${ex.n} guide`);
     for (const skill of ex.sharedSkills ?? []) {
       if (!fs.existsSync(path.join(SHARED_SKILLS, skill, "SKILL.md"))) {

@@ -1,8 +1,7 @@
 {
+  "appRepo": "vfm2/MonaSupply-test-repo",
   "tracks": [
-    { "id": "broken-build", "title": "Broken build", "default": true },
-    { "id": "launch-day", "title": "Launch day" },
-    { "id": "customer-fire-drill", "title": "Customer fire drill" },
-    { "id": "ui-updating", "title": "UI updating" }
+    { "id": "engineering-reliability", "title": "Engineering Reliability", "default": true },
+    { "id": "feature-delivery", "title": "Feature Delivery" }
   ]
 }

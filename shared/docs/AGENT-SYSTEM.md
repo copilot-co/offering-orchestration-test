@@ -1,15 +1,21 @@
-# GOAT agent system design
+# Agent system design
 
-Design the smallest system that can succeed. Write the operating decisions before choosing how
-many agents to run.
+Design the smallest system that can meet the outcome. Write down the operating decisions before
+choosing how many agents to run.
 
-## Outcome + inputs
+## Outcome and inputs
 
-- **Outcome**: what one run produces, and what "done" means
-- **Inputs**: what every run is given
-- **Output format**:
+- **Outcome:** What one run produces and what counts as done.
+- **Inputs:** What each run is given and what evidence is authoritative.
+- **Output format:** What the reviewer receives and how they verify it.
 
-## Roles + handoffs
+## Work and dependencies
+
+| Work item | Owner | Depends on | Shared files | Evidence of completion |
+|---|---|---|---|---|
+| | | | | |
+
+## Roles and handoffs
 
 | Role | Agent, workflow, or person | Scope | Hands off to | Definition of done |
 |---|---|---|---|---|
@@ -17,16 +23,22 @@ many agents to run.
 
 Why this many agents:
 
-## Controls + owner
+## Controls and owner
 
 | Control | Setting |
 |---|---|
-| Access (read, write, run) | |
+| Access (read, edit, execute) | |
 | Acceptance checks | |
-| Limits | |
+| Limits and safe outputs | |
+| Human checkpoints | |
 | Escalation | |
-| Owner (reviews results, can pause runs) | |
+| Owner who reviews results and can pause runs | |
 
 ## Execution approach
 
-Chosen after the outcome, dependencies, and controls are clear:
+Choose this after the outcome, dependencies, and controls are clear:
+
+- One agent:
+- Parallel subagents:
+- Separate coordinated sessions:
+- Why:

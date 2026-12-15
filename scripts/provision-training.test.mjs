@@ -5,12 +5,13 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { trackIds } from "./training.mjs";
+import { loadTrack, trackIds } from "./training.mjs";
 import { parseRequest, writeTraining } from "./provision-training.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DEFAULT_TRACK = "engineering-reliability";
 
-function issue(track = "broken-build", environment = "codespaces", count = "2") {
+function issue(track = DEFAULT_TRACK, environment = "codespaces", count = "2") {
   return {
     number: 31,
     title: "Training request: workshop",
@@ -27,47 +28,53 @@ function temporary(t) {
 
 test("validates the public issue form without accepting duplicate or invalid values", () => {
   assert.deepEqual(parseRequest(issue()), {
-    track: "broken-build", environment: "codespaces", attendees: 2, issueNumber: 31,
+    track: DEFAULT_TRACK, environment: "codespaces", attendees: 2, issueNumber: 31,
   });
+  assert.deepEqual(trackIds(), ["engineering-reliability", "feature-delivery"]);
   for (const count of ["1", "30"]) {
-    assert.equal(parseRequest(issue("broken-build", "codespaces", count)).attendees, Number(count));
+    assert.equal(parseRequest(issue(DEFAULT_TRACK, "codespaces", count)).attendees, Number(count));
   }
   for (const count of ["0", "31", "100", "101"]) {
-    assert.throws(() => parseRequest(issue("broken-build", "codespaces", count)), /1 to 30/);
+    assert.throws(() => parseRequest(issue(DEFAULT_TRACK, "codespaces", count)), /1 to 30/);
   }
-  assert.throws(() => parseRequest(issue("broken-build", "codespaces", "1; echo bad")), /1 to 30/);
+  assert.throws(() => parseRequest(issue(DEFAULT_TRACK, "codespaces", "1; echo bad")), /1 to 30/);
   assert.throws(() => parseRequest(issue("../../bad")), /valid track/);
-  assert.throws(() => parseRequest({ ...issue(), body: `${issue().body}\n### Track\n\nlaunch-day\n` }), /Duplicate/);
+  assert.throws(() => parseRequest({ ...issue(), body: `${issue().body}\n### Track\n\nfeature-delivery\n` }), /Duplicate/);
   assert.throws(() => parseRequest({ ...issue(), state: "closed" }), /open training request/);
 });
 
-test("bundles guides without answers and includes failed pull request guidance only for broken-build", (t) => {
+test("resolves the shared app repository and preserves the common exercise dependencies", () => {
+  for (const track of trackIds()) {
+    const { manifest } = loadTrack(track);
+    assert.ok(manifest.app.repo);
+    assert.deepEqual(manifest.exercises.map((exercise) => exercise.dependsOn), [
+      [0], [1], [2], [2, 3], [1, 2, 3, 4],
+    ]);
+  }
+});
+
+test("bundles both tracks, excludes facilitator notes, and lists app verification commands", (t) => {
   for (const track of trackIds()) {
     const app = temporary(t);
     writeTraining(app, { track, environment: "fork" });
     const start = fs.readFileSync(path.join(app, "training", "README.md"), "utf8");
     const training = path.join(app, "training");
+    const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks", track, "track.json"), "utf8"));
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "solutions")), false);
-    assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "fix")), false);
-    assert.equal(fs.existsSync(path.join(training, "scripts", "catch-up.sh")), false);
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "README.md")), false);
     assert.equal(fs.existsSync(path.join(training, "instructor")), false);
-    assert.doesNotMatch(start, /catch-up/);
-    const { app: appConfig, requiredTools } = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", track, "track.json"), "utf8"));
-    for (const command of appConfig.verify) assert.ok(start.includes(`\`${command}\``), `${track}: start guide lists ${command}`);
-    assert.ok(start.includes(`Node.js \`${requiredTools.find((tool) => tool.id === "node").version}\``));
-    if (track === "broken-build") {
-      assert.match(start, /For the broken-build track, the scenario pull request is expected\s+to fail its build; use its actual number instead of 42\./);
-    } else {
-      assert.doesNotMatch(start, /For the broken-build track/);
+    assert.doesNotMatch(start, /catch-up|GOAT/);
+    for (const command of manifest.app.verify) {
+      assert.ok(start.includes(`\`${command}\``), `${track}: start guide lists ${command}`);
     }
+    assert.ok(start.includes(`Node.js \`${manifest.requiredTools.find((tool) => tool.id === "node").version}\``));
   }
 });
 
-test("rejects removed catch-up and reference-fix commands", () => {
+test("refuses legacy commands and unknown tracks", () => {
   for (const command of ["catch-up", "fix"]) {
     assert.throws(
-      () => execFileSync(process.execPath, [path.join(ROOT, "scripts/training.mjs"), command, "broken-build", "1"]),
+      () => execFileSync(process.execPath, [path.join(ROOT, "scripts/training.mjs"), command, DEFAULT_TRACK, "1"]),
       (error) => {
         assert.equal(error.status, 1);
         assert.match(error.stderr.toString(), /Usage: training\.mjs <list \| validate \| setup>/);
@@ -77,21 +84,22 @@ test("rejects removed catch-up and reference-fix commands", () => {
   }
 });
 
-test("prepares file scenarios, bundles working guide paths, and requires a dev container for Docker", (t) => {
+test("prepares MonaSupply overlays, bundles working guide paths, and requires a dev container for Docker", (t) => {
   const app = temporary(t);
-  assert.throws(() => writeTraining(app, { track: "ui-updating", environment: "docker" }), /devcontainer/);
-  assert.equal(fs.existsSync(path.join(app, "design")), false);
+  assert.throws(() => writeTraining(app, { track: "feature-delivery", environment: "docker" }), /devcontainer/);
+  assert.equal(fs.existsSync(path.join(app, "docs/requirements/supplier-purchase-orders.md")), false);
   fs.mkdirSync(path.join(app, ".devcontainer"));
   fs.writeFileSync(path.join(app, ".devcontainer", "devcontainer.json"), "{}");
-  writeTraining(app, { track: "ui-updating", environment: "docker" });
+  writeTraining(app, { track: "feature-delivery", environment: "docker" });
   const training = path.join(app, "training");
-  assert.ok(fs.existsSync(path.join(app, "design/goat-redesign-board.svg")));
-  const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks/ui-updating/track.json"), "utf8"));
-  assert.deepEqual(manifest.scenario, []);
+  assert.ok(fs.existsSync(path.join(app, "docs/requirements/supplier-purchase-orders.md")));
+  assert.ok(fs.existsSync(path.join(app, ".github/agents/contracts-steward.agent.md")));
+  const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks/feature-delivery/track.json"), "utf8"));
+  assert.deepEqual(manifest.scenario, [{ type: "issues", from: "scenario/issues" }]);
   const start = fs.readFileSync(path.join(training, "README.md"), "utf8");
-  assert.match(start, /complete scenario is already included/);
-  assert.doesNotMatch(start, /setup ui-updating/);
-  const guide = fs.readFileSync(path.join(training, "tracks/ui-updating/exercises/01-approaches-to-agent-coordination.md"), "utf8");
+  assert.match(start, /file-based scenario changes are already included/);
+  assert.match(start, /setup feature-delivery/);
+  const guide = fs.readFileSync(path.join(training, "tracks/feature-delivery/exercises/02-coordinating-multiple-agents.md"), "utf8");
   assert.match(guide, /\$PWD\/training\/shared\/skills\/web-design-guidelines/);
   assert.doesNotMatch(guide, /solutions branch|TRAINING_DIR/);
   assert.ok(fs.existsSync(path.join(training, "shared/skills/web-design-guidelines/SKILL.md")));
@@ -103,13 +111,13 @@ function fixture(t) {
   const source = path.join(root, "source");
   const remote = path.join(root, "remote");
   const bin = path.join(root, "bin");
-  fs.mkdirSync(path.join(source, "src", "orders"), { recursive: true });
+  fs.mkdirSync(path.join(source, "apps", "api", "src"), { recursive: true });
   fs.mkdirSync(path.join(source, ".devcontainer"), { recursive: true });
   fs.mkdirSync(remote);
   fs.mkdirSync(bin);
-  fs.writeFileSync(path.join(source, "src", "orders", "orders.ts"), "// baseline\n");
+  fs.writeFileSync(path.join(source, "apps", "api", "src", "app.ts"), "// MonaSupply marker\n");
   fs.writeFileSync(path.join(source, ".devcontainer", "devcontainer.json"), "{}");
-  fs.writeFileSync(path.join(source, "package.json"), '{"dependencies":{"react":"1"}}');
+  fs.writeFileSync(path.join(source, "package.json"), '{"name":"monasupply","scripts":{"test":"node --test"}}');
 
   const config = path.join(root, "gitconfig");
   const env = {
@@ -128,6 +136,7 @@ function fixture(t) {
   git("init", "--quiet", "-b", "main", source);
   git("-C", source, "add", ".");
   git("-C", source, "commit", "--quiet", "-m", "baseline");
+  git("-C", source, "tag", "v1.0.0");
 
   const fakeGh = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -161,7 +170,7 @@ function execute(f, request, confirmations = {}) {
     ...f.env,
     ISSUE_NUMBER: String(request.number),
     REPOSITORY_OWNER: "acme",
-    APPROVED_TRACK: confirmations.track ?? "broken-build",
+    APPROVED_TRACK: confirmations.track ?? DEFAULT_TRACK,
     APPROVED_ENVIRONMENT: confirmations.environment ?? "codespaces",
     APPROVED_ATTENDEES: confirmations.attendees ?? "2",
     REPORT_FILE: report,
@@ -170,40 +179,42 @@ function execute(f, request, confirmations = {}) {
   return fs.readFileSync(report, "utf8");
 }
 
-test("creates separate Codespaces repositories and sets up the scenario", (t) => {
+test("creates separate Codespaces repositories from the pinned tag", (t) => {
   const f = fixture(t);
   const report = execute(f, issue());
   for (const suffix of ["001", "002"]) {
     const repo = path.join(f.remote, `orchestration-training-31-${suffix}.git`);
-    const refs = f.git("--git-dir", repo, "branch", "--list").toString();
-    assert.match(refs, /scenario\/pr-42-checkout-refactor/);
-    const readme = f.git("--git-dir", repo, "show", "main:training/README.md").toString();
-    assert.match(readme, /already applied/);
+    const main = f.git("--git-dir", repo, "show", "main:training/README.md").toString();
+    assert.match(main, /already applied/);
+    const appMarker = f.git("--git-dir", repo, "show", "main:apps/api/src/app.ts").toString();
+    assert.match(appMarker, /MonaSupply marker/);
+    const incident = f.git("--git-dir", repo, "show", "main:docs/incidents/stock-drift/cycle-count-2026-12-11.csv").toString();
+    assert.match(incident, /DESK-019/);
+    const notes = f.git("--git-dir", repo, "ls-tree", "-r", "--name-only", "main").toString();
+    assert.doesNotMatch(notes, /scenario\/README\.md|instructor\//);
     assert.match(report, new RegExp(`orchestration-training-31-${suffix}`));
   }
   const calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
-  assert.equal((calls.match(/\["pr","create"/g) ?? []).length, 2);
+  assert.equal((calls.match(/\["issue","create"/g) ?? []).length, 12);
+  assert.match(calls, /v1\.0\.0/);
 });
 
-test("allows setup to run again with a different branch name", (t) => {
+test("refuses a checkout that does not contain the app marker", (t) => {
   const f = fixture(t);
-  const app = path.join(f.root, "app");
-  const branch = "scenario/pr-43-checkout-refactor";
-  f.git("clone", "--quiet", f.source, app);
-  execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build", "--local",
-    "--app", app], { env: f.env, stdio: "pipe" });
-  f.git("-C", app, "switch", "--quiet", "main");
-  execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build", "--local",
-    "--app", app, "--branch", branch], { env: f.env, stdio: "pipe" });
-  assert.equal(f.git("-C", app, "branch", "--show-current").toString().trim(), branch);
-  f.git("-C", app, "show-ref", "--verify", "refs/heads/scenario/pr-42-checkout-refactor");
+  const other = path.join(f.root, "other");
+  f.git("init", "--quiet", "-b", "main", other);
+  assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", DEFAULT_TRACK,
+    "--local", "--app", other], { env: f.env, stdio: "pipe" }), (error) => {
+    assert.match(error.stderr.toString(), /is not a vfm2\/MonaSupply-test-repo checkout/);
+    return true;
+  });
 });
 
 test("rejects a branch option without a name before running setup", (t) => {
   const f = fixture(t);
   for (const args of [["--branch"], ["--branch", ""], ["--branch", "--local"]]) {
     assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup",
-      "broken-build", ...args], { env: f.env, stdio: "pipe" }), (error) => {
+      DEFAULT_TRACK, ...args], { env: f.env, stdio: "pipe" }), (error) => {
       assert.match(error.stderr.toString(), /The --branch option needs a branch name/);
       return true;
     });
@@ -211,37 +222,27 @@ test("rejects a branch option without a name before running setup", (t) => {
   assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
 });
 
-test("refuses to set up a repository that is not a checkout of the track's app", (t) => {
-  const f = fixture(t);
-  const other = path.join(f.root, "other");
-  f.git("init", "--quiet", "-b", "main", other);
-  assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build",
-    "--local", "--app", other], { env: f.env, stdio: "pipe" }), (error) => {
-    assert.match(error.stderr.toString(), /is not a copilot-co\/goat-app checkout/);
-    return true;
-  });
-});
-
 test("rejects more than 30 attendees before creating repositories", (t) => {
   const f = fixture(t);
-  assert.throws(() => execute(f, issue("broken-build", "codespaces", "31"), { attendees: "31" }),
+  assert.throws(() => execute(f, issue(DEFAULT_TRACK, "codespaces", "31"), { attendees: "31" }),
     /Number of attendees must be a whole number from 1 to 30/);
   assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
 });
 
-test("creates one shared repository and sets up issues only in each fork", (t) => {
+test("creates one shared repository and lets fork attendees create scenario issues", (t) => {
   const f = fixture(t);
-  const request = issue("customer-fire-drill", "fork", "3");
-  const report = execute(f, request, { track: "customer-fire-drill", environment: "fork", attendees: "3" });
+  const request = issue("feature-delivery", "fork", "3");
+  const report = execute(f, request, { track: "feature-delivery", environment: "fork", attendees: "3" });
   assert.match(report, /follow the start guide/);
   let calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.match(calls, /\["repo","create","acme\/orchestration-training-31","--public"/);
   assert.doesNotMatch(calls, /\["issue","create"/);
   const fork = path.join(f.root, "fork");
   f.git("clone", "--quiet", path.join(f.remote, "orchestration-training-31.git"), fork);
-  assert.ok(fs.existsSync(path.join(fork, "src/billing/invoice.ts")));
+  assert.ok(fs.existsSync(path.join(fork, "docs/requirements/supplier-purchase-orders.md")));
+  assert.ok(fs.existsSync(path.join(fork, ".github/agents/contracts-steward.agent.md")));
   const commitsBeforeSetup = f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim();
-  execFileSync("node", [path.join(fork, "training/scripts/training.mjs"), "setup", "customer-fire-drill", "--app", fork], {
+  execFileSync("node", [path.join(fork, "training/scripts/training.mjs"), "setup", "feature-delivery", "--app", fork], {
     env: f.env, stdio: "pipe",
   });
   assert.equal(f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim(), commitsBeforeSetup);

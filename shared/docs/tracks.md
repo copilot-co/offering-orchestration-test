@@ -22,7 +22,8 @@ tracks/<id>/
 ```
 
 Shared material lives in `shared/`: the setup guide, the Exercise 5 design template
-(`shared/docs/AGENT-SYSTEM.md`) and third-party skills (`shared/skills/`).
+(`shared/docs/AGENT-SYSTEM.md`), common agent overlays (`shared/agent-system/`), learning objectives,
+and third-party skills (`shared/skills/`).
 
 ## Fields
 
@@ -31,7 +32,8 @@ Shared material lives in `shared/`: the setup guide, the Exercise 5 design templ
 | `id` | yes | Folder name under `tracks/`. Lowercase words joined by `-`. |
 | `title`, `summary` | yes | Picker label and one sentence for the picker. |
 | `readme` | no | Track overview guide. Defaults to `README.md`. |
-| `app.repo`, `app.ref` | yes | App repository and the tag, branch or commit to copy. Prefer a release tag so scenarios stay reproducible. |
+| `appRepo` in `tracks/index.json` | yes | Shared app repository owner/name. Change this one value if the source app moves. |
+| `app.ref` | yes | Tag, branch or commit to copy. Prefer a release tag so scenarios stay reproducible. |
 | `app.checkoutMarker` | yes | A path that only exists in a checkout of this app. Setup refuses any other directory. |
 | `app.verify` | yes | Commands, run from the app root in order, that prove a fresh copy installs and passes its checks. The provisioned start guide lists them. |
 | `environments` | yes | Any of `codespaces`, `docker`, `fork`. |
@@ -42,7 +44,7 @@ Shared material lives in `shared/`: the setup guide, the Exercise 5 design templ
 | `repoSettings` | no | `actions` and `issues` booleans the learner repository needs enabled. |
 | `labels` | no | Labels created during setup (`name`, six digit `color`, `description`). |
 | `scenario` | yes | Ordered setup steps. See below. |
-| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, optional `objectives`, and optional `sharedSkills` listing skills learners copy using the guide. |
+| `exercises` | yes | Exactly five entries `n` 1 to 5 with `title`, `guide`, optional `dependsOn` exercise numbers (`0` means setup), `objectives`, and optional `sharedSkills` listing skills learners copy using the guide. |
 
 Paths are relative to the track folder.
 
@@ -65,26 +67,35 @@ requests). `branch-pr` then leaves the checkout on the scenario branch.
 ```json
 {
   "$schema": "../track.schema.json",
-  "id": "broken-build",
-  "title": "Broken build",
-  "summary": "PR #42 fails the TypeScript build. Agents investigate it, automate the investigation, and fix it under plan approval.",
-  "app": { "repo": "copilot-co/goat-app", "ref": "main", "checkoutMarker": "src/orders/orders.ts",
-           "verify": ["npm ci", "npm run check"] },
+  "id": "engineering-reliability",
+  "title": "Engineering Reliability",
+  "summary": "Investigate an inventory accuracy incident, correct the cause, and prevent it from recurring.",
+  "app": {
+    "ref": "v1.0.0",
+    "checkoutMarker": "apps/api/src/app.ts",
+    "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
+  },
   "environments": ["codespaces", "docker", "fork"],
-  "requiredTools": [{ "id": "node", "version": ">=20" }, { "id": "gh-aw", "for": "Exercise 3A" }],
+  "requiredTools": [{ "id": "node", "version": "24" }, { "id": "gh-aw", "for": "Exercise 3" }],
   "scenario": [
-    { "type": "branch-pr", "from": "scenario/files", "branch": "scenario/pr-42-checkout-refactor",
-      "commit": "Checkout refactor: represent order totals as Money",
-      "title": "Checkout refactor", "body": "scenario/PR_BODY.md" }
+    { "type": "overlay", "from": "scenario/release", "commit": "Order lifecycle cleanup (#118)" },
+    { "type": "overlay", "from": "scenario/files", "commit": "Add stock drift evidence" },
+    { "type": "issues", "from": "scenario/issues" }
   ],
   "exercises": [
-    { "n": 1, "title": "Approaches to agent coordination",
-      "guide": "exercises/01-approaches-to-agent-coordination.md" }
+    {
+      "n": 1,
+      "title": "Approaches to agent coordination",
+      "guide": "exercises/01-approaches-to-agent-coordination.md",
+      "objectives": ["Map dependencies before choosing how to coordinate."]
+    }
   ]
 }
 ```
 
-The example is shortened. A real manifest lists all five exercises.
+The example is shortened. `appRepo` is defined once in `tracks/index.json`, not in a track
+manifest. A real manifest lists all five exercises and may include optional capabilities with
+availability requirements and fallbacks.
 
 ## Commands
 
@@ -101,9 +112,11 @@ or script.
 ## Provisioning order for the bootstrap
 
 1. Read `tracks/index.json` and the chosen `tracks/<id>/track.json`.
-2. Create the learner repository from `app.repo` at `app.ref`. Apply `repoSettings`.
+2. Resolve the app repository from `tracks/index.json`'s `appRepo` and clone it at `app.ref`.
+   Apply `repoSettings`.
 3. Check `app.checkoutMarker` and `requiredTools` for the chosen environment.
 4. Run `training.mjs setup <id> --app <checkout>` with the learner's credentials, or replay the
    scenario steps above.
 5. Publish `readme`, the five guides and `shared/exercises/00-setup.md`.
-6. Tell the learner which `secrets` to create and in which exercise.
+6. Tell the learner which `secrets` to create and in which exercise. Never copy `instructor/` or
+   track `scenario/README.md` files into learner repositories.

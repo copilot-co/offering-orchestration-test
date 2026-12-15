@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 
+import console from "node:console";
+import process from "node:process";
+import { URL } from "node:url";
+
 const baseUrl = process.env.API_URL ?? "http://127.0.0.1:3001";
 
 async function request(path, body, method = body === undefined ? "GET" : "POST") {
-  const response = await fetch(new URL(path, baseUrl), {
+  const response = await globalThis.fetch(new URL(path, baseUrl), {
     method,
     headers: body === undefined ? {} : { "content-type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),

@@ -22,7 +22,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
 | Break | 10 | |
 | Exercise 3 | 45 | 3A agentic review workflow (25), 3B project automation (15), 3C reflection (5) |
-| Exercise 4 | 30 | Restrict tools, check branch protection, and make the human decision |
+| Exercise 4 | 30 | 4A agent tools (7), 4B workflow guardrails (5), 4C ruleset (5), 4D human control (10), reflection (3) |
 | Exercise 5 | 20 | Design the system and independently verify one focused slice |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
 | **Scheduled core** | **185** | Includes 150 minutes of exercises |
@@ -51,7 +51,8 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 6. Confirm the organization can create public training repositories and the provisioning token has
    the required organization permissions.
 7. Check access to optional features. Prepare the documented fallbacks; do not make previews a
-   prerequisite.
+   prerequisite. For Exercise 4C, prepare a repository where you can create and inspect
+   `protect-main` for learners who lack admin access.
 8. Use synthetic learner repositories. `instructor/` and `scenario/README.md` are excluded from
    provisioning.
 9. Rehearse the timed checkpoints with the selected track and account type. Use flexible time for
@@ -66,10 +67,10 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Ask who owns every shared file and whether work is truly independent.
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
-- Keep Exercises 1 and 2 outcomes in the session, apart from code and tests. A Copilot summary can
-  transfer context when needed. Lead the Exercise 1 reflection and Exercise 3C reflection as
-  discussions. Use observed session activity rather than written notes; usage tracking is optional
-  in Exercise 1.
+- Keep Exercises 1 and 2 outcomes, and the Exercise 4 decision and plan, in the session, apart
+  from code, tests, and configuration. A Copilot summary can transfer context when needed. Lead the
+  Exercise 1, Exercise 3C, and Exercise 4 reflections as discussions. Use observed session
+  activity rather than written notes; usage tracking is optional in Exercise 1.
 - Use the exercise cut lines below if the group falls behind. Preserve the learning objective, not
   optional feature demonstrations.
 
@@ -83,8 +84,9 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
   run and verifier fallback if credentials are unavailable or no review appears within 5 minutes.
   In 3B, keep one triggered automation; demonstrate it if project permissions are missing. Never
   cut 3A to fit the optional Dynamic Workflows challenge.
-- **Exercise 4:** Keep the tool refusal and the human decision. Verify the ruleset settings together
-  if learners lack admin access. Feature Delivery stops at a receiving plan.
+- **Exercise 4:** Keep 4A's restriction with the refusal interpreted against the tool list, and
+  4D's owner approval and unexecuted plan. Run 4B as a group walkthrough of one workflow, and 4C as
+  an instructor demonstration if learners lack admin access. Both tracks stop at a reviewed plan.
 - **Exercise 5:** Keep the design, one tested slice, and a separate verifier. Leave the branch or PR
   ready for review if required checks or approval are still pending. Do not bypass them.
 

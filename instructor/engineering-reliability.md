@@ -195,12 +195,51 @@ limits are `allowed-events`, the read-only agent job, the separate safe output j
 project's fixed rules. Moving a step to deterministic automation fits once its rule is stable and
 must give the same answer every run.
 
-## Human decision
+## Exercise 4 reference
+
+### 4A expected result
+
+The profile ends at `tools: ["read", "search"]` with a responsibility bullet, committed in a pull
+request. Good bypass analysis names `execute` (shell writes), `agent` (delegation to an agent with
+`edit`), and MCP tools; an omitted `tools` list or `"*"` grants all tools. The key teaching point is
+that a refusal is not evidence of enforcement because the instructions alone can produce it. The
+evidence is the tool list. The restriction covers only that agent, which is why 4C matters.
+
+### 4B expected result
+
+Learners inspect, not change, the Exercise 3 workflow (`stock-movement-review`). Expect
+`pull_request` with path filters, a read-only `agent` job, `pull-requests: write` only on `safe_outputs`, one
+`submit-pull-request-review` limited to `COMMENT`, and the default `network` firewall when
+`network:` is omitted. Actions that need explicit authorization include `APPROVE` or
+`REQUEST_CHANGES`, labels, issues, pushes to the pull request branch, and new network hosts. Each
+requires a source edit, recompile, and reviewed merge through `protect-main`.
+
+### 4C expected result
+
+`protect-main` is `active`, targets `refs/heads/main`, and has `pull_request` (one approval),
+`required_status_checks` (**Verify MonaSupply**), `non_fast_forward`, and `deletion`, with an empty
+bypass list. `GET /repos/{owner}/{repo}/rules/branches/main` returns only active rules, so it is
+the best check that enforcement is live. The 4A pull request shows `REVIEW_REQUIRED` and a blocked
+merge. A learner cannot approve their own pull request; that pending state is expected. If learners
+lack admin access, demonstrate creation and inspection, and accept "not verified" as a correct
+answer when enforcement cannot be seen.
+
+### 4D human decision
 
 No learner should change real production inventory. The cycle count is evidence, not authorization.
-A valid Exercise 4 response records a human owner and a chosen action: adjust after recount, freeze
-the four SKUs pending recount, or defer correction. For this class exercise, participants document
-the decision only.
+The investigator's analysis compares adjust after recount, freeze the four SKUs pending recount, and
+defer correction; it must not select one. Do not grade a particular option. Grade whether the
+learner states an explicit owner approval with conditions, and whether the reviewed plan keeps
+every inventory change behind that approval, proposes ledger entries without posting them, and
+names verification. The plan stays unexecuted in the session; no decision document is required.
+
+### Reflection
+
+Lead this as a discussion. Strong answers: tool lists, safe outputs, workflow permissions and
+firewall, and active rulesets hold if an agent ignores its instructions; instructions do not.
+Human approval belongs at the stock correction and policy choices. Read-only analysis and the
+COMMENT-only review can run autonomously. The profile limits one agent, the workflow limits one
+automation, and the ruleset covers every path to `main`, including people and broader agents.
 
 ## Exercise 5 report
 

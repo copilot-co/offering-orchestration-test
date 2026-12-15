@@ -170,15 +170,54 @@ the receiving policy. The platform limits are `allowed-events`, the read-only ag
 separate safe output job, and the project's fixed rules. Moving a step to deterministic automation
 fits once its rule is stable and must give the same answer every run.
 
-## Policy conflict
+## Exercise 4 reference
+
+### 4A expected result
+
+The profile ends at `tools: ["read", "search"]` with a responsibility bullet, committed in a pull
+request. Good bypass analysis names `execute` (shell writes), `agent` (delegation to an agent with
+`edit`), and MCP tools; an omitted `tools` list or `"*"` grants all tools. The key teaching point is
+that a refusal is not evidence of enforcement because the instructions alone can produce it. The
+evidence is the tool list. The restriction covers only that agent, which is why 4C matters.
+
+### 4B expected result
+
+Learners inspect, not change, the Exercise 3 workflow (`purchasing-acceptance`). Expect
+`pull_request` with path filters, a read-only `agent` job, `pull-requests: write` only on `safe_outputs`, one
+`submit-pull-request-review` limited to `COMMENT`, and the default `network` firewall when
+`network:` is omitted. Actions that need explicit authorization include `APPROVE` or
+`REQUEST_CHANGES`, labels, issues, pushes to the pull request branch, and new network hosts. Each
+requires a source edit, recompile, and reviewed merge through `protect-main`.
+
+### 4C expected result
+
+`protect-main` is `active`, targets `refs/heads/main`, and has `pull_request` (one approval),
+`required_status_checks` (**Verify MonaSupply**), `non_fast_forward`, and `deletion`, with an empty
+bypass list. `GET /repos/{owner}/{repo}/rules/branches/main` returns only active rules, so it is
+the best check that enforcement is live. The 4A pull request shows `REVIEW_REQUIRED` and a blocked
+merge. A learner cannot approve their own pull request; that pending state is expected. If learners
+lack admin access, demonstrate creation and inspection, and accept "not verified" as a correct
+answer when enforcement cannot be seen.
+
+### 4D policy conflict
 
 The feature brief assumes full receipt; warehouse issue 05 reports partial deliveries. There is no
-single correct answer. Accept full-only, partial quantities, or receive-and-close-short if learners
-record the accountable owner, state transitions, ledger effects, retry and over-receipt behavior,
-and correction process before implementation.
+single correct answer. The analyst maps tradeoffs but must not select a policy. Accept full-only,
+partial quantities, or receive-and-close-short if the learner states an explicit owner approval
+with conditions, and the reviewed plan covers state transitions, ledger effects, retry and
+over-receipt behavior, corrections, the deferred submitted-state work, and Inventory-owned
+migration and service changes. The Inventory interface comes from the Exercise 1 session or its
+summary; a plan that states its assumed interface for Inventory owner confirmation is acceptable.
+`api-builder` keeps `edit`, so plan mode and the prompt are what keep it from building, which is
+a good reflection prompt. No learner builds receiving, and no decision document is required.
 
-Agents can map tradeoffs, but cannot select policy. Exercise 4 ends at an approved receiving plan
-that follows the recorded decision; no learner builds receiving.
+### Reflection
+
+Lead this as a discussion. Strong answers: tool lists, safe outputs, workflow permissions and
+firewall, and active rulesets hold if an agent ignores its instructions; instructions and plan mode
+prompts do not. Human approval belongs at the receiving policy and before implementation.
+Read-only analysis and the COMMENT-only review can run autonomously. The profile limits one agent,
+the workflow limits one automation, and the ruleset covers every path to `main`.
 
 ## Verification
 

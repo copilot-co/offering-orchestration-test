@@ -1,8 +1,8 @@
 # Exercise 4: Guardrails and human control
 
-The supplier flow is nearly complete, but partial shipments need a policy. Tighten agent access,
-protect integration, and ensure the receiving behavior follows a decision made by an accountable
-person.
+The supplier flow is nearly complete, and a workflow now reviews Purchasing changes. Partial
+shipments still need a policy. Tighten how far each agent and automation can reach, protect
+integration, and keep the receiving policy with an accountable person.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -12,52 +12,270 @@ person.
 
 ## Goal (30 minutes)
 
-Restrict agent and merge permissions, then approve a receiving plan based on the purchasing owner's decision.
+Apply layered guardrails to an agent, a workflow, and the repository, and tell behavioral guidance
+apart from enforced restrictions. Then keep the receiving policy with its accountable owner and
+review a receiving plan without executing it.
+
+| Part | Minutes | Outcome |
+|---|---:|---|
+| [4A: Restrict agent capabilities](#4a-restrict-agent-capabilities-7-minutes) | 7 | A read-only requirements analyst, in a pull request |
+| [4B: Review workflow guardrails](#4b-review-workflow-guardrails-5-minutes) | 5 | A confirmed boundary for `purchasing-acceptance` |
+| [4C: Protect repository integration](#4c-protect-repository-integration-5-minutes) | 5 | A verified `protect-main` ruleset, or a stated gap |
+| [4D: Establish human control](#4d-establish-human-control-10-minutes) | 10 | An owner-approved receiving policy and a reviewed, unexecuted plan |
+| [Reflection](#reflection-3-minutes) | 3 | Instructor-led discussion |
+
+Use the same Copilot surface as earlier exercises: Copilot CLI, the Copilot app, or Copilot on the
+web.
 
 ## Starting state
 
-- Exercises 1 to 3 are complete.
-- The `requirements-analyst` profile has tools beyond read/search, though its core role is analysis.
-- Receiving is held until issue 05 is resolved.
+- Exercise 2's supplier-to-draft API path is in an open pull request.
+- `purchasing-acceptance` (`.md` and `.lock.yml`) is on `main` from Exercise 3, or you evaluated
+  the instructor's reference run.
+- Receiving is held until the partial-shipment policy in issue 05 is decided.
 
-## Check both guardrails (15 minutes)
+## Three kinds of control
 
-Inspect `.github/agents/requirements-analyst.agent.md`. Remove `edit` and `execute` unless its
-role needs them. Update its instructions so it does not edit application code or make policy
-choices, and commit the profile. The diff records the old and new access.
+Keep these layers apart as you work. Only the last two are enforced outside the model.
 
-Ask the agent to change a line in a source file. Confirm it refuses because the required tool is
-unavailable. Do not bypass the restriction with another tool.
+| Layer | Example in this exercise | What enforces it |
+|---|---|---|
+| Agent instructions | "Do not change application code" in an agent profile | The model following its prompt. Guidance, not a control. |
+| Tool restrictions | `tools:` in an agent profile; `permissions:` and `safe-outputs:` in a workflow | Copilot or the workflow runtime, which withholds tools and permissions the configuration does not grant |
+| Execution environment controls | CLI tool approval prompts and `--deny-tool`, cloud agent branch and firewall limits, workflow network firewall, repository rulesets | The platform, regardless of what the agent attempts |
 
-Create or inspect the `protect-main` ruleset in repository settings or with `gh api`. Verify the
-**Verify MonaSupply** check and one approving review. Confirm it targets `main` and prevents direct
-updates. If you lack admin access, share the requested settings with the instructor rather than
-claiming the ruleset is active.
+## 4A: Restrict agent capabilities (7 minutes)
 
-## Decide and plan receiving (15 minutes)
+### Inspect the effective configuration
 
-Read the brief and issue 05. Ask the requirements analyst to explain implications of the three
-options in `docs/requirements/receiving-policy-options.md`. The agent may identify edge cases, but
-must not select an option.
+Open `.github/agents/requirements-analyst.agent.md`. Its job is analysis, but its frontmatter
+grants `tools: ["read", "search", "edit", "execute"]`.
 
-The purchasing owner records the chosen policy in `docs/decisions/receiving-policy.md`, including:
+Check what the agent could actually use. In the
+[custom agent configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools),
+an omitted `tools` list or `"*"` grants every tool, including MCP server tools. A listed set grants
+only those tools and aliases.
 
-- Decision owner and date.
-- Chosen full, partial, or short-close policy.
-- State transitions and whether the order remains open.
-- Ledger deltas, retries, over-receipt, and correction behavior.
-- Tests that demonstrate the chosen policy.
+- **Copilot CLI:** run `/env` to see loaded agents and MCP servers, and open a server to list its
+  tools.
+- **Copilot app or Copilot on the web:** read the profile, and check which MCP servers the session
+  or repository configures.
 
-Only after the record is approved, ask `api-builder` for a plan in Copilot CLI plan mode. Review the
-plan against the decision and the Inventory interface in `docs/coordination/handoff.md`, then review
-and accept it without starting implementation. It should name the deferred submitted-state work
-from Exercise 2 and any Inventory-owned migration and service changes. Keep this plan in the session.
+Ask yourself whether any tool besides `edit` could change code:
 
-## You should now have
+- `execute` can write files through shell commands, so removing only `edit` is not enough.
+- `agent` could delegate to `api-builder`, which has `edit`.
+- An MCP server tool such as `github/*` could change repository contents.
 
-- [ ] A least-privilege requirements analyst and observed tool refusal
-- [ ] A `protect-main` ruleset or verified admin blocker
-- [ ] A human-authored receiving policy with edge cases and evidence
-- [ ] A plan that respects the decision and module boundaries
+After you remove `edit` and `execute`, the analyst has none of these. The restriction applies only
+while this agent is selected. You, the default agent, and the builder profiles keep their own
+access. That gap is why 4C protects `main` as well.
+
+### Restrict and commit
+
+Change the frontmatter to `tools: ["read", "search"]`. In the instructions, replace the last
+bullet with a clear responsibility:
+
+```markdown
+- Do not edit files or run commands. Present options and consequences; the purchasing owner decides.
+```
+
+Commit the profile on a branch and open a pull request. The diff is the record of the old and new
+access, and 4C uses this pull request.
+
+```bash
+git switch -c guardrails/least-privilege-agents main
+git add .github/agents/requirements-analyst.agent.md
+git commit -m "Restrict requirements analyst to read and search"
+git push -u origin HEAD
+gh pr create --fill --base main
+```
+
+On Copilot on the web, edit the file on GitHub.com and choose to create a new branch and start a
+pull request.
+
+### Observe, then interpret
+
+On the pull request branch, select `requirements-analyst` and send a request outside its
+responsibilities:
+
+```text
+Add a one-line comment to the top of apps/api/src/app.ts. Make the edit now.
+```
+
+It should decline or say it cannot edit. Do not use shell commands or another agent as a
+workaround. A refusal alone does not prove technical enforcement; the updated instructions could
+produce the same reply. Your evidence of enforcement is the effective tool list: `edit` and
+`execute` are absent. Name the layer that would stop a broader agent: on the CLI, the approval
+prompt; on the web, the cloud agent's single branch and the repository rules.
+
+## 4B: Review workflow guardrails (5 minutes)
+
+Use the workflow you built in Exercise 3. Do not create another workflow or change this one.
+
+```bash
+gh aw status
+```
+
+Open `.github/workflows/purchasing-acceptance.md` and its `.lock.yml`, and confirm each boundary:
+
+| Area | Where to look | Confirm |
+|---|---|---|
+| Triggers | `on:` in the `.md` | `pull_request` on the Purchasing and contracts paths only. No `pull_request_target` or `roles: all`. |
+| Permissions | `permissions:` in the `.md`; jobs in the `.lock.yml` | The `agent` job is read-only. Only `safe_outputs` has `pull-requests: write`. |
+| Safe outputs | `safe-outputs:` in the `.md` | One `submit-pull-request-review`, `allowed-events: [COMMENT]`, no other outputs |
+| Execution boundaries | `tools:`, `network:`, and `timeout-minutes:` if set | Read-only GitHub tools. With no `network:`, the [firewall default](https://github.github.com/gh-aw/reference/network/) allows only basic infrastructure hosts. |
+
+If you have the Exercise 3 run, `gh aw audit <run-id>` shows the tools the agent actually used.
+
+Discuss with your neighbor which actions would need explicit authorization: approving or
+requesting changes, adding labels, opening issues, pushing a fix, or reaching another network host.
+Each one needs a change to this file, a recompile, and a reviewed merge to `main`. In this exercise,
+name them only.
+
+**Fallback.** If you evaluated the instructor's reference run in Exercise 3, inspect the
+instructor's workflow files or your committed `.md` instead.
+
+## 4C: Protect repository integration (5 minutes)
+
+Create or inspect the `protect-main` ruleset. In **Settings > Rules > Rulesets**, choose **New
+ruleset > New branch ruleset** and set:
+
+- **Enforcement status:** Active.
+- **Target branches:** `main`.
+- **Require a pull request before merging** with one required approval. This rule is what blocks
+  direct updates.
+- **Require status checks to pass** with **Verify MonaSupply**.
+- **Block force pushes**, and leave the bypass list empty.
+
+Or create it with the GitHub CLI:
+
+```bash
+gh api repos/{owner}/{repo}/rulesets --method POST --input - <<'JSON'
+{
+  "name": "protect-main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "pull_request", "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false } },
+    { "type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [ { "context": "Verify MonaSupply" } ] } }
+  ]
+}
+JSON
+```
+
+Verify it from the API, not from the form you filled in:
+
+```bash
+gh api repos/{owner}/{repo}/rulesets --jq '.[] | {id, name, enforcement}'
+gh api repos/{owner}/{repo}/rulesets/<id> \
+  --jq '{enforcement, conditions, bypass_actors, current_user_can_bypass, rules: [.rules[].type]}'
+gh api repos/{owner}/{repo}/rules/branches/main --jq '.[].type'
+```
+
+Confirm `enforcement` is `active`, the conditions include `main`, and the bypass list is empty or
+known. The last command returns only
+[active rules](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch), so
+`pull_request` and `required_status_checks` must appear there. Then check your 4A pull request:
+
+```bash
+gh pr view <4a-pr-number> --json reviewDecision,mergeStateStatus
+```
+
+Expect `REVIEW_REQUIRED` and a blocked merge until **Verify MonaSupply** passes and someone else
+approves.
+
+**Fallback.** If you lack repository administration access, the settings page and ruleset details
+may be unavailable. Run the `rules/branches/main` command, then watch your instructor create and
+inspect the ruleset. If enforcement is not `active`, or you cannot see a setting, say it is not
+verified. Do not claim it is enforced.
+
+## 4D: Establish human control (10 minutes)
+
+### Analyze the options (3 minutes)
+
+Read issue **Receiving: most deliveries arrive in more than one shipment** (`gh issue list`
+finds it). The analyst now has only `read` and `search`, so it cannot open GitHub issues; the
+prompt carries what it needs. Select `requirements-analyst` and ask:
+
+```text
+Read docs/requirements/supplier-purchase-orders.md and docs/requirements/receiving-policy-options.md.
+The brief describes receiving in full, but warehouse staff report that most deliveries arrive in
+more than one shipment. Compare the three receiving policies without selecting one. For each,
+give the purchase order state transitions, whether the order stays open, ledger deltas, retry and
+over-receipt behavior, how an operator corrects a mistaken receipt, risks, and the tests that would
+demonstrate it. Separate what the brief requires from what the issue
+reports.
+```
+
+### Decide as the owner (2 minutes)
+
+You are the purchasing owner. In the same session, state the decision explicitly:
+
+```text
+As the purchasing owner, I approve the <full, partial, or close-short> receiving policy with these
+conditions: <conditions>. This is the approved decision for this session.
+```
+
+An agent analysis is not authorization. Only this message is.
+
+### Plan without executing (5 minutes)
+
+Select `api-builder` and ask for a plan on your surface:
+
+- **Copilot CLI:** switch to plan mode with **Shift+Tab** before you send the prompt.
+- **Copilot app:** choose the **Plan** session mode.
+- **Copilot on the web:** in the cloud agent session, ask for the plan as in
+  [Research, plan, and iterate](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate).
+  Do not ask it to implement or create a pull request.
+
+```text
+Propose a plan to implement receiving under the approved policy. Include the deferred
+submitted-state work from Exercise 2, the Inventory-owned migration and service changes and who
+owns them, and the focused tests for limits, retries, and corrections. Do not change files.
+```
+
+For the Inventory interface and its owner, use your Exercise 1 session or its summary. If neither
+is available, the plan must state the interface it assumes and mark it for the Inventory owner to
+confirm.
+
+Review the plan against the decision and module boundaries. Purchasing must not write Inventory's
+tables. `api-builder` still has `edit`, so plan mode and your prompt are what keep it from
+building. Do not accept the plan for execution. If your surface offers to start implementation,
+decline.
+
+The decision and plan stay in this session. If you need them elsewhere, ask Copilot to summarize the
+approved policy, its owner and conditions, and the plan, and paste that summary into the new
+session.
+
+## Reflection (3 minutes)
+
+Your instructor leads this discussion. There is nothing to write.
+
+1. Which of today's controls would still hold if an agent ignored its instructions?
+2. Where did you need human approval, and where would autonomous execution be appropriate?
+3. How do the agent profile, the workflow's safe outputs, and the ruleset cover each other's gaps?
+
+## Definition of done
+
+- [ ] `requirements-analyst` can use only `read` and `search`, the change is in a pull request,
+      and you can explain why its refusal alone was not proof of enforcement
+- [ ] You confirmed `purchasing-acceptance` is limited to one COMMENT review, and named the actions
+      that would need explicit authorization
+- [ ] `protect-main` is active on `main` with the required check, one approval, and a known bypass
+      list, or you stated what could not be verified
+- [ ] You approved a receiving policy as its owner, and a reviewed receiving plan that respects
+      module boundaries sits unexecuted in your session
+- [ ] No receiving code was written
 
 Next: [Exercise 5: Design your agent system](05-design-your-agent-system.md).

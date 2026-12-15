@@ -82,7 +82,7 @@
       "guide": "exercises/01-approaches-to-agent-coordination.md",
       "objectives": [
         "Evaluate a preconfigured agent team's responsibilities, tools, reporting contract, and gaps before delegating.",
-        "Investigate with one agent, then coordinate specialists through dependent stages, reconciling and validating their findings.",
+        "Map the team, then coordinate specialists through dependent stages, reconciling and validating their findings.",
         "Select a coordination approach based on task complexity, dependencies, execution cost, and outcome quality."
       ]
     },

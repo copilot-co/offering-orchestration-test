@@ -1,7 +1,8 @@
 # Exercise 2: Coordinating multiple agents
 
 The feature spans shared contracts, a new Purchasing API module, the Inventory ledger, and the web
-app. Contracts block the builders, while a dispute about partial shipments blocks receiving.
+app. Contracts block the builders, while a dispute about partial shipments blocks receiving. This
+exercise builds just enough of the Purchasing API to create a supplier and a draft purchase order.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -9,77 +10,49 @@ app. Contracts block the builders, while a dispute about partial shipments block
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (35 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 2A Coordinate work | Sequence contract-dependent tasks from your Exercise 1 implementation plan, one owner per shared file | A coordination plan |
-| 2B Hold the ownership boundary | Check implementation proposals against the boundary you validated in Exercise 1 | An agreed Inventory interface and documented owner |
-| 2C Integrate delivery | Build the core API and web flow, then verify it | Passing checks and a reviewed pull request |
+Approve a shared contract, deliver the supplier-to-draft path, and verify it without writing to
+Inventory. The full Purchasing brief is not the in-class build scope.
 
 ## Starting state
 
-- Exercise 1's validated implementation plan in `docs/coordination/multi-agent-finding.md` and the
-  coordination choice in `docs/coordination/decision-record.md` are committed.
+- Exercise 1's validated dependencies and implementation plan are committed in
+  `docs/coordination/handoff.md`. You chose a coordination approach in the Exercise 1 discussion.
 - MonaSupply v1.0.0 is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
 
-## 2A: Coordinate contracts and builders
+## Approve the contract (6 minutes)
 
 1. Start a feature branch.
-2. Use the approach from your Exercise 1 decision record for bounded work, assigning
+2. Use the approach you chose in the Exercise 1 discussion for bounded work, assigning
    `packages/contracts/` to one `contracts-steward`. Do not let multiple agents edit that file.
 3. Have the steward propose types for suppliers, purchase orders, lines, and statuses. Review the
    contract before accepting it.
-4. After the contract is accepted, assign Purchasing API work to `api-builder` and the Purchasing
-   view to `web-builder`. Keep receipt actions out of scope until the policy decision.
-5. Before reviewing the view, copy the third-party `web-design-guidelines` skill into
-   `.github/skills/web-design-guidelines/`, including its license:
 
-   ```bash
-   mkdir -p .github/skills/web-design-guidelines
-   cp -R "$TRAINING_DIR/shared/skills/web-design-guidelines/." .github/skills/web-design-guidelines/
-   ```
+## Build the API path (21 minutes)
 
-   Use it to review accessibility and responsive behavior. Treat it as review guidance, not a
-   replacement for component tests or the business acceptance criteria.
-
-Adapt this prompt to your Exercise 1 implementation plan:
+Only after you approve the contract, give `api-builder` this task using the Exercise 1 handoff:
 
 ```text
-/fleet Deliver AC1-3, AC5, and AC6 from docs/requirements/supplier-purchase-orders.md.
-First have contracts-steward own and propose packages/contracts/ types. Wait for human review of
-that contract. Then have api-builder implement the Purchasing-owned suppliers and draft purchase
-order API with service and HTTP tests. Have web-builder implement the Purchasing view against the
-accepted contract, with a component test. Do not add receiving yet. Inventory owns its tables and
-migrations; do not write inventory_adjustments from Purchasing. Name each task's files and handoff.
-Run npm run lint, npm run typecheck, npm test, and npm run build before reporting.
+@api-builder Use the accepted contract and docs/coordination/handoff.md. Implement only supplier
+creation and draft purchase order creation (parts of AC1 and AC2). Apply the brief's validation and
+integer-cents rules. Purchasing owns its migrations and tables (AC5). Do not write to Inventory or
+build list/detail, status transitions, receiving, or web actions. Report the changed files and routes
+for test handoff.
 ```
 
-## 2B: Hold the ownership boundary
+Once the API is ready, use `/fleet` for two focused tests in parallel: a service test for draft
+validation or totals, and an HTTP test that creates a supplier and then a draft. Assign a different
+file to each task; neither task edits production code.
 
-Exercise 1 established where a receipt's purchase order reference belongs and who owns that change.
-During implementation, an agent may still propose a shortcut, such as writing Inventory's table from
-Purchasing or reusing `order_id`. Check each proposal against your validated dependencies, the
-`module-boundaries` skill, and `apps/api/test/migrations.test.ts` before accepting it.
+## Verify and review (8 minutes)
 
-Record in `docs/coordination/findings-and-decision.md`:
-
-| Proposal | Owner | Boundary test evidence | Decision |
-|---|---|---|---|
-| Purchasing writes Inventory's table directly | | | |
-| Receipts store the purchase order id in `inventory_adjustments.order_id` | | | |
-| Purchasing adds a column in its own migration | | | |
-| Inventory owns the schema change and service interface | | | |
-
-Only the Inventory owner changes the inventory migration and stock service. If no owner is available
-in the exercise, keep receiving unimplemented and capture the proposed interface.
-
-## 2C: Integrate in dependency order
-
-Review the API and web changes together. Confirm totals remain integer cents, status transitions
-reject invalid actions, and the UI uses the API client and accepted shared types. Require a component
-test for the Purchasing view.
+Ask `@verifier` to run lint, typecheck, tests (including the migration-boundary tests), and build.
+Review the diff for accepted shared types, integer cents, and Purchasing's ownership boundary.
+Ensure the proposed Inventory service interface and its owner are in `handoff.md` for Exercise 4.
+Reject reusing `inventory_adjustments.order_id` or writing directly to Inventory. Open the PR for
+Exercise 3; do not wait on hosted checks to start that exercise.
 
 Use `/orchestrate` in the Copilot app if available. Otherwise start separate Copilot CLI sessions in
 separate worktrees in dependency order, and integrate their branches yourself. Do not parallelize
@@ -88,13 +61,27 @@ dependent contract work.
 The partial shipment disagreement remains open. Do not implement AC4 or add a receive button before
 a human records a policy.
 
+## Stretch: Purchasing view
+
+Outside the timed exercise, complete the additional API endpoints the view needs before asking
+`web-builder` to implement AC6 with a component test. Before reviewing it, copy the third-party
+`web-design-guidelines` skill into `.github/skills/web-design-guidelines/`, including its license:
+
+```bash
+mkdir -p .github/skills/web-design-guidelines
+cp -R "$TRAINING_DIR/shared/skills/web-design-guidelines/." .github/skills/web-design-guidelines/
+```
+
+Use it to review accessibility and responsive behavior. Treat it as review guidance, not a
+replacement for component tests or the business acceptance criteria. Confirm the view uses the API
+client and accepted shared types.
+
 ## You should now have
 
 - [ ] A contract-first plan with one owner for shared types
-- [ ] A recorded decision that respects Inventory ownership
-- [ ] Supplier and purchase order API work for AC1 to AC3
-- [ ] A Purchasing view for AC6 with a component test
-- [ ] The third-party web design skill copied with its license and used for review
+- [ ] A proposed Inventory interface with its owner in `handoff.md`, respecting Inventory ownership
+- [ ] Supplier creation and draft purchase order creation, with focused service and HTTP tests
 - [ ] A verifier report, reviewed pull request, and explicit hold on receiving
+- [ ] Optional: a Purchasing view for AC6 with a component test, reviewed with the web design skill
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md).

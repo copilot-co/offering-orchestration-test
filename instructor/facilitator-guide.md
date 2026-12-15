@@ -18,15 +18,16 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Segment | Minutes | Facilitation focus |
 |---|---:|---|
 | Welcome and setup check | 15 | Confirm app checks, selected track, agent profiles, and access |
-| Exercise 1 | 25 | Meet the team; one agent frames the problem, then coordinated specialists carry it to a recommendation or plan |
-| Exercise 2 | 55 | Plan from Exercise 1's recommendation or plan, sequence dependent work, check handoffs, and verify |
+| Exercise 1 | 20 | Validate one decisive finding and commit the handoff for Exercise 2 |
+| Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
 | Break | 10 | |
-| Exercise 3 | 35 | Observable automation output and least-privilege permissions |
-| Exercise 4 | 40 | Restrict tools, require review, and reserve policy decisions for people |
-| Exercise 5 | 40 | Design from outcome, refine agents, deliver, and verify independently |
-| Buffer | 10 | Absorb overruns. Exercise 1's 25 minutes is a target until confirmed by a test run |
+| Exercise 3 | 45 | Build, inspect, and observe a read-only review workflow; discuss alternatives |
+| Exercise 4 | 30 | Restrict tools, check branch protection, and make the human decision |
+| Exercise 5 | 20 | Design the system and independently verify one focused slice |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
-| **Total** | **240** | |
+| **Scheduled core** | **185** | Includes 150 minutes of exercises |
+| Flexible time | 55 | Within the four-hour booking; use for breaks, CI, or optional extensions |
+| **Total booking** | **240** | |
 
 ## Preflight
 
@@ -35,17 +36,17 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    and `node --test scripts/*.test.mjs`.
 3. Run the **Validate** workflow. It applies the scenario and runs the app checks for each track.
 4. Confirm Node 24, GitHub CLI, Copilot CLI, and GitHub Actions availability.
-5. For Exercise 3, decide whether to configure the `COPILOT_GITHUB_TOKEN` secret. Never put secrets
-   in training issue text or learner repositories.
+5. Before Exercise 3, confirm `gh aw version` works and whether the `COPILOT_GITHUB_TOKEN` repository
+   secret can be configured. Never put credentials in training issue text or commit them.
 6. Confirm the organization can create public training repositories and the provisioning token has
    the required organization permissions.
 7. Check access to optional features. Prepare the documented fallbacks; do not make previews a
    prerequisite.
 8. Use synthetic learner repositories. `instructor/` and `scenario/README.md` are excluded from
    provisioning.
-9. Time Exercise 1 end to end in the selected track with the account type learners will use. Note
-   whether `/usage` shows AI credits for that account, and move minutes between Exercise 1 and the
-   buffer to match the observed run.
+9. Rehearse the timed checkpoints with the selected track and account type. Use flexible time for
+   environment delays rather than adding work to the core exercises. For Engineering Reliability,
+   start the app and confirm API health before the Exercise 1 clock starts.
 
 ## Facilitation prompts
 
@@ -55,24 +56,24 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Ask who owns every shared file and whether work is truly independent.
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
+- Learners write only files that another agent, session, or exercise reads: the Exercise 1 handoff
+  file, decision records, and the Exercise 5 design. Lead the Exercise 1 reflection and Exercise 3
+  comparison as discussions. Use session history, `/tasks`, and `/usage` rather than written notes.
 - Use the exercise cut lines below if the group falls behind. Preserve the learning objective, not
   optional feature demonstrations.
 
 ## Cut lines
 
-- **Exercise 1:** Keep 1B, the reconciliation, and the reflection. In 1A, have the room review the
-  team together in two minutes. In 1C, Engineering Reliability already uses two specialists in stage 1;
-  Feature Delivery can drop `web-builder` from stage 1, since `api-builder` still surfaces the
-  ledger reference conflict. Validation and the stage 3 recommendation or plan are never cut.
-- **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce
-  implementation to the highest-value acceptance path, but require one focused test and a verifier
-  report.
-- **Exercise 3:** Require the workflow spec and permission review. If the secret is unavailable,
-  use the manual verifier fallback and do not spend class time on authentication troubleshooting.
-- **Exercise 4:** Require the tool-access audit and decision record. An administrator may verify
-  ruleset settings after class if learners lack repository administration.
-- **Exercise 5:** Complete the design and a focused vertical slice. Capture remaining work in the
-  issue with an owner and evidence.
+- **Exercise 1:** Review agent roles as a group. Follow up on one claim that could change the
+  recommendation or plan, then commit the handoff. Keep the final discussion to two minutes.
+- **Exercise 2:** Keep the failure-before-fix or contract-before-API checkpoint. Skip all stretch
+  work. Start verification before the end of the block; use flexible time for pending CI.
+- **Exercise 3:** Keep the workflow spec, compiled permission review, and observed output. Use the
+  manual verifier if credentials are unavailable or the run has not produced a comment in time.
+- **Exercise 4:** Keep the tool refusal and the human decision. Verify the ruleset settings together
+  if learners lack admin access. Feature Delivery stops at a receiving plan.
+- **Exercise 5:** Keep the design, one tested slice, and a separate verifier. Leave the branch or PR
+  ready for review if required checks or approval are still pending. Do not bypass them.
 
 ## Content carried forward
 
@@ -81,7 +82,7 @@ questions, checklists, manifest-driven scenario provisioning, issue form authori
 cap, deterministic repository names, and third-party skill licensing policy.
 
 Adapt the previous launch and incident patterns to MonaSupply and align every track to common
-learning objectives. Retain the single-agent versus multi-agent comparison, parallel and ordered
+learning objectives. Retain parallel and ordered
 coordination, workflow comparison, human checkpoints, and design template. Install agents,
 instructions, and skills through overlays instead of asking learners to create them.
 

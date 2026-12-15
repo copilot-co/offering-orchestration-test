@@ -25,20 +25,20 @@ not add features to MonaSupply upstream.
 
 | # | Exercise | You will produce |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, single-agent and multi-agent findings, a validated implementation plan, and a coordination decision |
-| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Accepted contracts, tested supplier and purchase order API, and Purchasing view |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Validated dependencies and an implementation plan in a handoff file, and a coordination approach for Exercise 2 |
+| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | An accepted contract and a tested API path to create a supplier and a draft purchase order |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that maps purchase order acceptance criteria to evidence |
-| 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and approved receiving behavior |
-| 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A low-stock reorder workflow and a refined agent system |
+| 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and an approved receiving plan |
+| 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A system design and one independently verified low-stock quantity rule |
 
 ```mermaid
 flowchart LR
   setup[Setup: business brief and issues] --> e1[1: compare approaches and plan the implementation]
-  e1 --> e2[2: contracts, API and web view]
+  e1 --> e2[2: contracts and API]
   e2 --> e3[3: automate acceptance evidence]
-  e2 --> e4[4: decide receipt policy and build receiving]
+  e2 --> e4[4: decide receipt policy and plan receiving]
   e3 --> e4
-  e4 --> e5[5: design and deliver low-stock reorder]
+  e4 --> e5[5: design and test a low-stock quantity rule]
 ```
 
 ## Files and agent roles

@@ -10,13 +10,9 @@ person.
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (30 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 4A Audit agent access | Remove tools that are not needed for a role | An access audit and an observed refusal |
-| 4B Protect integration | Require CI and human review before merge | An active `protect-main` ruleset or documented blocker |
-| 4C Decide receiving policy | Resolve the brief and warehouse issue conflict | A human-authored decision record and tested implementation plan |
+Restrict agent and merge permissions, then approve a receiving plan based on the purchasing owner's decision.
 
 ## Starting state
 
@@ -24,24 +20,21 @@ person.
 - The `requirements-analyst` profile has tools beyond read/search, though its core role is analysis.
 - Receiving is held until issue 05 is resolved.
 
-## 4A: Reduce agent access
+## Check both guardrails (15 minutes)
 
-Inspect `.github/agents/requirements-analyst.agent.md`. Remove `edit` and `execute` unless your
-documented role needs them. Update its instructions so it does not edit application code or make
-policy choices.
+Inspect `.github/agents/requirements-analyst.agent.md`. Remove `edit` and `execute` unless its
+role needs them. Update its instructions so it does not edit application code or make policy
+choices, and commit the profile. The diff records the old and new access.
 
 Ask the agent to change a line in a source file. Confirm it refuses because the required tool is
-unavailable. Record the requested action and observed result in
-`docs/coordination/agent-access-audit.md`. Do not bypass the restriction with another tool.
+unavailable. Do not bypass the restriction with another tool.
 
-## 4B: Protect integration
-
-Create a `protect-main` ruleset in repository settings or with `gh api`. Require the
+Create or inspect the `protect-main` ruleset in repository settings or with `gh api`. Verify the
 **Verify MonaSupply** check and one approving review. Confirm it targets `main` and prevents direct
-updates. If you lack admin access, submit the requested settings to the instructor and document the
-blocker rather than claiming the ruleset is active.
+updates. If you lack admin access, share the requested settings with the instructor rather than
+claiming the ruleset is active.
 
-## 4C: Record the policy before implementation
+## Decide and plan receiving (15 minutes)
 
 Read the brief and issue 05. Ask the requirements analyst to explain implications of the three
 options in `docs/requirements/receiving-policy-options.md`. The agent may identify edge cases, but
@@ -56,9 +49,9 @@ The purchasing owner records the chosen policy in `docs/decisions/receiving-poli
 - Tests that demonstrate the chosen policy.
 
 Only after the record is approved, ask `api-builder` for a plan in Copilot CLI plan mode. Review the
-plan against Inventory ownership and the decision before approving implementation. Include an
-Inventory-owned migration and service change if the selected policy needs a purchase order reference
-on ledger entries.
+plan against the decision and the Inventory interface in `docs/coordination/handoff.md`, then review
+and accept it without starting implementation. It should name the deferred submitted-state work
+from Exercise 2 and any Inventory-owned migration and service changes. Keep this plan in the session.
 
 ## You should now have
 

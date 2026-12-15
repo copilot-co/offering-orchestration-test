@@ -1,7 +1,7 @@
 # Exercise 5: Design your agent system
 
 Purchasing now needs a low-stock reorder path. Use what you learned to design the smallest agent
-system that can deliver it safely, then verify the result independently.
+system that can deliver it safely, then verify one piece of it independently.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -9,13 +9,10 @@ system that can deliver it safely, then verify the result independently.
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (20 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 5A Design from the outcome | Define acceptance, dependencies, and controls before choosing agents | A completed system design |
-| 5B Deliver the new work | Add a low-stock reorder path with the refined team | A reviewed pull request with focused tests |
-| 5C Verify independently | Confirm the behavior and boundaries | A verifier report and merge under protection |
+Design the agent system, refine it using earlier evidence, and verify one reorder rule without
+building the full operator flow.
 
 ## Starting state
 
@@ -23,7 +20,7 @@ system that can deliver it safely, then verify the result independently.
 - Issue **Reorder from low stock** is open.
 - Use `$TRAINING_DIR/shared/docs/AGENT-SYSTEM.md` as the design template.
 
-## 5A: Design from the issue
+## Design from the issue (7 minutes)
 
 Read the reorder issue and current Inventory and Purchasing behavior. Complete
 `docs/coordination/agent-system.md` before asking agents to work. Define:
@@ -36,23 +33,23 @@ Read the reorder issue and current Inventory and Purchasing behavior. Complete
 
 Do not choose agent count before you have mapped these constraints.
 
-## 5B: Implement and review
+## Build and verify one rule (13 minutes)
 
-Ask the refined agent system to plan and implement the issue. Keep one owner for shared contracts and
-one for any Inventory schema changes. Require tests for the quantity rule, low-stock boundary,
-existing order flow, and Purchasing view. Use the policy decision from Exercise 4 for receipts.
+Use what you learned in Exercise 4 to refine one relevant agent instruction or tool grant. Give
+the builder `docs/coordination/agent-system.md` and ask it to implement the quantity suggestion
+in the owning module, with a focused test on both sides of the low-stock threshold. Do not add UI,
+schema changes, or draft creation from the suggestion in this block. Those remain follow-up work;
+the draft API from Exercise 2 is the integration point.
 
-## 5C: Verify independently
-
-Have the read-only verifier run lint, typecheck, tests, and build. Compare the output with the issue
-and your design. Open a pull request and merge only after the required check and human review pass.
-Use Copilot Projects only if available; otherwise track the issue and pull request directly.
+Use the read-only verifier to run the focused test and inspect the diff against the design. Leave
+the branch or PR ready for review. Run full checks before merging and never merge without required
+checks and human approval.
 
 ## You should now have
 
 - [ ] A system design centered on a measurable outcome and explicit controls
-- [ ] A low-stock reorder feature with focused tests
-- [ ] Independent verification and a reviewed merge
-- [ ] Refined agents and a clear record of what you would reuse on your team
+- [ ] A tested low-stock quantity rule in the owning module
+- [ ] Independent verification and a branch or PR ready for review
+- [ ] One evidence-based agent refinement, ready to discuss what you would reuse on your team
 
 Next: review the completed system and identify one control to carry into your own team.

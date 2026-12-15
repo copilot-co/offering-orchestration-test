@@ -33,43 +33,30 @@ coverage. Run lint, typecheck, tests, and build.
 
 ## Exercise 1 reference
 
-Exercise 1 ends with a validated root cause, an accepted remediation recommendation, and no code
-changes. The fix belongs to Exercise 2.
+Exercise 1 ends with a validated root cause and an accepted remediation recommendation in
+`docs/coordination/handoff.md`, and no code changes. The remediator and Exercise 2 read that file;
+learners write nothing else. The fix belongs to Exercise 2.
 
 ### 1A meet your team
 
 | Agent | Expected observation |
 |---|---|
-| `incident-investigator` | Reads artifacts, history, and source. Its `edit` tool exceeds an evidence role; learners note it and fix it in Exercise 4. |
+| `incident-investigator` | Reads artifacts, history, and source. Its `edit` tool exceeds an evidence role; learners may spot it, and Exercise 4 fixes it. |
 | `ledger-auditor` | Needs a running API, which the learner starts. Overlaps with the investigator on reading README rules, which is acceptable because their evidence differs. |
-| `remediator` | Used in 1C stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
-| `verifier` | Read-only. Can validate cited commands for 1C. |
+| `remediator` | Used in 1B stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
+| `verifier` | Read-only. Can validate cited commands for 1B. |
 
 The coordinator (the learner) reconciles reports using `coordinate-investigation`. No agent owns
-production stock correction; issue 05 assigns it to the inventory owner. No refinement is required.
-Accept one if the learner ties it to a deficiency that would block the investigation.
+production stock correction; issue 05 assigns it to the inventory owner. Only the two evidence tasks are
+independent; root-cause validation waits for both reports, and the remediator waits for the validated
+cause. No refinement is required. Accept one if the learner ties it to a deficiency that would block
+the investigation.
 
-### 1B single-agent result
-
-The 1B prompt is scoped to the initial failure and the incident evidence, without git history or the
-running API. A good result quantifies the four SKUs (2, 6, 4, and 10 units), matches them to the
-positive cancellation rows in the ledger excerpt, and notes that orders 2041, 2047, 2063, and 2072
-show a cancel with no confirm in the log window. It should treat slow reads and the 409 retry as
-clues, not causes. Expected unanswered questions include:
-
-- Did those orders move stock on cancellation without ever deducting it?
-- What changed in the order lifecycle release, and when?
-- Does the current code reproduce the movement, and why do tests pass?
-- Is the excerpt complete, and are other orders affected?
-
-Some agents read source anyway and find `stockDirection`. Accept it, but ask what the agent did not
-reproduce or validate. Grade the quality of the questions and evidence status, not the conclusion.
-
-### 1C stages and approach
+### 1B stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
-| Evidence gathering | Rank hypotheses from evidence, release note, history, and source | `incident-investigator` | 1B questions |
+| Evidence gathering | Rank hypotheses from evidence, release note, history, and source | `incident-investigator` | Incident evidence |
 | Evidence gathering | Reproduce every transition path against the API | `ledger-auditor` | Running API |
 | Root-cause analysis | Reconcile, follow up, validate | Learner, `verifier` | Both reports |
 | Remediation recommendation | Smallest fix, regression tests, order, scope | `remediator` | Validated cause |
@@ -81,7 +68,8 @@ because there is no branch or long-lived context.
 
 ### Expected reconciliation
 
-Observed with the fixed repro on v1.0.0 plus the scenario:
+Learners review this in the `/fleet` output; they do not copy it into a file. Observed with the
+fixed repro on v1.0.0 plus the scenario:
 
 ```text
 pending-confirmed-fulfilled  stock 10 -> 7   rows: -3 confirmed
@@ -120,14 +108,15 @@ because coverage was removed, not because behavior is correct.
 
 Reject recommendations that add retry guards, debounce the UI, or post corrective adjustments.
 
-### Reflection
+### 1C discussion
 
-Strong reflections use the learner's own time and `/usage` figures and count which 1B questions 1C
-answered. Expect 1C to use more tokens; GitHub documents that `/fleet` can consume more AI credits.
-Good answers say one agent is enough to describe a failure and frame questions, and that specialists
-add value when the questions need different evidence (history and a running API) that can be
-gathered in parallel and checked against each other. For Exercise 2, expect either one agent or
-`/fleet` with an explicit order: only the two test files are independent.
+Lead this as a group discussion; learners write nothing. Ask them to point to their session
+history, `/tasks` view, `/usage` figures, and follow-ups. GitHub documents that `/fleet` can consume
+more AI credits. Good answers to the first question name the work that needed no specialist, such
+as summarizing the incident evidence and framing hypotheses. Specialists add value
+when the questions need different evidence (history and a running API) that can be gathered in
+parallel and checked against each other. For Exercise 2, expect `/fleet` or separate sessions with
+an explicit order: only the two test files are independent.
 
 ## Human decision
 
@@ -137,6 +126,9 @@ the four SKUs pending recount, or defer correction. For this class exercise, par
 the decision only.
 
 ## Exercise 5 report
+
+In class, verify only the cancelled-order check on supplied test data. Save the full report,
+cross-module wiring, and other status coverage for follow-up.
 
 Orders owns order state and lines; Inventory owns adjustment rows. A read-only reconciliation can
 be designed in either module if the ownership and read boundary are explicit. Cross-module reads

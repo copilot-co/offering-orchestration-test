@@ -13,5 +13,5 @@ use the fallback when unavailable.
 
 The GitHub Agentic Workflow extension is used in Exercise 3, not as optional preview content. It
 requires GitHub Actions access and a repository `COPILOT_GITHUB_TOKEN` secret. If the class cannot
-configure that secret, learners complete the same review with the read-only verifier and record the
-blocker rather than sharing credentials.
+configure that secret, learners tell the instructor and complete the same review with the read-only
+verifier rather than sharing credentials.

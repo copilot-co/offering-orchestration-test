@@ -1,8 +1,7 @@
 # Exercise 5: Design your agent system
 
 Operations needs a recurring report that catches stock movements inconsistent with order state.
-Design a system for that outcome, refine the supplied agents based on your evidence, and deliver the
-report under the review controls you set up.
+Design a system for that outcome and try it on one check the report needs.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -10,21 +9,19 @@ report under the review controls you set up.
 > repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (20 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 5A Design from the outcome | Define scope, ownership, controls, and escalation before agent count | A completed agent system design |
-| 5B Deliver the report | Implement the reconciliation issue with your refined system | A tested, reviewed report |
-| 5C Verify independently | Check state rules and evidence without relying on the builder | A verifier report and merged change |
+Design the agent system, refine it using earlier evidence, and independently verify one report
+check against test data.
 
 ## Starting state
 
-- Exercises 1 to 4 are complete, including a recorded inventory decision and branch protections.
+- The inventory decision is recorded. You verified branch protections or reviewed the settings with
+  the instructor.
 - Issue **Reconciliation report: flag order movements inconsistent with order status** is open.
 - Use `$TRAINING_DIR/shared/docs/AGENT-SYSTEM.md` as your design template.
 
-## 5A: Design before delegation
+## Design before delegation (7 minutes)
 
 Read the issue and the module ownership rules. Complete `docs/coordination/agent-system.md` from
 the template. Name:
@@ -37,30 +34,24 @@ the template. Name:
 Do not begin with a fixed agent count. Choose the simplest coordination plan that meets the
 requirements.
 
-## 5B: Build and verify
+## Build and verify one check (13 minutes)
 
-Implement a read-only report that compares order status and lines with order-linked inventory
-adjustments. It should identify an order and SKU, expected movement, observed movement, and an
-explanation. Cover pending, confirmed, fulfilled, and cancelled orders.
+Use what you learned in Exercise 4 to refine one relevant agent instruction or tool grant. Give
+the builder `docs/coordination/agent-system.md` and ask it to flag a cancelled order whose net
+stock movement is nonzero. Supply order and ledger data through a test. Return order, SKU,
+expected and observed movement, and the explanation. Do not add a database read, mutate stock, or
+build the full report in this block.
 
-If you need to read Inventory-owned tables, coordinate with the Inventory owner, declare the
-cross-module read, and test the module boundary. Do not edit production ledger data.
-
-Refine the agent profiles based on your access audit and the conflicts you resolved. Ask the
-coordinator to implement the issue, then use a different agent or person to review it.
-
-## 5C: Show the evidence
-
-Run the app's complete checks, inspect the generated report against known test data, and open a pull
-request. Confirm the ruleset blocks merge until **Verify MonaSupply** passes and a person approves.
-If Copilot Projects is available, you may use one to track the work; otherwise keep status in the
-issue.
+Use a different agent or person to run the focused test and inspect the diff against the design.
+Leave the branch or PR ready for review. Run full checks before merging and never merge without
+required checks and human approval. Cover the remaining statuses and report integration outside
+the timed exercise.
 
 ## You should now have
 
 - [ ] A completed design based on the outcome, boundaries, and controls
-- [ ] A tested report with explicit expected and observed movements
-- [ ] Independently reviewed evidence and a pull request merged under the ruleset
-- [ ] Refined agent profiles and a documented coordination decision
+- [ ] One tested report check with explicit expected and observed movements
+- [ ] Independent verification and a branch or PR ready for review
+- [ ] One evidence-based agent refinement and a coordination approach in the design
 
 Next: review the completed system and identify one control to carry into your own team.

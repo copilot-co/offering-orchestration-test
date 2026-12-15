@@ -155,8 +155,7 @@ safe-outputs:
   submit-pull-request-review:
     max: 1
     allowed-events: [COMMENT]
-  noop:
-    report-as-issue: false
+  report-issues: false
   report-failure-as-issue: false
   report-incomplete:
     create-issue: false
@@ -179,12 +178,19 @@ approval or merging.
 
 With organization billing, add `copilot-requests: write` under `permissions`. The compiled lock gives
 the `agent` job `contents: read` and `pull-requests: read`; only `safe_outputs` and `conclusion` get
-`pull-requests: write`; both run after the agent. Without the `noop`, `report-failure-as-issue`, and
-`report-incomplete.create-issue` settings, gh-aw can open tracking issues for no-op, failed, or
-incomplete runs, which breaks the single-output requirement. gh-aw v1.4 added the incomplete-run
-issue: without `create-issue: false`, the compiled config includes `create_report_incomplete_issue`
-and `safe_outputs` gains `issues: write`. The `conclusion` job keeps `issues: write` for platform
-status reporting. Common review
+`pull-requests: write`; both run after the agent. No job gets `issues: write` (verified with
+gh-aw v1.4.8). Each issue setting closes a different path, which breaks the single-output
+requirement if left open:
+
+- `report-issues: false` drops the `conclusion` job to `issues: read`. Without it, `conclusion` holds
+  `issues: write`, and gh-aw can open or comment on tracking issues for missing tools and threat
+  detection warnings even when the no-op and failure settings are off.
+- `report-failure-as-issue: false` keeps `issues: write` off the `activation` job.
+- `report-incomplete.create-issue: false` keeps `create_report_incomplete_issue` out of the config
+  and `issues: write` off `safe_outputs`. gh-aw v1.4 added this incomplete-run handler.
+
+`report-issues: false` also turns off no-op issue reports, so `noop.report-as-issue` is not needed.
+Learners whose lock still shows `issues: write` are missing one of the three. Common review
 catches: `add-comment` instead of a COMMENT review, `allowed-events` missing (APPROVE allowed), or
 `pull_request_target`.
 

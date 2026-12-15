@@ -33,9 +33,9 @@ coverage. Run lint, typecheck, tests, and build.
 
 ## Exercise 1 reference
 
-Exercise 1 ends with a validated root cause and an accepted remediation recommendation in
-`docs/coordination/handoff.md`, and no code changes. The remediator and Exercise 2 read that file;
-learners write nothing else. The fix belongs to Exercise 2.
+Exercise 1 ends with a validated root cause and an accepted remediation recommendation in the
+session, with no code changes or handoff file. Exercise 2 can reuse that session or a Copilot
+summary of the cause, evidence, and recommendation. The fix belongs to Exercise 2.
 
 ### 1A meet your team
 
@@ -63,12 +63,13 @@ the investigation.
 
 Only the two evidence tasks are independent. `/fleet` fits stage 1. Stages 2 and 3 are sequential,
 so running them inside the same `/fleet` without a checkpoint is a coordination error: the
-remediator would recommend from unvalidated claims. Separate sessions add overhead without benefit
-because there is no branch or long-lived context.
+remediator would recommend from unvalidated claims. On the web, learners coordinate separate
+sessions themselves. If the auditor cannot reach the local training API, the learner supplies
+observed probe output while the source investigation runs.
 
 ### Expected reconciliation
 
-Learners review this in the `/fleet` output; they do not copy it into a file. Observed with the
+Learners reconcile this in their session; they do not copy it into a file. Observed with the
 fixed repro on v1.0.0 plus the scenario:
 
 ```text
@@ -111,7 +112,7 @@ Reject recommendations that add retry guards, debounce the UI, or post correctiv
 ### 1C discussion
 
 Lead this as a group discussion; learners write nothing. Ask them to point to their session
-history, `/tasks` view, `/usage` figures, and follow-ups. GitHub documents that `/fleet` can consume
+history, task activity, and follow-ups. Usage figures are optional. GitHub documents that `/fleet` can consume
 more AI credits. Good answers to the first question name the work that needed no specialist, such
 as summarizing the incident evidence and framing hypotheses. Specialists add value
 when the questions need different evidence (history and a running API) that can be gathered in

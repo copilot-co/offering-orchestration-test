@@ -28,23 +28,19 @@ Give every delegated task:
 | Objective | One question the task must answer |
 | Inputs | The files, commands, or services the task may treat as authoritative |
 | Boundaries | Read-only unless stated; files and modules out of scope |
-| Output | The report format below |
+| Output | Findings and evidence in the session |
 | Stop | When to stop and report instead of expanding scope |
 
 ## 3. Report findings in one format
 
-Every agent returns:
-
-| Claim | Status | Evidence | Would be disproved by |
-|---|---|---|---|
-| One sentence | `observed`, `inferred`, or `unverified` | `path:line`, issue, or exact command and output | An observation that would show the claim is wrong |
-
-Then list **Open questions**, **Decisions that need a person**, and **Limitations** of the task
-(what it did not inspect or could not run). Never report a command as passing without its output.
+For each claim, say whether it is observed, inferred, or unverified. Give the supporting file
+line, issue, or exact command and output, plus what would disprove it. Flag open questions,
+human decisions, and anything you could not check. Never report a command as passing without its
+output. Keep findings in the session; no separate report is needed.
 
 ## 4. Reconcile
 
-1. Put all claims in one table. Mark agreements, contradictions, and claims with no evidence.
+1. Compare claims in the session. Identify agreements, contradictions, and claims with no evidence.
 2. For each contradiction, name the one observation that would distinguish the claims.
 3. Send a targeted follow-up to the agent best placed to make that observation. Ask one question.
 4. Accept a claim only when its evidence is observed and reproducible. Keep the rest as hypotheses.
@@ -53,5 +49,5 @@ Then list **Open questions**, **Decisions that need a person**, and **Limitation
 ## 5. Validate the consolidated result
 
 Before the result is used, someone who did not produce a claim re-checks the decisive evidence:
-open the cited lines, re-run the deciding command, and confirm the conclusion follows. Record who
-validated it and what was observed.
+open the cited lines, re-run the deciding command, and confirm the conclusion follows. Say who
+validated it and what they observed in the session.

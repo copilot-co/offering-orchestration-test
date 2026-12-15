@@ -17,7 +17,7 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
 | 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
-| 1B Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | Validated dependencies and an implementation plan in `docs/coordination/handoff.md` |
+| 1B Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | Validated dependencies and a scoped plan in the session |
 | 1C Reflection | 2 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
 
 ## Starting state
@@ -29,11 +29,21 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
   `verify-change`, and `module-boundaries` skills.
 - You evaluate and, only where needed, refine this system. You do not build agents or skills.
 
-Create the folder for the handoff file:
+## Choose a Copilot surface
 
-```bash
-mkdir -p docs/coordination
-```
+- **Copilot CLI or app:** Open the prepared checkout. Use [`/fleet`](https://docs.github.com/copilot/concepts/agents/copilot-cli/fleet)
+  for independent tasks in one session, or start separate sessions and reconcile their results yourself.
+  In the CLI, inspect delegation with `/tasks`; in the app, watch the session activity.
+- **[Copilot on the web](https://github.com/copilot):** Select your learner repository and the branch
+  with the scenario and agent profiles pushed to GitHub. Start [separate cloud agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task)
+  for the independent tasks and select the named custom agent in each. This route needs cloud agent
+  access and uses learner-managed coordination, not `/fleet`. Watch the session logs and bring the
+  results together in the session you kept for the exercise. If cloud agent is unavailable, use CLI
+  or the app with your prepared checkout.
+
+Keep your main session for both exercises. If you switch sessions or environments and cannot resume
+it, ask Copilot for a short summary of the relevant evidence, decisions, and next step and paste it
+into the destination session. No file is needed.
 
 ## 1A: Meet your team
 
@@ -85,38 +95,34 @@ Before delegating, decide who owns each task and what it waits for, using the in
 - **Dependency identification:** reconcile, follow up, and validate the dependency map.
 - **Implementation planning:** sequence work items with owners and check criteria coverage.
 
-Use the independence test in the `coordinate-investigation` skill. Which tasks can run at the same time, and which must wait? Then choose an approach:
-
-| Approach | Use it when |
-|---|---|
-| Parallel subagents in one session (`/fleet` naming custom agents) | Tasks use different evidence and are reconciled in one place |
-| Separate sessions (`copilot --agent=<name>` per task, or `/orchestrate` in the Copilot app) | Tasks need their own branch, long-lived context, or a different owner |
+Use the independence test in the `coordinate-investigation` skill. Run only the three read-only
+analyses together; dependency validation and implementation planning wait for the preceding results.
 
 ### Stage 1: Analyze the architecture
 
-For parallel subagents, adapt this prompt to your plan:
+Use this prompt with `/fleet`, or give each separate session the shared context and its own task:
 
 ```text
-/fleet Analyze how MonaSupply's architecture must change for supplier purchase orders, as described
+Analyze how MonaSupply's architecture must change for supplier purchase orders, as described
 in docs/requirements/supplier-purchase-orders.md and the purchasing issues. Use README.md for the
 architecture and module ownership, and the coordinate-investigation skill. No task edits files or
 chooses the receiving policy.
-Task 1, @contracts-steward: identify the packages/contracts/ types to add or change and every API and
+Task 1, contracts-steward: identify the packages/contracts/ types to add or change and every API and
 web consumer of each changed type.
-Task 2, @api-builder: identify the Purchasing module, its migrations, the moduleSchemas order in
+Task 2, api-builder: identify the Purchasing module, its migrations, the moduleSchemas order in
 apps/api/src/db.ts, and the Inventory schema and service changes needed for a receipt to record a
 purchase order reference.
-Task 3, @web-builder: identify new and existing views affected, navigation, API client changes, how
+Task 3, web-builder: identify new and existing views affected, navigation, API client changes, how
 existing views display inventory adjustments, and a component test approach using the existing setup.
-Return each report separately, then one reconciliation table of agreements, contradictions,
-unsupported claims, and work that no agent owns.
+Return the findings in the session with their evidence. Do not create a report file.
 ```
 
-While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Check whether the tasks ran at the same time and whether the main agent did any of the work itself.
+Watch who actually took each task, whether the tasks overlapped, and what the coordinator did.
+With separate sessions, ask Copilot to reconcile the results after you bring them together.
 
 ### Stage 2: Identify dependencies
 
-Review the reconciliation table in the `/fleet` output. Prioritize where a receipt's purchase
+Review where the agents agreed, disagreed, lacked evidence, or left work unowned. Prioritize where a receipt's purchase
 order reference belongs. Follow up on one claim that could change the plan. For example:
 
 ```text
@@ -133,16 +139,12 @@ grep -n "foreign_keys\|moduleSchemas: ModuleSchema" apps/api/src/db.ts
 grep -n "orderId" apps/web/src/Inventory.tsx apps/api/src/modules/inventory/contract.ts
 ```
 
-Write the validated dependencies in `docs/coordination/handoff.md`: what blocks the build, who
-owns each blocking decision, and the proposal you rejected with its evidence.
-
 ### Stage 3: Plan the implementation
 
-Use plan mode (<kbd>Shift</kbd>+<kbd>Tab</kbd>) to turn the validated dependencies into a short
-handoff for Exercise 2:
+Turn the validated dependencies into a plan in your main session:
 
 ```text
-Using the validated dependencies in docs/coordination/handoff.md, plan the work Exercise 2 builds:
+Using the validated dependencies from this investigation, plan the work Exercise 2 builds:
 the shared contract and the API path to create a supplier and a draft purchase order (parts of
 AC1 and AC2), respecting AC5, with focused tests from AC7. Do not change code. Give each task an
 owner, files, dependencies, and a completion check. Keep one owner per shared file. Defer the
@@ -150,14 +152,13 @@ other API actions, AC4 receiving, and AC6 web work. Name who owns the receiving 
 ```
 
 Check the plan against the brief: contract first, one owner per file, and no receiving or policy
-choice. Add the checked plan to `handoff.md` and commit it for Exercise 2. Run `/usage` to see
-what the session consumed.
+choice. Keep the validated dependencies, rejected proposal and its evidence, and the proposed
+Inventory interface and its owner in session context for the next exercises.
 
 ## 1C: Reflection
 
-Your instructor leads a short discussion of these questions. There is nothing to write. Use your
-session history, the `/tasks` view, and your `/usage` figures as evidence. If `/usage` does not show
-a figure for your account, say so rather than estimating it.
+Your instructor leads a short discussion. Use what you observed about delegation and reconciliation
+in the session. Usage tracking is optional; use `/usage` in CLI or session usage where available.
 
 1. Which parts of this task could a single agent have handled effectively?
 2. Where did coordinating multiple agents add value, and what overhead did it introduce?
@@ -170,8 +171,8 @@ Carry your answer to the third question into Exercise 2.
 
 - [ ] A checked view of each agent's responsibility, overlaps, and independent and dependent tasks
 - [ ] Reconciled findings, a targeted follow-up, and dependencies you validated yourself
-- [ ] A committed `docs/coordination/handoff.md` with the validated dependencies and an
-      plan for the supplier-to-draft API path, with out-of-scope work deferred
+- [ ] A checked plan for the supplier-to-draft API path, available in the session, with out-of-scope
+      work deferred
 - [ ] A coordination approach for Exercise 2, from the discussion
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

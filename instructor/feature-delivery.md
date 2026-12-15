@@ -12,9 +12,9 @@ appropriate `readsTables` declarations and migration tests.
 
 ## Exercise 1 reference
 
-Exercise 1 ends with validated dependencies and an implementation plan in
-`docs/coordination/handoff.md`, and no code changes. Exercises 2 and 4 use that file; learners write
-nothing else. Implementation belongs to Exercise 2.
+Exercise 1 ends with validated dependencies and a scoped plan in the session, with no code changes
+or handoff file. Exercise 2 uses the session or a Copilot summary. Exercise 4 can use the proposed
+Inventory interface and its owner from the same context. Implementation belongs to Exercise 2.
 
 ### 1A meet your team
 
@@ -39,14 +39,15 @@ the plan waits for validated dependencies. No refinement is required.
 | Dependency identification | Reconcile, follow up, validate | Learner, `verifier` | All three reports |
 | Implementation planning | Plan in plan mode, scope check against the brief | Learner | Validated dependencies |
 
-The three analysis tasks are independent only because they are read-only. `/fleet` fits stage 1.
+The three analysis tasks are independent only because they are read-only. `/fleet` fits stage 1
+in CLI or app; on the web, learners coordinate separate cloud sessions themselves.
 Stages 2 and 3 are sequential. The same work items become dependent in Exercise 2, where the
 contract gates the API and web.
 
 ### Expected reconciliation
 
-Learners review this in the `/fleet` output; they do not copy it into a file. The rejected proposals
-and their evidence belong in `handoff.md`, because Exercise 2 checks proposals against them.
+Learners reconcile this in the session. Keep rejected proposals and the decisive evidence in
+context so learners can check the Exercise 2 plan against them.
 
 | Claim | Evidence | Decision |
 |---|---|---|
@@ -81,13 +82,13 @@ rejects the reverse order.
 ### Validation
 
 The source checks in Exercise 1 establish the dependency. Exercise 2 runs the migration-boundary
-tests, which pass on v1.0.0. Check that the handoff does not pick a receiving policy or assign
+tests, which pass on v1.0.0. Check that the plan does not pick a receiving policy or assign
 Inventory's schema to Purchasing.
 
 ### 1C discussion
 
 Lead this as a group discussion; learners write nothing. Ask them to point to their session history,
-`/tasks` view, `/usage` figures, and follow-ups. Good answers to the first question name the work
+task activity, and follow-ups. Usage figures are optional. Good answers to the first question name the work
 that needed no specialist, such as restating the acceptance criteria and naming affected modules,
 and note what that view tends to miss: the web display of `orderId` and the migration order.
 Specialists add breadth across three code areas, and reconciliation catches the `order_id` shortcut.

@@ -13,7 +13,7 @@ The warehouse needs reliable stock counts before it can safely confirm orders. A
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
 | 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
-| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in `docs/coordination/handoff.md` |
+| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in the session |
 | 1C Reflection | 2 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
 
 ## Starting state
@@ -24,6 +24,22 @@ The warehouse needs reliable stock counts before it can safely confirm orders. A
   `.github/skills/` contains the shared `coordinate-investigation`, `verify-change`, and
   `module-boundaries` skills.
 - You evaluate and, only where needed, refine this system. You do not build agents or skills.
+
+## Choose a Copilot surface
+
+- **Copilot CLI or app:** Open the prepared checkout. Use [`/fleet`](https://docs.github.com/copilot/concepts/agents/copilot-cli/fleet)
+  for independent tasks in one session, or start separate sessions and reconcile their results yourself.
+  In the CLI, inspect delegation with `/tasks`; in the app, watch the session activity.
+- **[Copilot on the web](https://github.com/copilot):** Select your learner repository and the branch
+  with the scenario and agent profiles pushed to GitHub. Start [separate cloud agent sessions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task)
+  for the independent tasks and select the named custom agent in each. This route needs cloud agent
+  access and uses learner-managed coordination, not `/fleet`. Watch the session logs and bring the
+  results together in the session you kept for the exercise. If cloud agent is unavailable, use CLI
+  or the app with your prepared checkout.
+
+Keep your main session for both exercises. If you switch sessions or environments and cannot resume
+it, ask Copilot for a short summary of the relevant evidence, decisions, and next step and paste it
+into the destination session. No file is needed.
 
 ## Before the timed exercise
 
@@ -38,6 +54,10 @@ In a second terminal, confirm the API responds:
 ```bash
 curl -s http://127.0.0.1:3001/api/health
 ```
+
+Use only your training instance. If a cloud agent cannot reach your local API, run the transition
+probe in your terminal while the other investigation runs. Give the ledger auditor the exact
+command and output to compare with the rules. A cloud session's `localhost` is not your computer.
 
 ## 1A: Meet your team
 
@@ -84,37 +104,34 @@ Before delegating, decide who owns each task and what it waits for, using the in
 - **Root-cause analysis:** reconcile reports, follow up, and validate the cause.
 - **Remediation recommendation:** recommend the smallest fix and the tests that prove it.
 
-Use the independence test in the `coordinate-investigation` skill. Which tasks can run at the same time, and which must wait? Then choose an approach:
-
-| Approach | Use it when |
-|---|---|
-| Parallel subagents in one session (`/fleet` naming custom agents) | Tasks use different evidence and are reconciled in one place |
-| Separate sessions (`copilot --agent=<name>` per task, or `/orchestrate` in the Copilot app) | Tasks need their own branch, long-lived context, or a different owner |
+Use the independence test in the `coordinate-investigation` skill. Run only the two evidence
+tasks together; validation and the recommendation wait for the preceding results.
 
 ### Stage 1: Gather evidence
 
-For parallel subagents, adapt this prompt to your plan:
+Use this prompt with `/fleet`, or give each separate session the shared context and its own task:
 
 ```text
-/fleet Gather evidence on why MonaSupply shows more stock than the shelf for the four SKUs in
+Gather evidence on why MonaSupply shows more stock than the shelf for the four SKUs in
 docs/incidents/stock-drift/cycle-count-2026-12-11.csv. Use the coordinate-investigation skill. No
-task edits files, starts servers, or posts inventory adjustments.
-Task 1, @incident-investigator: from the incident issues, docs/incidents/stock-drift/,
+task edits files or starts servers. Only the probe may create test data, in the training API.
+Task 1, incident-investigator: from the incident issues, docs/incidents/stock-drift/,
 docs/releases/, git history, and source code, state which SKUs and quantities are affected and rank
 hypotheses with supporting and disconfirming evidence, including what the slow order reads and
 repeated cancels do and do not explain.
-Task 2, @ledger-auditor: run node scripts/incident/exercise-transitions.mjs against the API at
-http://127.0.0.1:3001 and compare every path with the order rules in README.md.
-Return each report separately, then one reconciliation table of agreements, contradictions, and
-unsupported claims. Do not settle a contradiction by majority; name the observation that would
-decide it.
+Task 2, ledger-auditor: compare each path from node scripts/incident/exercise-transitions.mjs
+with the order rules in README.md. Run it against the training API if reachable; otherwise use
+the command output I supply. Do not claim to have reproduced anything you did not run.
+Return the findings in the session with their evidence. Do not create a report file.
 ```
 
-While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Check whether the tasks ran at the same time and whether the main agent did any of the work itself.
+Watch who actually took each task, whether the tasks overlapped, and what the coordinator did.
+With separate sessions, ask Copilot to reconcile the results after you bring them together.
 
 ### Stage 2: Analyze the root cause
 
-Review the reconciliation table in the `/fleet` output. A second cancel that returned 409 tells you
+Review where the agents agreed, disagreed, or lacked evidence. For a contradiction, ask what
+observation would settle it. A second cancel that returned 409 tells you
 about the retry, not whether the first cancel moved stock correctly. Follow up on one claim that
 could change the recommendation. For example:
 
@@ -131,26 +148,26 @@ git log --oneline -- apps/api/src/modules/orders/service.ts
 
 Open the file and line the team cited. Compare each cycle-count difference with the ledger excerpt.
 
-Create `docs/coordination/` if needed. Write the validated cause, the decisive evidence, and which
-explanations it rules out in `docs/coordination/handoff.md`. The remediator and Exercise 2 read it.
-
 ### Stage 3: Recommend the remediation
 
 This stage depends on the validated cause. Hand it to the remediator for a recommendation only:
 
 ```text
-@remediator Using the validated cause in docs/coordination/handoff.md, recommend a
-remediation. Do not edit files. Use the coordinate-investigation skill. Return: the smallest code
+Using the validated cause and evidence from this investigation, recommend a
+remediation. Do not edit files. Return: the smallest code
 change and the file and lines it touches; the regression tests that should fail before the fix and
 pass after, with their files; which transitions the fix must preserve; the order the work must happen
 in; and what is out of scope, including any correction of production stock.
 ```
 
-Check the recommendation against the README rules and the evidence. Reject anything aimed at latency or retries, and anything that changes inventory data. Ask a follow-up if the recommendation is missing a test or a preserved transition. Add the accepted recommendation to `handoff.md`, with any decisions that belong to a person. Commit `docs/coordination/handoff.md`; Exercise 2 starts from it. Run `/usage` to see what the session consumed.
+Check the remediator's recommendation against the README rules and the evidence. Reject anything
+aimed at latency or retries, and anything that changes production inventory data. Follow up if a test
+or preserved transition is missing. Confirm the recommendation in the session for Exercise 2.
 
 ## 1C: Reflection
 
-Your instructor leads a short discussion of these questions. Use your session history, the `/tasks` view, and your `/usage` figures as evidence. If `/usage` does not show a figure for your account, say so rather than estimating it.
+Your instructor leads a short discussion. Use what you observed about delegation and reconciliation
+in the session. Usage tracking is optional; use `/usage` in CLI or session usage where available.
 
 1. Which parts of this task could a single agent have handled effectively?
 2. Where did coordinating multiple agents add value, and what overhead did it introduce?
@@ -163,8 +180,7 @@ Carry your answer to the third question into Exercise 2.
 
 - [ ] A checked view of each agent's responsibility, overlaps, and independent and dependent tasks
 - [ ] Reconciled findings, a targeted follow-up, and a root cause you validated yourself
-- [ ] A committed `docs/coordination/handoff.md` with the validated cause and accepted remediation
-      recommendation, including tests, order, and scope
+- [ ] An accepted recommendation with tests, order, and scope, available in the session
 - [ ] A coordination approach for Exercise 2, from the discussion
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

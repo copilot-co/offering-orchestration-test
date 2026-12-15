@@ -27,7 +27,7 @@ not add features to MonaSupply upstream.
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Validated dependencies, a scoped implementation plan, and a coordination approach for Exercise 2 |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | An accepted contract and a tested API path to create a supplier and a draft purchase order |
-| 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request review workflow that maps acceptance criteria to evidence, and a project that tracks purchasing work automatically |
+| 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request review workflow that maps acceptance criteria to evidence, and a Copilot automation that prepares a weekly purchasing status |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | A least-privilege agent, a reviewed workflow boundary, a verified ruleset, and an owner-approved receiving plan |
 | 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A design in Copilot and an independently verified low-stock quantity rule ready for human review |
 

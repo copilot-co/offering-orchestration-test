@@ -141,7 +141,8 @@ Start with [Exercise 1](tracks/${request.track}/${firstGuide}). All five guides 
 scenario files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
 
 Exercise 3 requires your own GitHub authentication and secrets;
-the provisioning workflow does not install a Copilot token.
+the provisioning workflow does not install a Copilot token. Complete the
+[Exercise 3 preflight](shared/docs/automation-preflight.md) before that session.
 `;
   fs.writeFileSync(path.join(training, "README.md"), start);
   fs.writeFileSync(path.join(training, "shared", "exercises", "00-setup.md"),

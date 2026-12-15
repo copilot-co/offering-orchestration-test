@@ -11,14 +11,14 @@
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
     { "id": "node", "version": "24" },
-    { "id": "gh", "for": "issues, branches, pull requests, rulesets, projects" },
+    { "id": "gh", "for": "issues, branches, pull requests, rulesets, and agentic workflows" },
     { "id": "copilot-cli", "for": "later exercises and an option for Exercises 1 and 2" },
-    { "id": "copilot-app", "for": "an option for Exercises 1, 2, and 5, and optional Projects" },
+    { "id": "copilot-app", "for": "an option for every exercise, local automations in Exercise 3B, and optional Copilot Projects" },
     { "id": "gh-aw", "for": "Exercise 3A agentic workflow, installed during preflight" }
   ],
   "requiredFeatures": ["rulesets"],
   "secrets": [
-    { "name": "COPILOT_GITHUB_TOKEN", "setBy": "Learner during Exercise 3 preflight with gh aw secrets set, unless the workflow uses organization-billed copilot-requests: write", "exercise": 3 }
+    { "name": "COPILOT_GITHUB_TOKEN", "setBy": "Learner during the Exercise 3 preflight (shared/docs/automation-preflight.md) with gh aw secrets set, unless the workflow uses organization-billed copilot-requests: write", "exercise": 3 }
   ],
   "optionalFeatures": [
     {
@@ -34,15 +34,15 @@
       "fallback": "Use /fleet for the parallel step with single-agent prompts for the ordered steps, or separate sessions with handoff briefs."
     },
     {
-      "id": "github-projects",
+      "id": "copilot-automations",
       "exercise": 3,
-      "availability": "Permission to create and link a GitHub project for the learner repository's owner, with the gh project scope.",
-      "fallback": "Watch the instructor demonstrate the same project automations and predict each result."
+      "availability": "Local automations in the Copilot app. Cloud automations need a private or internal repository, a paid Copilot plan, write access, and Copilot cloud agent and automations allowed for the repository; they are not available in public repositories.",
+      "fallback": "Run the same prompt once in an ordinary Copilot session, evaluate it as a manual run, and watch the instructor demonstrate a shared cloud automation."
     },
     {
       "id": "dynamic-workflows",
       "exercise": 3,
-      "availability": "Public preview in Copilot CLI with experimental features on and in the Copilot app. Not in Copilot on the web or on legacy request-based annual plans.",
+      "availability": "Public preview in the Copilot app, Copilot CLI with experimental features on, and the Copilot SDK. Not in Copilot on the web or on legacy request-based annual plans.",
       "fallback": "Skip the optional challenge. No exercise depends on it."
     },
     {
@@ -109,9 +109,9 @@
       "title": "Automating workflows",
       "guide": "exercises/03-automating-workflows.md",
       "objectives": [
-        "Turn a repeatable engineering review into an agentic workflow limited to one review comment.",
-        "Configure deterministic project automation and observe it run.",
-        "Decide when agent-powered or deterministic automation is appropriate."
+        "Define, compile, review, and run an agentic workflow, checking its trigger, permissions, safe outputs, and execution environment, and evaluate its output against the business outcome.",
+        "Turn a daily reliability watch into a Copilot automation, then evaluate its output, execution environment, ownership, and permissions.",
+        "Compare agentic workflows, Copilot automations, and dynamic workflows by trigger, execution, permissions, ownership, validation, and human approval."
       ]
     },
     {

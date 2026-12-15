@@ -17,6 +17,14 @@ service. Purchasing must not write Inventory's tables directly.
 5. Decide the receipt policy before implementing receiving.
 6. Design low-stock reorder suggestions only after the core flow is verified.
 
+## Exercise 1 conflict
+
+The architectural analysis in 1C should surface a tempting shortcut: storing a purchase order id in
+`inventory_adjustments.order_id`. That column references `orders(id)` with foreign keys on, and the
+Inventory view links it to an order. Learners should reject the shortcut with that evidence and
+assign the reference column to the Inventory owner. Exercise 2 holds that boundary during
+implementation.
+
 ## Human decision
 
 The requirements brief says full receipt; warehouse issue 05 reports partial deliveries. Do not

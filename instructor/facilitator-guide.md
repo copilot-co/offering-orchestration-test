@@ -18,12 +18,13 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Segment | Minutes | Facilitation focus |
 |---|---:|---|
 | Welcome and setup check | 15 | Confirm app checks, selected track, agent profiles, and access |
-| Exercise 1 | 35 | Requirement-first dependency mapping; compare generalist and specialist evidence |
-| Exercise 2 | 55 | Parallel boundaries, conflicting findings, dependency sequencing, and verification |
+| Exercise 1 | 25 | Meet the team; one agent frames the problem, then coordinated specialists carry it to a recommendation or plan |
+| Exercise 2 | 55 | Plan from Exercise 1's recommendation or plan, sequence dependent work, check handoffs, and verify |
 | Break | 10 | |
 | Exercise 3 | 35 | Observable automation output and least-privilege permissions |
 | Exercise 4 | 40 | Restrict tools, require review, and reserve policy decisions for people |
 | Exercise 5 | 40 | Design from outcome, refine agents, deliver, and verify independently |
+| Buffer | 10 | Absorb overruns. Exercise 1's 25 minutes is a target until confirmed by a test run |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
 | **Total** | **240** | |
 
@@ -42,6 +43,9 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    prerequisite.
 8. Use synthetic learner repositories. `instructor/` and `scenario/README.md` are excluded from
    provisioning.
+9. Time Exercise 1 end to end in the selected track with the account type learners will use. Note
+   whether `/usage` shows AI credits for that account, and move minutes between Exercise 1 and the
+   buffer to match the observed run.
 
 ## Facilitation prompts
 
@@ -56,9 +60,13 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 
 ## Cut lines
 
-- **Exercise 1:** Compare one generalist with one specialist plus the verifier if time is short.
-- **Exercise 2:** Keep the dependency map and conflict resolution. Reduce implementation to the
-  highest-value acceptance path, but require one focused test and a verifier report.
+- **Exercise 1:** Keep 1B, the reconciliation, and the reflection. In 1A, have the room review the
+  team together in two minutes. In 1C, Engineering Reliability already uses two specialists in stage 1;
+  Feature Delivery can drop `web-builder` from stage 1, since `api-builder` still surfaces the
+  ledger reference conflict. Validation and the stage 3 recommendation or plan are never cut.
+- **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce
+  implementation to the highest-value acceptance path, but require one focused test and a verifier
+  report.
 - **Exercise 3:** Require the workflow spec and permission review. If the secret is unavailable,
   use the manual verifier fallback and do not spend class time on authentication troubleshooting.
 - **Exercise 4:** Require the tool-access audit and decision record. An administrator may verify

@@ -6,6 +6,9 @@ tools: ["read", "search", "edit", "execute"]
 
 Fix only the confirmed order lifecycle defect.
 
+- When asked for a remediation recommendation, do not edit or run tests. Report the proposed change,
+  regression tests, preserved transitions, order of work, and scope with the
+  `coordinate-investigation` skill's format.
 - Reproduce the behavior first and add a focused regression test that fails for the defect.
 - Preserve the rule that pending cancellation does not move stock, while confirmed cancellation
   restores it once.

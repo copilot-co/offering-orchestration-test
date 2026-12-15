@@ -1,8 +1,8 @@
 # Exercise 2: Coordinating multiple agents
 
-The request log makes retries and slow reads look suspicious. The ledger auditor's local reproduction
-can confirm whether those clues explain the stock movement. Coordinate the investigation first, then
-make the smallest tested correction.
+Exercise 1 produced a validated root cause and a remediation recommendation. Now coordinate the
+remediation. Two regression tests can be written independently, but the fix must wait until both
+fail for the right reason, and verification must wait for the fix.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -14,73 +14,89 @@ make the smallest tested correction.
 
 | Part | You will | Evidence |
 |---|---|---|
-| 2A Delegate independent investigation | Have the investigator and auditor work in parallel | Two findings with separate evidence |
-| 2B Resolve conflicting findings | Test which claim explains the discrepancy | A decision record that cites reproducible evidence |
-| 2C Fix and verify | Sequence the code change after the investigation | A regression test, minimal fix, and green app checks |
+| 2A Plan from the recommendation | Turn the accepted recommendation into ordered tasks with one owner per file | A remediation plan |
+| 2B Coordinate tests and fix | Run independent test work in parallel, then the dependent fix | Two regression tests that fail first, then a minimal fix |
+| 2C Verify and review | Check the result independently of the agents that built it | Passing app checks and a reviewed branch or pull request |
 
 ## Starting state
 
-- Exercise 1's dependency map and coordination decision are committed.
+- Exercise 1's `docs/coordination/multi-agent-finding.md` names a validated root cause and an
+  accepted remediation recommendation. `docs/coordination/decision-record.md` names your
+  coordination approach. Both are committed.
 - MonaSupply runs locally. The planted release has no test for pending cancellation.
-- The incident issues, request log, cycle count, and ledger excerpt are available.
 
-## 2A: Delegate bounded work
+## 2A: Plan from the recommendation
 
-1. Start a branch for the investigation and fix.
-2. Use `/fleet` or the multi-agent feature available in your Copilot CLI to run both tasks in
-   parallel. Adapt the coordination decision you recorded in Exercise 1.
+1. Start a branch for the fix.
+2. In Copilot CLI, press <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to plan mode and ask:
 
    ```text
-   /fleet Investigate why system stock is higher than the shelf. Do not edit application code yet.
-   Task 1, incident-investigator: inspect the cycle count, request log, ledger excerpt, release note,
-   and git history. Return ranked hypotheses with supporting and disconfirming evidence.
-   Task 2, ledger-auditor: run scripts/incident/exercise-transitions.js against the running API.
-   Report stock and order-linked ledger rows for each path, then compare them with README rules.
-   Keep the outputs separate. Do not have both tasks edit the same file.
+   Using the validated cause and accepted remediation recommendation in
+   docs/coordination/multi-agent-finding.md, plan the remediation for AC2 of the inventory accuracy
+   issue. Do not change code yet. List each task, the one file it changes, its owner, what it
+   depends on, and its evidence of completion. Include a service-level
+   regression test in apps/api/test/orders.test.ts, an HTTP-level regression test in
+   apps/api/test/integration.test.ts, the fix in apps/api/src/modules/orders/service.ts, and
+   independent verification.
    ```
 
-3. Read both outputs and mark which claims are facts, inferences, or unsupported.
+3. Review the plan against the recommendation and record it in `docs/coordination/remediation-plan.md`:
 
-## 2B: Resolve the conflict
+   | Task | Owner | File | Depends on | Can run in parallel with | Evidence of completion |
+   |---|---|---|---|---|---|
+   | | | | | | |
 
-The investigator may point to slow `GET /api/orders` calls and double-click cancellation requests.
-The auditor may report a positive ledger movement from pending cancellation.
+Check that no two tasks change the same file, that the fix depends on both tests, and that
+verification comes last. Remove any task aimed at latency or retries; Exercise 1 ruled those out.
+Adapt the coordination approach you chose in Exercise 1 if the plan shows a better fit.
 
-Ask the agents to identify a test that would distinguish those explanations. Run it or inspect the
-auditor's captured output yourself. Record your decision in
-`docs/coordination/findings-and-decision.md`:
+## 2B: Coordinate tests and fix
 
-| Claim | Evidence | Reproduction | Decision |
-|---|---|---|---|
-| Slow order reads caused the extra stock | | | |
-| A repeated cancel caused the extra stock | | | |
-| Pending cancellation moved stock | | | |
-
-The second cancel returning 409 is evidence about the retry, not proof that the first cancel was
-correct. The status-transition reproduction and ledger delta must agree with the documented business
-rule before you accept the root cause.
-
-## 2C: Remediate after the evidence
-
-Ask `remediator` to work only after you have selected a supported cause:
+Adapt this prompt to your plan:
 
 ```text
-Using the finding in docs/coordination/findings-and-decision.md, fix only the confirmed order stock
-movement defect. First add a focused regression test that fails on the current release. Preserve
-pending -> cancelled with no movement and confirmed -> cancelled with one restoration. Do not change
-production inventory or other modules. Run lint, typecheck, tests, and build. Report exact results.
+/fleet Implement docs/coordination/remediation-plan.md in dependency order.
+Step 1, in parallel: one @remediator task adds a focused service test in
+apps/api/test/orders.test.ts proving pending -> cancelled moves no stock and writes no adjustment.
+A second @remediator task adds the HTTP-level test in apps/api/test/integration.test.ts. Each task
+edits only its own file, runs its test, and reports the failing output on the current release.
+Step 2, only after both tests fail for that reason: @remediator changes only
+apps/api/src/modules/orders/service.ts so stock movement depends on the prior and destination
+statuses. Preserve pending -> cancelled with no movement and confirmed -> cancelled with one
+restoration.
+Step 3: @verifier runs lint, typecheck, tests, and build and reports exact results.
+Do not change production inventory or other modules.
 ```
 
-Review the diff. Confirm the test fails before the code fix, the fix uses the prior and destination
-statuses, and the final full verification passes. If you use `/orchestrate`, keep the same boundaries:
-the evidence review precedes the remediation session. Otherwise use separate worktrees in that order.
+Use `/tasks` to confirm that step 1 ran in parallel and that step 2 waited. Before accepting the
+handoff to step 2, read both failure messages. Each test must fail because pending cancellation moved
+stock, not because of a setup or import error. If either fails for another reason, send it back.
+
+## 2C: Verify and review
+
+Review the diff. Confirm:
+
+- Each changed file has one owner from your plan.
+- The fix uses both the prior and destination statuses.
+- Both regression tests now pass, and the verifier's report shows lint, typecheck, tests, and build
+  results with their output.
+
+Re-run the repro against your running API. The pending-cancelled path should now leave stock
+unchanged with no order-linked adjustment:
+
+```bash
+node scripts/incident/exercise-transitions.mjs
+```
+
+If you use `/orchestrate` or separate worktrees instead of `/fleet`, keep the same order: tests
+before the fix, verification last. Open a pull request or keep a reviewed branch for Exercise 3.
 
 ## You should now have
 
-- [ ] Independent investigator and auditor findings
-- [ ] A conflict-resolution record tied to a local reproduction
-- [ ] A focused regression test restored or added
+- [ ] A remediation plan with one owner per file and an explicit dependency order
+- [ ] Two focused regression tests that failed on the release for the expected reason
 - [ ] The minimal order transition fix and a passing verification report
-- [ ] A reviewed branch or pull request with one owner for every changed file
+- [ ] A reproduction showing pending cancellation no longer moves stock
+- [ ] A reviewed branch or pull request
 
 Next: [Exercise 3: Automating workflows](03-automating-workflows.md).

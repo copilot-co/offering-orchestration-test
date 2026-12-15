@@ -13,8 +13,8 @@ service. Purchasing must not write Inventory's tables directly.
 1. Agree on the domain model and shared contract.
 2. Build supplier and purchase order persistence, validation, and status transitions.
 3. Coordinate an Inventory-owned reference for purchase order ledger entries.
-4. Build the web view against the accepted API.
-5. Decide the receipt policy before implementing receiving.
+4. Build the web view against the accepted API (an optional stretch in Exercise 2).
+5. Decide the receipt policy and plan receiving. Exercise 4 stops at an approved plan.
 6. Design low-stock reorder suggestions only after the core flow is verified.
 
 ## Exercise 1 conflict
@@ -29,8 +29,8 @@ implementation.
 
 The requirements brief says full receipt; warehouse issue 05 reports partial deliveries. Do not
 grade a particular policy as the only correct choice. Grade whether the learner records an
-authorized decision, models its state transitions and ledger effects, and adds tests for limits,
-retries, and corrections.
+authorized decision, models its state transitions and ledger effects, and names the tests that
+would prove limits, retries, and corrections.
 
 ## Component testing
 

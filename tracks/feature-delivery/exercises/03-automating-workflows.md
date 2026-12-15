@@ -18,7 +18,7 @@ acceptance criterion. Automate the mapping, not the business decision.
 
 ## Starting state
 
-- Exercise 2's API and web work is ready for review.
+- Exercise 2's API work is ready for review.
 - Install `gh-aw` with `gh extension install github/gh-aw`; check `gh aw version`.
 - The agentic workflow requires a repository `COPILOT_GITHUB_TOKEN` secret.
 

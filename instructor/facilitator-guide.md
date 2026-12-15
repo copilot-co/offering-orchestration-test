@@ -70,7 +70,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
   are never cut.
 - **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce
   implementation to the highest-value acceptance path, but require one focused test and a verifier
-  report.
+  report. In Feature Delivery, skip the Purchasing view stretch.
 - **Exercise 3:** Require the workflow spec and permission review. If the secret is unavailable,
   use the manual verifier fallback and do not spend class time on authentication troubleshooting.
 - **Exercise 4:** Require the tool removal with an observed refusal, and the decision record. An

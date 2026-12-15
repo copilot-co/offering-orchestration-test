@@ -152,11 +152,12 @@ This stage depends on the validated dependencies. Press <kbd>Shift</kbd>+<kbd>Ta
 plan mode and ask:
 
 ```text
-Using the validated dependencies in docs/coordination/handoff.md, plan the implementation of AC1 to
-AC7. Do not change code. For each work item give the owner, the files it changes, what it depends
-on, which items can run in parallel, and its evidence of completion. Keep
-one owner per shared file. Hold any work that depends on an open human decision and name that
-decision and its owner.
+Using the validated dependencies in docs/coordination/handoff.md, plan the work Exercise 2 builds:
+the shared contract and the Purchasing API for AC1 to AC3 and AC5, with their AC7 tests. Do not
+change code. For each work item give the owner, the files it changes, what it depends on, which
+items can run in parallel, and its evidence of completion. Keep one owner per shared file. List AC4
+as held, with the human decision it waits for and its owner, and AC6 as an optional stretch. Do not
+plan their details.
 ```
 
 Review the plan, then add it to `handoff.md` so the analyst and Exercise 2 can read it:
@@ -169,9 +170,9 @@ Ask `@requirements-analyst` to check the plan against the brief:
 
 ```text
 @requirements-analyst Check the implementation plan in docs/coordination/handoff.md against AC1 to
-AC7 and the purchasing issues. Report any criterion with no work item, any work item that depends on
-an undecided policy, and any item that makes a policy choice. Use the coordinate-investigation
-skill. Do not edit files.
+AC7 and the purchasing issues. Report any criterion with no work item or hold, any work item that
+depends on an undecided policy, and any item that makes a policy choice. Use the
+coordinate-investigation skill. Do not edit files.
 ```
 
 Resolve the gaps it reports and update the plan in `handoff.md`. Commit
@@ -196,7 +197,8 @@ Carry your answer to the third question into Exercise 2.
 - [ ] A checked view of each agent's responsibility, overlaps, and independent and dependent tasks
 - [ ] Reconciled findings, a targeted follow-up, and dependencies you validated yourself
 - [ ] A committed `docs/coordination/handoff.md` with the validated dependencies and an
-      implementation plan checked against every acceptance criterion
+      implementation plan for the contract and API, with every other criterion held or marked as a
+      stretch
 - [ ] A coordination approach for Exercise 2, from the discussion
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

@@ -40,7 +40,8 @@ Do not choose agent count before you have mapped these constraints.
 
 Ask the refined agent system to plan and implement the issue. Keep one owner for shared contracts and
 one for any Inventory schema changes. Require tests for the quantity rule, low-stock boundary,
-existing order flow, and Purchasing view. Use the policy decision from Exercise 4 for receipts.
+existing order flow, and the Purchasing view if you built it in Exercise 2. Use the policy decision
+from Exercise 4 for receipts. Receiving itself stays unbuilt.
 
 ## 5C: Verify independently
 

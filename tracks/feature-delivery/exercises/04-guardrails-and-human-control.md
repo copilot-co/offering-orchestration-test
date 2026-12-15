@@ -16,7 +16,7 @@ person.
 |---|---|---|
 | 4A Audit agent access | Remove tools that are not needed for a role | A committed profile change and an observed refusal |
 | 4B Protect integration | Require CI and human review before merge | An active `protect-main` ruleset, or proposed settings shared with the instructor |
-| 4C Decide receiving policy | Resolve the brief and warehouse issue conflict | A human-authored decision record and tested implementation plan |
+| 4C Decide receiving policy | Resolve the brief and warehouse issue conflict | A human-authored decision record and an approved implementation plan |
 
 ## Starting state
 
@@ -55,8 +55,8 @@ The purchasing owner records the chosen policy in `docs/decisions/receiving-poli
 - Tests that demonstrate the chosen policy.
 
 Only after the record is approved, ask `api-builder` for a plan in Copilot CLI plan mode. Review the
-plan against the decision and the Inventory interface in `docs/coordination/handoff.md` before
-approving implementation. Include an
+plan against the decision and the Inventory interface in `docs/coordination/handoff.md`, then approve
+it. Stop at the approved plan; building receiving is not part of this exercise. Include an
 Inventory-owned migration and service change if the selected policy needs a purchase order reference
 on ledger entries.
 

@@ -61,6 +61,9 @@ Blocking decisions and owners: contract acceptance (reviewer), Inventory schema 
 
 ### Expected implementation plan
 
+Learners plan the contract and API rows in detail, list AC4 as held, and mark AC6 as a stretch. The
+full table is the reference for what Exercises 2, 4, and 5 build on.
+
 | Acceptance criterion | Work item | Owner | Files | Depends on |
 |---|---|---|---|---|
 | AC1 to AC3, AC5 | Shared supplier and purchase order types | `contracts-steward` | `packages/contracts/src/index.ts` | Approved criteria |
@@ -77,8 +80,8 @@ rejects the reverse order.
 ### Validation
 
 The validation commands in the guide print the lines above, and `migrations.test.ts` passes (8
-tests) on v1.0.0. The `requirements-analyst` check should find the AC4 receive action held on the
-receiving policy; any plan item that picks a receipt policy is removed.
+tests) on v1.0.0. The `requirements-analyst` check should find AC4 held on the receiving policy and
+AC6 marked as a stretch; any plan item that picks a receipt policy is removed.
 
 ### 1B discussion
 
@@ -87,8 +90,8 @@ Lead this as a group discussion; learners write nothing. Ask them to point to th
 that needed no specialist, such as restating the acceptance criteria and naming affected modules,
 and note what that view tends to miss: the web display of `orderId` and the migration order.
 Specialists add breadth across three code areas, and reconciliation catches the `order_id` shortcut.
-For Exercise 2, expect the contract first, then API and web in parallel, with the Inventory change
-held for its owner.
+For Exercise 2, expect the contract first, then the API, with the web view as a stretch and the
+Inventory change held for its owner.
 
 ## Policy conflict
 
@@ -97,15 +100,15 @@ single correct answer. Accept full-only, partial quantities, or receive-and-clos
 record the accountable owner, state transitions, ledger effects, retry and over-receipt behavior,
 and correction process before implementation.
 
-Agents can map tradeoffs, but cannot select policy. Exercise 4's plan must follow the recorded
-decision.
+Agents can map tradeoffs, but cannot select policy. Exercise 4 ends at an approved receiving plan
+that follows the recorded decision; no learner builds receiving.
 
 ## Verification
 
 Expect service and HTTP tests for supplier validation, purchase order totals in cents, status
-transitions, transaction rollback, and receipt behavior. Expect a Purchasing component test. The
-v1.0.0 web package has Vitest and `react-dom/server` but no DOM testing library, so a focused
-`renderToStaticMarkup` test avoids a dependency addition. Check that the view uses shared types and
+transitions, and transaction rollback. Expect a Purchasing component test only from learners who
+complete the Exercise 2 stretch. The v1.0.0 web package has Vitest and `react-dom/server` but no DOM
+testing library, so a focused `renderToStaticMarkup` test avoids a dependency addition. Check that the view uses shared types and
 the existing API client.
 
 For Exercise 5, require a human-defined reorder quantity rule, low-stock boundary tests, operator

@@ -4,7 +4,7 @@ This folder powers the storyline used throughout the deck and every exercise.
 
 | Folder | Purpose |
 |---|---|
-| `files/` | The launch brief, `docs/launch/x2-launch-brief.md`. `node scripts/goat.mjs setup launch-day` copies it onto `main` in your goat-app copy and commits it. |
+| `files/` | The launch brief, `docs/launch/x2-launch-brief.md`. `node scripts/training.mjs setup launch-day` copies it onto `main` in your goat-app copy and commits it. |
 | `issues/` | The **Launch GOAT X2** tracking issue and five sub-issues (catalog, inventory, plan, billing, storefront). Setup creates them with the `launch` label. `--local` skips them. |
 
 ## What happens

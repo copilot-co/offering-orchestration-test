@@ -4,7 +4,7 @@
   "title": "Customer fire drill",
   "summary": "Support tickets spike after an autopay billing change. Agents triage and redact the tickets, trace the bug, and ship the fix and credits under plan approval.",
   "readme": "README.md",
-  "goatApp": { "repo": "copilot-co/goat-app", "ref": "main", "requires": [] },
+  "app": { "repo": "copilot-co/goat-app", "ref": "main", "checkoutMarker": "src/orders/orders.ts", "verify": ["npm ci", "npm run check"] },
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
     { "id": "node", "version": ">=20" },

@@ -10,7 +10,7 @@ with a person approving every step.
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/launch-day/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -32,7 +32,7 @@ with a person approving every step.
    follows the three boxes on the slide.
 
    ```bash
-   mkdir -p docs && cp "$GOAT_EXERCISES/shared/docs/AGENT-SYSTEM.md" docs/
+   mkdir -p docs && cp "$TRAINING_DIR/shared/docs/AGENT-SYSTEM.md" docs/
    ```
 
 2. Fill it in for what you built. You can ask Copilot to draft it, then edit it yourself:

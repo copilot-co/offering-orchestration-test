@@ -13,7 +13,7 @@ scenario setup step, run this command once:
 
 ```bash
 SCENARIO_BRANCH="scenario/pr-42-checkout-refactor"
-node "$GOAT_EXERCISES/scripts/goat.mjs" setup broken-build --branch "$SCENARIO_BRANCH"
+node "$TRAINING_DIR/scripts/training.mjs" setup broken-build --branch "$SCENARIO_BRANCH"
 ```
 
 This creates the branch in your goat-app copy and opens the pull request. GitHub may give it a

@@ -4,7 +4,7 @@ This folder powers the storyline for the UI updating track.
 
 | Folder | Purpose |
 |---|---|
-| `design/` | The redesign board. `node scripts/goat.mjs setup ui-updating` copies it to `design/` in your goat-app copy and commits it to `main`. |
+| `design/` | The redesign board. `node scripts/training.mjs setup ui-updating` copies it to `design/` in your goat-app copy and commits it to `main`. |
 
 There is no pull request to break. The work is to bring the storefront in
 line with the board, and every exercise moves it closer.

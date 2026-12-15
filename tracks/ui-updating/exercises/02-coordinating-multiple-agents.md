@@ -12,7 +12,7 @@ create a Project in the GitHub Copilot app that keeps track of the redesign acro
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/ui-updating/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal

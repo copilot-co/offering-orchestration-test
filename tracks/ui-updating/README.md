@@ -16,7 +16,7 @@ This track needs the React storefront in goat-app (`web/`, built with Vite). Set
 Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md) and choose this track:
 
 ```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" setup ui-updating
+node "$TRAINING_DIR/scripts/training.mjs" setup ui-updating
 ```
 
 This copies the board into `design/` in your goat-app copy and commits it to `main`:

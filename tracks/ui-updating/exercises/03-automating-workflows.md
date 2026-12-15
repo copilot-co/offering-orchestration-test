@@ -10,7 +10,7 @@ and compare who decides when it runs and what it does.
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/ui-updating/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal

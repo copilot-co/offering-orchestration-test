@@ -37,6 +37,5 @@ shasum -a 256 shared/skills/web-design-guidelines/references/command.md
 
 A track lists shared skills per exercise in its `track.json`, for example
 `{ "n": 1, ..., "sharedSkills": ["web-design-guidelines"] }`. The Exercise 1
-guide shows how to copy them by hand. `goat.mjs catch-up <track> <n>` copies every shared skill
-listed for exercises 1 to n into `.github/skills/<name>/` in the learner's goat-app copy, with
-their license files.
+guide shows how to copy them by hand into `.github/skills/<name>/` in the learner's app copy,
+with their license files.

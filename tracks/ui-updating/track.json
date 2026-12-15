@@ -4,7 +4,7 @@
   "title": "UI updating",
   "summary": "Design hands over a storefront redesign board. Agents compare the React storefront with it, rebuild it in parallel, review it automatically, and ship it under approval.",
   "readme": "README.md",
-  "goatApp": { "repo": "copilot-co/goat-app", "ref": "main", "requires": ["react-storefront"] },
+  "app": { "repo": "copilot-co/goat-app", "ref": "main", "checkoutMarker": "src/orders/orders.ts", "verify": ["npm ci", "npm run check"] },
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
     { "id": "node", "version": ">=20" },

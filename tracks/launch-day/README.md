@@ -14,7 +14,7 @@ work and report readiness.
 Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md) and choose this track:
 
 ```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" setup launch-day
+node "$TRAINING_DIR/scripts/training.mjs" setup launch-day
 ```
 
 This commits the launch brief, `docs/launch/x2-launch-brief.md`, to `main` in your goat-app copy,

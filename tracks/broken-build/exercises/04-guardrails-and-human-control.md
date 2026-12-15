@@ -8,7 +8,7 @@ You now have agents, two workflows, and an Automation that run on their own. Bef
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/broken-build/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal

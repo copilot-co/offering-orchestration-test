@@ -10,7 +10,7 @@ read only and redacted, and keep a person in charge of when work starts and what
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/customer-fire-drill/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal

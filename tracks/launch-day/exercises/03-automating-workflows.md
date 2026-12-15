@@ -9,7 +9,7 @@ typing a prompt. You build it three ways and compare who decides when it runs an
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/launch-day/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal

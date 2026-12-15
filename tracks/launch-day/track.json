@@ -4,7 +4,7 @@
   "title": "Launch day",
   "summary": "GOAT launches the GOAT X2 and an eSIM plan. Agents check readiness across catalog, inventory, plans, billing and the storefront, then ship the launch under approval.",
   "readme": "README.md",
-  "goatApp": { "repo": "copilot-co/goat-app", "ref": "main", "requires": ["react-storefront"] },
+  "app": { "repo": "copilot-co/goat-app", "ref": "main", "checkoutMarker": "src/orders/orders.ts", "verify": ["npm ci", "npm run check"] },
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
     { "id": "node", "version": ">=20" },

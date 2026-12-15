@@ -14,7 +14,7 @@ data.
 Follow [Exercise 0: Setup](../../shared/exercises/00-setup.md) and choose this track:
 
 ```bash
-node "$GOAT_EXERCISES/scripts/goat.mjs" setup customer-fire-drill
+node "$TRAINING_DIR/scripts/training.mjs" setup customer-fire-drill
 ```
 
 This commits the autopay change and `data/support-tickets.json` to `main` in your goat-app copy,

@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { trackIds } from "./goat.mjs";
+import { trackIds } from "./training.mjs";
 import { parseRequest, writeTraining } from "./provision-training.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,7 +20,7 @@ function issue(track = "broken-build", environment = "codespaces", count = "2") 
 }
 
 function temporary(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "goat-provision-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "training-provision-test-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
@@ -51,6 +51,9 @@ test("bundles guides without answers and includes failed pull request guidance o
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "fix")), false);
     assert.equal(fs.existsSync(path.join(training, "scripts", "catch-up.sh")), false);
     assert.doesNotMatch(start, /catch-up/);
+    const { app: appConfig, requiredTools } = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", track, "track.json"), "utf8"));
+    for (const command of appConfig.verify) assert.ok(start.includes(`\`${command}\``), `${track}: start guide lists ${command}`);
+    assert.ok(start.includes(`Node.js \`${requiredTools.find((tool) => tool.id === "node").version}\``));
     if (track === "broken-build") {
       assert.match(start, /For the broken-build track, the scenario pull request is expected\s+to fail its build; use its actual number instead of 42\./);
     } else {
@@ -62,10 +65,10 @@ test("bundles guides without answers and includes failed pull request guidance o
 test("rejects removed catch-up and reference-fix commands", () => {
   for (const command of ["catch-up", "fix"]) {
     assert.throws(
-      () => execFileSync(process.execPath, [path.join(ROOT, "scripts/goat.mjs"), command, "broken-build", "1"]),
+      () => execFileSync(process.execPath, [path.join(ROOT, "scripts/training.mjs"), command, "broken-build", "1"]),
       (error) => {
         assert.equal(error.status, 1);
-        assert.match(error.stderr.toString(), /Usage: goat\.mjs <list \| validate \| setup>/);
+        assert.match(error.stderr.toString(), /Usage: training\.mjs <list \| validate \| setup>/);
         return true;
       },
     );
@@ -88,9 +91,9 @@ test("prepares file scenarios, bundles working guide paths, and requires a dev c
   assert.doesNotMatch(start, /setup ui-updating/);
   const guide = fs.readFileSync(path.join(training, "tracks/ui-updating/exercises/01-approaches-to-agent-coordination.md"), "utf8");
   assert.match(guide, /\$PWD\/training\/shared\/skills\/web-design-guidelines/);
-  assert.doesNotMatch(guide, /solutions branch|GOAT_EXERCISES/);
+  assert.doesNotMatch(guide, /solutions branch|TRAINING_DIR/);
   assert.ok(fs.existsSync(path.join(training, "shared/skills/web-design-guidelines/SKILL.md")));
-  execFileSync("node", [path.join(training, "scripts/goat.mjs"), "validate"]);
+  execFileSync("node", [path.join(training, "scripts/training.mjs"), "validate"]);
 });
 
 function fixture(t) {
@@ -131,7 +134,7 @@ const { execFileSync } = require("node:child_process");
 const args = process.argv.slice(2);
 fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify(args) + "\\n");
 if (args[0] === "repo" && args[1] === "clone") {
-  execFileSync("git", ["clone", "--quiet", "--branch", "main", process.env.FAKE_SOURCE, args[3]], { stdio: "inherit" });
+  execFileSync("git", ["clone", "--quiet", "--branch", args[args.indexOf("--branch") + 1], process.env.FAKE_SOURCE, args[3]], { stdio: "inherit" });
 } else if (args[0] === "repo" && args[1] === "create") {
   const repo = args[2].split("/")[1];
   const dest = path.join(process.env.FAKE_REMOTE, repo + ".git");
@@ -169,12 +172,12 @@ test("creates separate Codespaces repositories and sets up the scenario", (t) =>
   const f = fixture(t);
   const report = execute(f, issue());
   for (const suffix of ["001", "002"]) {
-    const repo = path.join(f.remote, `goat-training-31-${suffix}.git`);
+    const repo = path.join(f.remote, `orchestration-training-31-${suffix}.git`);
     const refs = f.git("--git-dir", repo, "branch", "--list").toString();
     assert.match(refs, /scenario\/pr-42-checkout-refactor/);
     const readme = f.git("--git-dir", repo, "show", "main:training/README.md").toString();
     assert.match(readme, /already applied/);
-    assert.match(report, new RegExp(`goat-training-31-${suffix}`));
+    assert.match(report, new RegExp(`orchestration-training-31-${suffix}`));
   }
   const calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
   assert.equal((calls.match(/\["pr","create"/g) ?? []).length, 2);
@@ -185,11 +188,11 @@ test("allows setup to run again with a different branch name", (t) => {
   const app = path.join(f.root, "app");
   const branch = "scenario/pr-43-checkout-refactor";
   f.git("clone", "--quiet", f.source, app);
-  execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup", "broken-build", "--local",
-    "--skip-requires", "--app", app], { env: f.env, stdio: "pipe" });
+  execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build", "--local",
+    "--app", app], { env: f.env, stdio: "pipe" });
   f.git("-C", app, "switch", "--quiet", "main");
-  execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup", "broken-build", "--local",
-    "--skip-requires", "--app", app, "--branch", branch], { env: f.env, stdio: "pipe" });
+  execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build", "--local",
+    "--app", app, "--branch", branch], { env: f.env, stdio: "pipe" });
   assert.equal(f.git("-C", app, "branch", "--show-current").toString().trim(), branch);
   f.git("-C", app, "show-ref", "--verify", "refs/heads/scenario/pr-42-checkout-refactor");
 });
@@ -197,13 +200,24 @@ test("allows setup to run again with a different branch name", (t) => {
 test("rejects a branch option without a name before running setup", (t) => {
   const f = fixture(t);
   for (const args of [["--branch"], ["--branch", ""], ["--branch", "--local"]]) {
-    assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/goat.mjs"), "setup",
+    assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup",
       "broken-build", ...args], { env: f.env, stdio: "pipe" }), (error) => {
       assert.match(error.stderr.toString(), /The --branch option needs a branch name/);
       return true;
     });
   }
   assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
+});
+
+test("refuses to set up a repository that is not a checkout of the track's app", (t) => {
+  const f = fixture(t);
+  const other = path.join(f.root, "other");
+  f.git("init", "--quiet", "-b", "main", other);
+  assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", "broken-build",
+    "--local", "--app", other], { env: f.env, stdio: "pipe" }), (error) => {
+    assert.match(error.stderr.toString(), /is not a copilot-co\/goat-app checkout/);
+    return true;
+  });
 });
 
 test("rejects more than 30 attendees before creating repositories", (t) => {
@@ -219,13 +233,13 @@ test("creates one shared repository and sets up issues only in each fork", (t) =
   const report = execute(f, request, { track: "customer-fire-drill", environment: "fork", attendees: "3" });
   assert.match(report, /follow the start guide/);
   let calls = fs.readFileSync(f.env.FAKE_LOG, "utf8");
-  assert.match(calls, /\["repo","create","acme\/goat-training-31","--public"/);
+  assert.match(calls, /\["repo","create","acme\/orchestration-training-31","--public"/);
   assert.doesNotMatch(calls, /\["issue","create"/);
   const fork = path.join(f.root, "fork");
-  f.git("clone", "--quiet", path.join(f.remote, "goat-training-31.git"), fork);
+  f.git("clone", "--quiet", path.join(f.remote, "orchestration-training-31.git"), fork);
   assert.ok(fs.existsSync(path.join(fork, "src/billing/invoice.ts")));
   const commitsBeforeSetup = f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim();
-  execFileSync("node", [path.join(fork, "training/scripts/goat.mjs"), "setup", "customer-fire-drill", "--app", fork], {
+  execFileSync("node", [path.join(fork, "training/scripts/training.mjs"), "setup", "customer-fire-drill", "--app", fork], {
     env: f.env, stdio: "pipe",
   });
   assert.equal(f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim(), commitsBeforeSetup);

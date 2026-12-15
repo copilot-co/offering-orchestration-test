@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-// GOAT exercise tool. Reads tracks/<id>/track.json and acts on a learner's goat-app checkout.
+// Training exercise tool. Reads tracks/<id>/track.json and acts on a learner's app checkout.
 //
-//   node scripts/goat.mjs list
-//   node scripts/goat.mjs validate [track]
-//   node scripts/goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]
+//   node scripts/training.mjs list
+//   node scripts/training.mjs validate [track]
+//   node scripts/training.mjs setup <track> [--local] [--app <path>] [--branch <name>]
 //
-// --skip-requires is for maintainers validating a track before goat-app has what it requires.
-// The goat-app checkout is found from --app, then GOAT_APP_DIR, then the current directory.
+// The app checkout is found from --app, then TRAINING_APP_DIR, then the current directory.
 // No dependencies beyond Node 20, git, and (for setup without --local) the GitHub CLI.
 
 import { execFileSync } from "node:child_process";
@@ -34,7 +33,6 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--local") flags.local = true;
-    else if (arg === "--skip-requires") flags.skipRequires = true;
     else if (arg === "--app") flags.app = argv[++i];
     else if (arg === "--branch") {
       flags.branch = argv[++i];
@@ -137,43 +135,28 @@ export function validateTrack(id) {
   return errors;
 }
 
-// ---------- goat-app checkout ----------
+// ---------- app checkout ----------
 
-function resolveApp(flagPath) {
-  const dir = path.resolve(flagPath ?? process.env.GOAT_APP_DIR ?? process.cwd());
-  if (!fs.existsSync(dir)) fail(`goat-app directory not found: ${dir}`);
+export function isAppCheckout(manifest, dir) {
+  return fs.existsSync(path.join(dir, manifest.app.checkoutMarker));
+}
+
+function resolveApp(flagPath, manifest) {
+  const dir = path.resolve(flagPath ?? process.env.TRAINING_APP_DIR ?? process.cwd());
+  if (!fs.existsSync(dir)) fail(`App directory not found: ${dir}`);
   let top;
   try {
     top = run("git", ["-C", dir, "rev-parse", "--show-toplevel"]);
   } catch {
     top = "";
   }
-  if (!top || !fs.existsSync(path.join(top, "src", "orders", "orders.ts"))) {
-    fail(`${dir} is not a goat-app checkout.\nRun this from your goat-app clone, set GOAT_APP_DIR, or pass --app <path>.`);
+  if (fs.realpathSync(top || dir) === fs.realpathSync(ROOT)) {
+    fail("Point this at your app checkout, not the exercises repository.");
   }
-  if (fs.realpathSync(top) === fs.realpathSync(ROOT)) {
-    fail("Point this at your goat-app checkout, not the exercises repository.");
+  if (!top || !isAppCheckout(manifest, top)) {
+    fail(`${dir} is not a ${manifest.app.repo} checkout.\nRun this from your app clone, set TRAINING_APP_DIR, or pass --app <path>.`);
   }
   return top;
-}
-
-function hasReactStorefront(app) {
-  const candidates = [path.join(app, "package.json")];
-  for (const entry of fs.readdirSync(app, { withFileTypes: true })) {
-    if (entry.isDirectory() && !entry.name.startsWith(".") && entry.name !== "node_modules") {
-      candidates.push(path.join(app, entry.name, "package.json"));
-    }
-  }
-  return candidates.some((file) => {
-    if (!fs.existsSync(file)) return false;
-    const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
-    return Boolean(pkg.dependencies?.react ?? pkg.devDependencies?.react);
-  });
-}
-
-export function missingRequirements(manifest, app) {
-  const checks = { "react-storefront": hasReactStorefront };
-  return (manifest.goatApp.requires ?? []).filter((req) => !checks[req](app));
 }
 
 function copyTree(src, dest) {
@@ -224,9 +207,7 @@ function cmdValidate(id) {
 
 function cmdSetup(id, flags) {
   const { manifest, dir } = loadTrack(id);
-  const app = resolveApp(flags.app);
-  const missing = flags.skipRequires ? [] : missingRequirements(manifest, app);
-  if (missing.length) fail(`The ${id} track needs goat-app with: ${missing.join(", ")}. Update your copy from ${manifest.goatApp.repo}.`);
+  const app = resolveApp(flags.app, manifest);
   assertClean(app);
   const remote = !flags.local;
 
@@ -260,7 +241,7 @@ function cmdSetup(id, flags) {
       }
       for (const file of files) {
         const issue = parseIssue(path.join(src, file));
-        const bodyFile = path.join(os.tmpdir(), `goat-issue-${process.pid}.md`);
+        const bodyFile = path.join(os.tmpdir(), `training-issue-${process.pid}.md`);
         fs.writeFileSync(bodyFile, issue.body);
         const args = ["issue", "create", "--title", issue.title, "--body-file", bodyFile];
         for (const label of issue.labels) args.push("--label", label);
@@ -301,10 +282,10 @@ if (isMain) {
       cmdValidate(positional[0]);
       break;
     case "setup":
-      if (!positional[0]) fail("Usage: goat.mjs setup <track> [--local] [--skip-requires] [--app <path>] [--branch <name>]");
+      if (!positional[0]) fail("Usage: training.mjs setup <track> [--local] [--app <path>] [--branch <name>]");
       cmdSetup(positional[0], flags);
       break;
     default:
-      fail("Usage: goat.mjs <list | validate | setup> ...\nSee the comment at the top of scripts/goat.mjs.");
+      fail("Usage: training.mjs <list | validate | setup> ...\nSee the comment at the top of scripts/training.mjs.");
   }
 }

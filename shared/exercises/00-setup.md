@@ -13,7 +13,7 @@ scenario. Every track uses the same deck and the same five exercises. Only the s
 
 | Tool | Needed for | Check |
 |---|---|---|
-| Node.js 20 or later | The GOAT app and `goat.mjs` | `node --version` |
+| Node.js 20 or later | The GOAT app and `training.mjs` | `node --version` |
 | Git and [GitHub CLI](https://cli.github.com/) | Branches, PRs, issues, CI logs | `gh auth status` |
 | Copilot CLI | Every exercise | `copilot --version` |
 | GitHub Copilot app | Exercise 2C Projects and `/orchestrate` | Projects in the app sidebar |
@@ -29,10 +29,10 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 | Repository | What it holds | Where you work |
 |---|---|---|
 | [copilot-co/goat-app](https://github.com/copilot-co/goat-app) | The GOAT store app and its CI | Your own copy. Every exercise changes it. |
-| This repository | Tracks, guides, starting scenarios, and `scripts/goat.mjs` | Clone it next to your copy and read from it. You do not change it. |
+| This repository | Tracks, guides, starting scenarios, and `scripts/training.mjs` | Clone it next to your copy and read from it. You do not change it. |
 
-`scripts/goat.mjs` acts on your goat-app copy. It finds the copy from `--app <path>`, then the
-`GOAT_APP_DIR` environment variable, then the current directory.
+`scripts/training.mjs` acts on your goat-app copy. It finds the copy from `--app <path>`, then the
+`TRAINING_APP_DIR` environment variable, then the current directory.
 
 ## Steps
 
@@ -40,11 +40,11 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 
    ```bash
    gh repo clone copilot-co/offering-orchestration-test goat-exercises
-   export GOAT_EXERCISES="$PWD/goat-exercises"
+   export TRAINING_DIR="$PWD/goat-exercises"
    ```
 
    Add the `export` line to your shell profile, or run it again in each new terminal. The guides
-   use `$GOAT_EXERCISES` to reach the scripts and reference files.
+   use `$TRAINING_DIR` to reach the scripts and reference files.
 2. Create your own copy of goat-app on GitHub so you can push branches, open pull requests, and run
    Actions:
 
@@ -76,7 +76,7 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 4. Pick a track. Your trainer may have chosen one already.
 
    ```bash
-   node "$GOAT_EXERCISES/scripts/goat.mjs" list
+   node "$TRAINING_DIR/scripts/training.mjs" list
    ```
 
    | Track | Starting scenario |
@@ -89,7 +89,7 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 5. Apply the track's scenario to your copy:
 
    ```bash
-   node "$GOAT_EXERCISES/scripts/goat.mjs" setup <track>
+   node "$TRAINING_DIR/scripts/training.mjs" setup <track>
    ```
 
    Depending on the track, this adds files to `main`, creates labels and issues, or opens a pull
@@ -111,14 +111,14 @@ Each track lists its exact tools in `tracks/<track>/track.json` under `requiredT
 
 ## You should now have
 
-- [ ] The exercises repository cloned, with `$GOAT_EXERCISES` set
+- [ ] The exercises repository cloned, with `$TRAINING_DIR` set
 - [ ] Your own copy of goat-app, with `npm run check` passing on `main`
-- [ ] A track chosen and its scenario applied with `goat.mjs setup`
+- [ ] A track chosen and its scenario applied with `training.mjs setup`
 
 ## Local-only setup
 
 If you cannot push, open pull requests, or create issues, run
-`node "$GOAT_EXERCISES/scripts/goat.mjs" setup <track> --local`. It applies the same files and
+`node "$TRAINING_DIR/scripts/training.mjs" setup <track> --local`. It applies the same files and
 branches without contacting GitHub. Exercises that read CI logs or issues will need the full setup.
 
 Next: Exercise 1 in your track's README.

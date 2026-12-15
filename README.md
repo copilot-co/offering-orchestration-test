@@ -12,7 +12,7 @@ scenario, so a trainer can match the exercises to the audience.
 
 The app lives in its own repository, [copilot-co/goat-app](https://github.com/copilot-co/goat-app),
 so it can be reused for other demos and courses. This repository holds the tracks, guides,
-starting scenarios, and the `goat.mjs` tool that applies them to your copy of goat-app.
+starting scenarios, and the `training.mjs` tool that applies them to your copy of goat-app.
 
 ## For trainers
 
@@ -48,13 +48,13 @@ Each exercise builds on the one before it. The guides live in each track's `exer
 
 ```bash
 gh repo clone copilot-co/offering-orchestration-test goat-exercises
-export GOAT_EXERCISES="$PWD/goat-exercises"
+export TRAINING_DIR="$PWD/goat-exercises"
 
 gh repo clone copilot-co/goat-app goat
 cd goat
 npm ci
 npm run check                                   # typecheck, tests, build
-node "$GOAT_EXERCISES/scripts/goat.mjs" list    # pick a track
+node "$TRAINING_DIR/scripts/training.mjs" list    # pick a track
 ```
 
 [Exercise 0](shared/exercises/00-setup.md) turns that clone into your own GitHub repository and
@@ -70,10 +70,10 @@ applies your track's scenario.
 | `shared/exercises/00-setup.md` | Setup for every track |
 | `shared/docs/AGENT-SYSTEM.md` | The design template for Exercise 5 |
 | `shared/skills/` | Third-party skills copied with their licenses. See `THIRD_PARTY.md`. |
-| `scripts/goat.mjs` | `list`, `validate`, and `setup` |
-| `scripts/open-pr-42.sh` | Short wrapper around `goat.mjs` for the broken-build scenario |
+| `scripts/training.mjs` | `list`, `validate`, and `setup` |
+| `scripts/open-pr-42.sh` | Short wrapper around `training.mjs` for the broken-build scenario |
 
-`goat.mjs` looks for your goat-app copy in this order: `--app <path>`, the `GOAT_APP_DIR`
+`training.mjs` looks for your goat-app copy in this order: `--app <path>`, the `TRAINING_APP_DIR`
 environment variable, then the current directory.
 
 ## Feature references

@@ -11,7 +11,7 @@ a dependency-aware review to decide which changes are feasible and how to addres
 > **If your trainer provisioned your repo**, the scenario is already set up.
 > This guide is in `training/tracks/ui-updating/exercises/`.
 > Run commands from the repository root and use `$PWD/training` instead of
-> `$GOAT_EXERCISES` in paths below.
+> `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
 ## Goal
@@ -92,7 +92,7 @@ exists, and the exercises repository has a reviewed copy in
 4. Copy the skill into your goat-app copy, with its license file:
 
    ```bash
-   cp -R "$GOAT_EXERCISES/shared/skills/web-design-guidelines" .github/skills/
+   cp -R "$TRAINING_DIR/shared/skills/web-design-guidelines" .github/skills/
    ls .github/skills/web-design-guidelines
    ```
 

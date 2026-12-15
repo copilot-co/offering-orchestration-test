@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadTrack, missingRequirements, trackIds, validateTrack } from "./goat.mjs";
+import { isAppCheckout, loadTrack, trackIds, validateTrack } from "./training.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENVIRONMENTS = ["codespaces", "docker", "fork"];
@@ -50,9 +50,9 @@ function run(command, args, cwd) {
 export function writeTraining(app, request) {
   const { manifest, dir } = loadTrack(request.track);
   const training = path.join(app, "training");
-  if (fs.existsSync(training)) throw new Error("goat-app already has a training directory.");
+  if (fs.existsSync(training)) throw new Error("The app already has a training directory.");
   if (request.environment !== "fork" && !fs.existsSync(path.join(app, ".devcontainer", "devcontainer.json"))) {
-    throw new Error("goat-app needs .devcontainer/devcontainer.json for Codespaces and Docker.");
+    throw new Error("The app needs .devcontainer/devcontainer.json for Codespaces and Docker.");
   }
   const fileScenarioSteps = manifest.scenario.filter((step) => FILE_SCENARIO_TYPES.has(step.type));
   for (const step of fileScenarioSteps) {
@@ -71,7 +71,7 @@ export function writeTraining(app, request) {
   fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ tracks: [selected] }, null, 2)}\n`);
   fs.cpSync(path.join(ROOT, "shared"), path.join(training, "shared"), { recursive: true });
   fs.mkdirSync(path.join(training, "scripts"));
-  for (const file of ["goat.mjs", "open-pr-42.sh"]) {
+  for (const file of ["training.mjs", "open-pr-42.sh"]) {
     fs.copyFileSync(path.join(ROOT, "scripts", file), path.join(training, "scripts", file));
   }
 
@@ -85,7 +85,7 @@ export function writeTraining(app, request) {
     const file = path.join(training, "tracks", request.track, exercise.guide);
     const text = fs.readFileSync(file, "utf8")
       .replace(/<!-- provisioned-note -->[\s\S]*?<!-- provisioned-note -->/, note)
-      .replaceAll("$GOAT_EXERCISES", "$PWD/training");
+      .replaceAll("$TRAINING_DIR", "$PWD/training");
     fs.writeFileSync(file, text);
   }
 
@@ -98,7 +98,7 @@ After forking and cloning, enable Issues and GitHub Actions in your fork's setti
 command from the repository root to create the remaining issues or pull requests:
 
 \`\`\`bash
-node training/scripts/goat.mjs setup ${request.track}
+node training/scripts/training.mjs setup ${request.track}
 \`\`\``
       : "The complete scenario is already included in this repository. Do not run setup again.";
   const environmentInstructions = request.environment === "codespaces"
@@ -107,6 +107,8 @@ node training/scripts/goat.mjs setup ${request.track}
       ? "Fork and clone this repository, then open the clone in a Dev Container with Docker running."
       : "Fork and clone this repository to your computer.";
   const firstGuide = manifest.exercises[0].guide;
+  const nodeVersion = manifest.requiredTools.find((tool) => tool.id === "node")?.version ?? ">=20";
+  const verify = manifest.app.verify.map((command) => `\`${command}\``).join(", then ");
   const start = `# Start the ${manifest.title} exercises
 
 ${environmentInstructions}
@@ -116,14 +118,13 @@ which the trainer grants. Fork and Docker attendees can fork it without extra ac
 
 ## Set up
 
-Check that Node.js 20 or later, Git, GitHub CLI, and Copilot CLI are available. Sign in with
+Check that Node.js \`${nodeVersion}\`, Git, GitHub CLI, and Copilot CLI are available. Sign in with
 \`gh auth login\` if needed. Other account features and tools are listed in
 [\`track.json\`](tracks/${request.track}/track.json); some are needed only in later exercises.
 
 ${scenarioInstructions}
 
-Run \`npm ci\` if your environment has not already installed dependencies, then run
-\`npm run check\` on \`main\`.${request.track === "broken-build" ? ` For the broken-build track, the scenario pull request is expected
+On \`main\`, run ${verify}. Each command should succeed before you start.${request.track === "broken-build" ? ` For the broken-build track, the scenario pull request is expected
 to fail its build; use its actual number instead of 42.` : ""}
 
 ## Exercises
@@ -141,7 +142,7 @@ the provisioning workflow does not install a Copilot token.
   const trackReadme = path.join(training, "tracks", request.track, manifest.readme ?? "README.md");
   const trackText = fs.readFileSync(trackReadme, "utf8")
     .replace(/## Setup\n[\s\S]*?(?=## Exercises)/, "## Setup\n\nFollow the [training start guide](../../README.md).\n\n")
-    .replaceAll("$GOAT_EXERCISES", "$PWD/training");
+    .replaceAll("$TRAINING_DIR", "$PWD/training");
   fs.writeFileSync(trackReadme, trackText);
 }
 
@@ -183,15 +184,16 @@ export function provision(issue, options) {
   const remainingScenarioSteps = manifest.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));
   const repositories = [];
   const total = request.environment === "codespaces" ? request.attendees : 1;
-  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "goat-training-"));
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "orchestration-training-"));
   writeReport(options.reportFile, request, repositories, false);
   try {
     const source = path.join(temporary, "source");
-    run("gh", ["repo", "clone", manifest.goatApp.repo, source, "--", "--branch", manifest.goatApp.ref, "--single-branch"]);
-    const missing = missingRequirements(manifest, source);
-    if (missing.length) throw new Error(`The ${request.track} track needs goat-app with: ${missing.join(", ")}.`);
+    run("gh", ["repo", "clone", manifest.app.repo, source, "--", "--branch", manifest.app.ref, "--single-branch"]);
+    if (!isAppCheckout(manifest, source)) {
+      throw new Error(`${manifest.app.repo}@${manifest.app.ref} has no ${manifest.app.checkoutMarker}.`);
+    }
     for (let i = 1; i <= total; i++) {
-      const name = `goat-training-${request.issueNumber}${total > 1 ? `-${String(i).padStart(3, "0")}` : ""}`;
+      const name = `orchestration-training-${request.issueNumber}${total > 1 ? `-${String(i).padStart(3, "0")}` : ""}`;
       const fullName = `${options.owner}/${name}`;
       const app = path.join(temporary, `app-${i}`);
       run("git", ["clone", "--quiet", source, app]);
@@ -209,7 +211,7 @@ export function provision(issue, options) {
       run("git", ["remote", "add", "origin", `${repo.url}.git`], app);
       run("git", ["push", "--quiet", "--set-upstream", "origin", "main"], app);
       if (request.environment === "codespaces" && remainingScenarioSteps.length) {
-        run("node", [path.join(app, "training", "scripts", "goat.mjs"), "setup", request.track, "--app", app]);
+        run("node", [path.join(app, "training", "scripts", "training.mjs"), "setup", request.track, "--app", app]);
       }
       repo.ready = true;
       writeReport(options.reportFile, request, repositories, false);

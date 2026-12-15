@@ -9,20 +9,19 @@ acceptance criterion. Automate the mapping, not the business decision.
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (45 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 3A Build an agentic workflow | Review Purchasing pull requests against the brief | One visible comment mapping criteria to changed files and tests |
-| 3B Compare optional surfaces | Choose whether more automation is justified | Instructor-led discussion |
+Build a review workflow with one permitted output, observe its result, and discuss when a
+different automation surface would fit.
 
 ## Starting state
 
 - Exercise 2's API work is ready for review.
-- Install `gh-aw` with `gh extension install github/gh-aw`; check `gh aw version`.
+- Before the timed exercise, install `gh-aw` with `gh extension install github/gh-aw` and check
+  `gh aw version`.
 - The agentic workflow requires a repository `COPILOT_GITHUB_TOKEN` secret.
 
-## 3A: Automate acceptance evidence
+## Build and inspect the workflow (25 minutes)
 
 Create `.github/workflows/purchasing-acceptance.md` as a GitHub Agentic Workflow. Trigger it for
 pull requests labeled `purchasing` or changed files under Purchasing code and tests. The agent gets
@@ -39,21 +38,17 @@ Compile and review the generated permissions and safe outputs:
 gh aw compile purchasing-acceptance
 ```
 
-If the token is available, bootstrap it and open a small purchasing pull request to observe the
-comment. If it is unavailable, tell your instructor and run the same criteria review with the
-read-only verifier agent.
+## Observe the output and compare alternatives (20 minutes)
 
-## 3B: Compare optional features
+Commit the Markdown and generated lock file. If the token is available, configure it with
+`gh aw secrets bootstrap` and trigger the workflow on a qualifying PR with the Exercise 2 change.
+Check that the comment distinguishes evidence for the supplier-to-draft path from deferred work.
+If credentials are unavailable or no comment appears in the first 10 minutes of this block, tell
+your instructor and run the same review with the read-only verifier.
 
-If dynamic workflows are available, use them to run deterministic tests before the agent summarizes
-the result. This capability may be experimental and may require usage-based billing. If not
-available, use one `/fleet` task to run checks, inspect the criteria, and report gaps.
-
-If Copilot Automations are available, consider a scheduled read-only review of open purchasing
-issues. Otherwise, use a schedule trigger on the agentic workflow only if it serves a real need.
-
-Your instructor leads a short discussion. There is nothing to write. Compare the agentic workflow
-with the dynamic workflow and Automation you tried or read about:
+Use the final five minutes for discussion. Compare the PR-triggered workflow with a dynamic
+workflow that runs deterministic tests before summarizing and an Automation that reviews open
+purchasing issues on a schedule. Trying either optional surface is outside the timed work.
 
 1. What triggers each one, and which trigger fits an acceptance review?
 2. Which step is deterministic, and where does the agent make a judgment?
@@ -63,7 +58,7 @@ with the dynamic workflow and Automation you tried or read about:
 ## You should now have
 
 - [ ] A compiled acceptance review workflow with read-only agent access
-- [ ] One observed comment, or the manual verifier review if the token is unavailable
+- [ ] One observed comment, or a manual verifier review if the hosted run is blocked or pending
 - [ ] A view on whether more automation is justified, and its fallback, from the discussion
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md).

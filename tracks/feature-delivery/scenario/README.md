@@ -10,6 +10,9 @@ service. Purchasing must not write Inventory's tables directly.
 
 ## Expected dependencies
 
+These are dependencies for the full feature. In class, Exercise 2 stops at the supplier-to-draft
+API path and Exercise 5 stops at a tested reorder quantity rule.
+
 1. Agree on the domain model and shared contract.
 2. Build supplier and purchase order persistence, validation, and status transitions.
 3. Coordinate an Inventory-owned reference for purchase order ledger entries.
@@ -19,7 +22,7 @@ service. Purchasing must not write Inventory's tables directly.
 
 ## Exercise 1 conflict
 
-The architectural analysis in 1C should surface a tempting shortcut: storing a purchase order id in
+The architectural analysis in 1B should surface a tempting shortcut: storing a purchase order id in
 `inventory_adjustments.order_id`. That column references `orders(id)` with foreign keys on, and the
 Inventory view links it to an order. Learners should reject the shortcut with that evidence and
 assign the reference column to the Inventory owner. Exercise 2 holds that boundary during

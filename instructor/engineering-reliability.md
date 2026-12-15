@@ -43,8 +43,8 @@ learners write nothing else. The fix belongs to Exercise 2.
 |---|---|
 | `incident-investigator` | Reads artifacts, history, and source. Its `edit` tool exceeds an evidence role; learners may spot it, and Exercise 4 fixes it. |
 | `ledger-auditor` | Needs a running API, which the learner starts. Overlaps with the investigator on reading README rules, which is acceptable because their evidence differs. |
-| `remediator` | Used in 1C stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
-| `verifier` | Read-only. Can validate cited commands for 1C. |
+| `remediator` | Used in 1B stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
+| `verifier` | Read-only. Can validate cited commands for 1B. |
 
 The coordinator (the learner) reconciles reports using `coordinate-investigation`. No agent owns
 production stock correction; issue 05 assigns it to the inventory owner. Only the two evidence tasks are
@@ -52,7 +52,7 @@ independent; root-cause validation waits for both reports, and the remediator wa
 cause. No refinement is required. Accept one if the learner ties it to a deficiency that would block
 the investigation.
 
-### 1C stages and approach
+### 1B stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
@@ -108,7 +108,7 @@ because coverage was removed, not because behavior is correct.
 
 Reject recommendations that add retry guards, debounce the UI, or post corrective adjustments.
 
-### 1B discussion
+### 1C discussion
 
 Lead this as a group discussion; learners write nothing. Ask them to point to their session
 history, `/tasks` view, `/usage` figures, and follow-ups. GitHub documents that `/fleet` can consume
@@ -126,6 +126,9 @@ the four SKUs pending recount, or defer correction. For this class exercise, par
 the decision only.
 
 ## Exercise 5 report
+
+In class, verify only the cancelled-order check on supplied test data. Save the full report,
+cross-module wiring, and other status coverage for follow-up.
 
 Orders owns order state and lines; Inventory owns adjustment rows. A read-only reconciliation can
 be designed in either module if the ownership and read boundary are explicit. Cross-module reads

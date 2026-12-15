@@ -28,14 +28,14 @@ See [shared learning objectives](shared/docs/learning-objectives.md) and [Exerci
 
 ## Exercise progression
 
-| # | Exercise | Deck section |
-|---|---|---|
-| 0 | [Setup](shared/exercises/00-setup.md) | |
-| 1 | Approaches to agent coordination | Approaches to agent coordination |
-| 2 | Coordinating multiple agents | Coordinating multiple agents |
-| 3 | Automating workflows | Automating workflows |
-| 4 | Guardrails and human control | Guardrails and human control |
-| 5 | Design your agent system | Design your agent system |
+| # | Exercise | Minutes | Deck section |
+|---|---|---:|---|
+| 0 | [Setup](shared/exercises/00-setup.md) | Before class | |
+| 1 | Approaches to agent coordination | 20 | Approaches to agent coordination |
+| 2 | Coordinating multiple agents | 35 | Coordinating multiple agents |
+| 3 | Automating workflows | 45 | Automating workflows |
+| 4 | Guardrails and human control | 30 | Guardrails and human control |
+| 5 | Design your agent system | 20 | Design your agent system |
 
 Autonomy increases across the exercises. Exercise 1 provides ready-to-use prompts; Exercise 5
 provides a business brief and leaves system design to participants.

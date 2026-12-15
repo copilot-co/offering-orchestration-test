@@ -26,10 +26,10 @@ not add features to MonaSupply upstream.
 | # | Exercise | You will produce |
 |---|---|---|
 | 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Validated dependencies and an implementation plan in a handoff file, and a coordination approach for Exercise 2 |
-| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Accepted contracts and a tested supplier and purchase order API, with the Purchasing view as a stretch |
+| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | An accepted contract and a tested API path to create a supplier and a draft purchase order |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that maps purchase order acceptance criteria to evidence |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and an approved receiving plan |
-| 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A low-stock reorder workflow and a refined agent system |
+| 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | A system design and one independently verified low-stock quantity rule |
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
   e2 --> e3[3: automate acceptance evidence]
   e2 --> e4[4: decide receipt policy and plan receiving]
   e3 --> e4
-  e4 --> e5[5: design and deliver low-stock reorder]
+  e4 --> e5[5: design and test a low-stock quantity rule]
 ```
 
 ## Files and agent roles

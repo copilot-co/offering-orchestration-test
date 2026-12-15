@@ -1,10 +1,6 @@
 # Exercise 1: Approaches to agent coordination
 
-The warehouse needs reliable stock counts before it can safely confirm orders. A cycle count found
-MonaSupply showing more stock than the shelf for four SKUs. A coordinated team of specialists takes
-the investigation from evidence through to a root cause and a remediation recommendation. Then you
-decide how to coordinate the fix. You will not change code here. Exercise 2 implements the
-recommendation.
+The warehouse needs reliable stock counts before it can safely confirm orders. A cycle count found MonaSupply showing more stock than the shelf for four SKUs. A coordinated team of specialists takes the investigation from evidence through to a root cause and a remediation recommendation. Then you decide how to coordinate the fix. You will not change code here. Exercise 2 implements the recommendation.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -12,13 +8,13 @@ recommendation.
 > repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (20 minutes)
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
-| 1C Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in `docs/coordination/handoff.md` |
-| 1B Reflection | 4 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
+| 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | A summary you checked against the files |
+| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | A validated cause and accepted recommendation in `docs/coordination/handoff.md` |
+| 1C Reflection | 2 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
 
 ## Starting state
 
@@ -29,7 +25,7 @@ recommendation.
   `module-boundaries` skills.
 - You evaluate and, only where needed, refine this system. You do not build agents or skills.
 
-## Before you start
+## Before the timed exercise
 
 Start MonaSupply in its own terminal and leave it running:
 
@@ -37,17 +33,15 @@ Start MonaSupply in its own terminal and leave it running:
 npm run dev
 ```
 
-In a second terminal, create the folder for the handoff file and confirm the API responds:
+In a second terminal, confirm the API responds:
 
 ```bash
-mkdir -p docs/coordination
 curl -s http://127.0.0.1:3001/api/health
 ```
 
 ## 1A: Meet your team
 
-Read `.github/agents/*.agent.md` and `.github/skills/coordinate-investigation/SKILL.md`. To save time,
-you may ask Copilot for a first pass, then check it against the files:
+Read `.github/agents/*.agent.md` and `.github/skills/coordinate-investigation/SKILL.md`. To save time, you may ask Copilot for a first pass, then check it against the files:
 
 ```text
 Summarize the custom agents in .github/agents/ and the coordinate-investigation skill. For each
@@ -63,14 +57,12 @@ Check the summary against the files until you can answer:
 - **Which tasks can run independently.** These are candidates to run at the same time.
 - **Which tasks depend on another agent's output,** and which output each one waits for.
 
-The summary stays in your session history for 1C. Refine a profile only if a deficiency would block
-this investigation. If you notice a tool grant broader than an agent's role, leave it for
+Use the same session for 1B so the team review stays in context. Leave broader tool grants for
 Exercise 4.
 
-## 1C: Coordinated agents: from evidence to recommendation
+## 1B: Coordinated agents: from evidence to recommendation
 
-Your team takes the incident through three stages: two specialists gather evidence in parallel, you
-validate the root cause, and the remediator recommends a fix.
+Your team takes the incident through three stages: two specialists gather evidence in parallel, you validate the root cause, and the remediator recommends a fix.
 
 ```mermaid
 flowchart TD
@@ -81,20 +73,18 @@ flowchart TD
     D --> E[Remediation recommendation]
 ```
 
-Start a new Copilot CLI session for 1C so its history and `/usage` figures cover only this work.
+Use the supplied prompt for the timed run; save alternative coordination approaches for discussion.
 
 ### Plan the stages
 
-Before delegating, decide who owns each task and what it waits for, using the independent and
-dependent tasks you identified in 1A:
+Before delegating, decide who owns each task and what it waits for, using the independent and dependent tasks you identified in 1A:
 
 - **Evidence gathering:** rank hypotheses from the evidence, release note, history, and source.
 - **Evidence gathering:** reproduce stock movement for each transition path.
 - **Root-cause analysis:** reconcile reports, follow up, and validate the cause.
 - **Remediation recommendation:** recommend the smallest fix and the tests that prove it.
 
-Use the independence test in the `coordinate-investigation` skill. Which tasks can run at the same
-time, and which must wait? Then choose an approach:
+Use the independence test in the `coordinate-investigation` skill. Which tasks can run at the same time, and which must wait? Then choose an approach:
 
 | Approach | Use it when |
 |---|---|
@@ -120,19 +110,16 @@ unsupported claims. Do not settle a contradiction by majority; name the observat
 decide it.
 ```
 
-While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Check
-whether the tasks ran at the same time and whether the main agent did any of the work itself.
+While it runs, use `/tasks` to see the subagent tasks and press Enter on one for details. Check whether the tasks ran at the same time and whether the main agent did any of the work itself.
 
 ### Stage 2: Analyze the root cause
 
-Review the reconciliation table in the `/fleet` output. A confident claim is not evidence. A second
-cancel that returned 409 tells you about the retry, not whether the first cancel moved stock
-correctly. For each conflict or unsupported claim, send one targeted follow-up to the agent best
-placed to answer it. For example:
+Review the reconciliation table in the `/fleet` output. A second cancel that returned 409 tells you
+about the retry, not whether the first cancel moved stock correctly. Follow up on one claim that
+could change the recommendation. For example:
 
 ```text
-Ask @incident-investigator: which commit changed how cancellation moves stock, and which tests did
-that commit remove? Cite the git log output and file lines. Do not edit files.
+Ask @incident-investigator: which commit changed how cancellation moves stock, and which tests did that commit remove? Cite the git log output and file lines. Do not edit files.
 ```
 
 Validate the decisive evidence yourself or with `@verifier`, not with the agent that produced it:
@@ -144,9 +131,8 @@ git log --oneline -- apps/api/src/modules/orders/service.ts
 
 Open the file and line the team cited. Compare each cycle-count difference with the ledger excerpt.
 
-Write the validated cause in `docs/coordination/handoff.md`: the cause, the file, line, and commit
-that support it, and the explanations you rejected. The remediator and Exercise 2 read this file,
-so keep it to what they need.
+Create `docs/coordination/` if needed. Write the validated cause, the decisive evidence, and which
+explanations it rules out in `docs/coordination/handoff.md`. The remediator and Exercise 2 read it.
 
 ### Stage 3: Recommend the remediation
 
@@ -160,17 +146,11 @@ pass after, with their files; which transitions the fix must preserve; the order
 in; and what is out of scope, including any correction of production stock.
 ```
 
-Check the recommendation against the README rules and the evidence. Reject anything aimed at
-latency or retries, and anything that changes inventory data. Ask a follow-up if the recommendation
-is missing a test or a preserved transition. Add the accepted recommendation to `handoff.md`, with
-any decisions that belong to a person. Commit `docs/coordination/handoff.md`; Exercise 2 starts from
-it. Run `/usage` to see what the session consumed.
+Check the recommendation against the README rules and the evidence. Reject anything aimed at latency or retries, and anything that changes inventory data. Ask a follow-up if the recommendation is missing a test or a preserved transition. Add the accepted recommendation to `handoff.md`, with any decisions that belong to a person. Commit `docs/coordination/handoff.md`; Exercise 2 starts from it. Run `/usage` to see what the session consumed.
 
-## 1B: Reflection
+## 1C: Reflection
 
-Your instructor leads a short discussion of these questions. There is nothing to write. Use your
-session history, the `/tasks` view, and your `/usage` figures as evidence. If `/usage` does not show
-a figure for your account, say so rather than estimating it.
+Your instructor leads a short discussion of these questions. Use your session history, the `/tasks` view, and your `/usage` figures as evidence. If `/usage` does not show a figure for your account, say so rather than estimating it.
 
 1. Which parts of this task could a single agent have handled effectively?
 2. Where did coordinating multiple agents add value, and what overhead did it introduce?

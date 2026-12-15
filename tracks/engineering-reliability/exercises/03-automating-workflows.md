@@ -1,8 +1,6 @@
 # Exercise 3: Automating workflows
 
-A reviewer needs a repeatable way to notice pull requests that change stock movement without
-transition coverage. Automate the review prompt, keep the output narrow, and verify that a person can
-inspect what it reports.
+A reviewer needs a repeatable way to notice pull requests that change stock movement without transition coverage. Automate the review prompt, keep the output narrow, and verify that a person can inspect what it reports.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -10,21 +8,19 @@ inspect what it reports.
 > repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (45 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 3A Build an agentic workflow | Trigger a review for stock-moving pull requests | One visible comment mapping transitions to focused tests |
-| 3B Compare automation choices | Assess optional dynamic workflows and Automations | Instructor-led discussion |
+Build a review workflow with one permitted output, observe its result, and discuss when a
+different automation surface would fit.
 
 ## Starting state
 
 - Exercise 2's fix is merged or ready for review, with the transition regression test passing.
-- GitHub Actions and `gh` are available. Install `gh-aw` with
+- GitHub Actions and `gh` are available. Before the timed exercise, install `gh-aw` with
   `gh extension install github/gh-aw` and check `gh aw version`.
 - The gh-aw route requires `COPILOT_GITHUB_TOKEN` configured as a repository secret.
 
-## 3A: Automate the review
+## Build and inspect the workflow (25 minutes)
 
 Create a GitHub Agentic Workflow at `.github/workflows/stock-movement-review.md`. Design its trigger
 around pull requests changing `apps/api/src/modules/orders/**` or
@@ -52,23 +48,16 @@ secret if required:
 gh aw secrets bootstrap
 ```
 
-Commit the Markdown and generated lock file. Open a small pull request that changes order or
-inventory code, then confirm the workflow runs and leaves a reviewable comment. If you cannot
-configure the token, tell your instructor and demonstrate the same review manually with the
-`verifier` agent.
+## Observe the output and compare alternatives (20 minutes)
 
-## 3B: Compare optional surfaces
+Commit the Markdown and generated lock file. Use the Exercise 2 change on a qualifying PR and
+trigger the workflow. Confirm it leaves one reviewable comment. If credentials are unavailable or
+no comment appears in the first 10 minutes of this block, tell your instructor and run the same
+review manually with the read-only `verifier` agent.
 
-Dynamic workflows are optional and may be experimental or account-dependent. If available, try a
-deterministic workflow that runs the relevant tests before asking an agent to summarize results.
-Otherwise run that sequence as one `/fleet` task.
-
-Copilot Automations are also optional and require access for your account or organization. If
-available, schedule a read-only weekly review. Otherwise, add a scheduled trigger to the agentic
-workflow only if the team has a real need for periodic review.
-
-Your instructor leads a short discussion. There is nothing to write. Compare the agentic workflow
-with the dynamic workflow and Automation you tried or read about:
+Use the final five minutes for discussion. Compare the PR-triggered workflow with a dynamic
+workflow that runs deterministic tests before summarizing and an Automation that runs a read-only
+weekly review. Trying either optional surface is outside the timed work.
 
 1. What triggers each one, and which trigger fits a stock-movement review?
 2. Which steps are deterministic, and where does the agent make a judgment?
@@ -78,7 +67,7 @@ with the dynamic workflow and Automation you tried or read about:
 ## You should now have
 
 - [ ] A compiled, read-only stock movement review workflow
-- [ ] One observed workflow run, or the manual verifier review if the token is unavailable
+- [ ] One observed workflow comment, or a manual verifier review if the hosted run is blocked or pending
 - [ ] A view on which automation surface fits this review, and its fallback, from the discussion
 
 Next: [Exercise 4: Guardrails and human control](04-guardrails-and-human-control.md).

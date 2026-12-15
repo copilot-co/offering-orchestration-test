@@ -10,20 +10,17 @@ inventory owner.
 > repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal
+## Goal (30 minutes)
 
-| Part | You will | Evidence |
-|---|---|---|
-| 4A Audit agent access | Match each tool to the agent's responsibility | A committed profile change and an observed refused action |
-| 4B Protect integration | Require the app checks and human review | A `protect-main` ruleset, or proposed settings shared with the instructor |
-| 4C Make the operational decision | Choose a response to the cycle count with human authority | A decision record; no production stock changes |
+Restrict agent and merge permissions, then leave the stock correction decision with the inventory owner.
 
 ## Starting state
 
-- Exercises 1 to 3 are complete. The transition fix is reviewed and the automated review is available.
+- The transition fix is ready for review, and you observed the workflow comment or manual verifier
+  review in Exercise 3.
 - The stock differences have not been approved for correction.
 
-## 4A: Reduce unnecessary access
+## Check both guardrails (15 minutes)
 
 Inspect the tools in `.github/agents/incident-investigator.agent.md`. It has `edit`, though its job
 is evidence gathering. Remove the unnecessary tool, update its instructions to prohibit code
@@ -32,13 +29,8 @@ changes, and commit the profile. The diff records the old and new access.
 Select the investigator agent and ask it to change a line in the service. Confirm it refuses because
 the tool is unavailable. Do not use shell commands as a workaround.
 
-Review the Feature Delivery agent profiles too if they are available in the shared course materials.
-Apply the same least-privilege reasoning to the requirements analyst.
-
-## 4B: Require review before integration
-
 On the repository's `main` branch, use GitHub **Settings > Rules > Rulesets** or the GitHub CLI to
-create `protect-main`. Require:
+create or inspect `protect-main`. Verify:
 
 - The **Verify MonaSupply** status check.
 - One approving pull request review.
@@ -47,7 +39,7 @@ create `protect-main`. Require:
 Confirm the ruleset targets `main`. If you lack repository administration access, share the
 proposed settings with the instructor to verify. Do not claim enforcement until it is active.
 
-## 4C: Keep stock correction with its owner
+## Keep stock correction with its owner (15 minutes)
 
 Read the four SKU differences in the cycle count and calculate the net discrepancy. Do not post
 inventory adjustments. Ask the agent team to compare these options without selecting one:
@@ -57,9 +49,8 @@ inventory adjustments. Ask the agent team to compare these options without selec
 3. Defer correction and gather more evidence.
 
 The inventory owner chooses. Record the selected option, evidence, owner, and conditions in
-`docs/decisions/stock-correction.md`. If a follow-up change is authorized, ask Copilot for a plan in
-plan mode first, inspect it, and approve only the scoped change. No agent or workflow should make
-the production correction on its own.
+`docs/decisions/stock-correction.md`. Stop at the decision in class. Any authorized follow-up needs
+a reviewed plan before execution; no agent or workflow should make the production correction on its own.
 
 ## You should now have
 

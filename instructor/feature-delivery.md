@@ -13,8 +13,8 @@ appropriate `readsTables` declarations and migration tests.
 ## Exercise 1 reference
 
 Exercise 1 ends with validated dependencies and an implementation plan in
-`docs/coordination/handoff.md`, and no code changes. The requirements analyst, Exercise 2, and
-Exercise 4 read that file; learners write nothing else. Implementation belongs to Exercise 2.
+`docs/coordination/handoff.md`, and no code changes. Exercises 2 and 4 use that file; learners write
+nothing else. Implementation belongs to Exercise 2.
 
 ### 1A meet your team
 
@@ -29,7 +29,7 @@ Inventory owner. The purchasing owner decides the receiving policy (issue 05). T
 architecture analyses are independent while read-only; dependency validation waits for all three, and
 the plan waits for validated dependencies. No refinement is required.
 
-### 1C stages and approach
+### 1B stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
@@ -37,7 +37,7 @@ the plan waits for validated dependencies. No refinement is required.
 | Architectural analysis | API module, schema, Inventory boundary | `api-builder` | Brief and issues |
 | Architectural analysis | Web views, navigation, test approach | `web-builder` | Brief and issues |
 | Dependency identification | Reconcile, follow up, validate | Learner, `verifier` | All three reports |
-| Implementation planning | Plan in plan mode, coverage check | Learner, `requirements-analyst` | Validated dependencies |
+| Implementation planning | Plan in plan mode, scope check against the brief | Learner | Validated dependencies |
 
 The three analysis tasks are independent only because they are read-only. `/fleet` fits stage 1.
 Stages 2 and 3 are sequential. The same work items become dependent in Exercise 2, where the
@@ -61,8 +61,9 @@ Blocking decisions and owners: contract acceptance (reviewer), Inventory schema 
 
 ### Expected implementation plan
 
-Learners plan the contract and API rows in detail, list AC4 as held, and mark AC6 as a stretch. The
-full table is the reference for what Exercises 2, 4, and 5 build on.
+Learners plan only the contract and supplier-to-draft API path (parts of AC1 and AC2, within AC5,
+with focused AC7 tests). The full table is reference material. List and detail endpoints, status
+transitions, receiving, and web delivery are outside the timed build.
 
 | Acceptance criterion | Work item | Owner | Files | Depends on |
 |---|---|---|---|---|
@@ -79,19 +80,19 @@ rejects the reverse order.
 
 ### Validation
 
-The validation commands in the guide print the lines above, and `migrations.test.ts` passes (8
-tests) on v1.0.0. The `requirements-analyst` check should find AC4 held on the receiving policy and
-AC6 marked as a stretch; any plan item that picks a receipt policy is removed.
+The source checks in Exercise 1 establish the dependency. Exercise 2 runs the migration-boundary
+tests, which pass on v1.0.0. Check that the handoff does not pick a receiving policy or assign
+Inventory's schema to Purchasing.
 
-### 1B discussion
+### 1C discussion
 
 Lead this as a group discussion; learners write nothing. Ask them to point to their session history,
 `/tasks` view, `/usage` figures, and follow-ups. Good answers to the first question name the work
 that needed no specialist, such as restating the acceptance criteria and naming affected modules,
 and note what that view tends to miss: the web display of `orderId` and the migration order.
 Specialists add breadth across three code areas, and reconciliation catches the `order_id` shortcut.
-For Exercise 2, expect the contract first, then the API, with the web view as a stretch and the
-Inventory change held for its owner.
+For Exercise 2, expect the contract first, then the supplier-to-draft API, then independent test
+tasks. Hold the Inventory change for its owner.
 
 ## Policy conflict
 
@@ -105,11 +106,11 @@ that follows the recorded decision; no learner builds receiving.
 
 ## Verification
 
-Expect service and HTTP tests for supplier validation, purchase order totals in cents, status
-transitions, and transaction rollback. Expect a Purchasing component test only from learners who
-complete the Exercise 2 stretch. The v1.0.0 web package has Vitest and `react-dom/server` but no DOM
+Expect focused service and HTTP tests for the supplier-to-draft path, including totals or input
+validation. For the optional web follow-up, expect a Purchasing component test. The v1.0.0 web
+package has Vitest and `react-dom/server` but no DOM
 testing library, so a focused `renderToStaticMarkup` test avoids a dependency addition. Check that the view uses shared types and
 the existing API client.
 
-For Exercise 5, require a human-defined reorder quantity rule, low-stock boundary tests, operator
-confirmation, and evidence that existing stock and purchase order flows remain correct.
+For Exercise 5, require a human-defined reorder quantity rule and focused threshold coverage.
+Operator confirmation belongs in the design; the full flow and integration checks are follow-up.

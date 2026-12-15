@@ -24,29 +24,17 @@ to Exercise 2.
 | `verifier` | Read-only. Can validate cited lines and the boundary test. |
 
 Gaps: no agent owns Inventory's schema and service, so the ledger reference change needs the
-Inventory owner. The purchasing owner decides the receiving policy (issue 05). No refinement is
-required.
+Inventory owner. The purchasing owner decides the receiving policy (issue 05). The three
+architecture analyses are independent while read-only; dependency validation waits for all three, and
+the plan waits for validated dependencies. No refinement is required.
 
-### 1B single-agent result
-
-A good result restates AC1 to AC8 as evidence, flags the brief and issue 05 conflict, and names the
-affected components: a new Purchasing module, shared contracts, the Inventory service and ledger,
-`app.ts` wiring, and a new web view. It leaves the receiving policy open. Common gaps: components
-named only at module level, the existing `order_id` column not examined, the `moduleSchemas` order
-not mentioned, and no evidence status. Expected unanswered questions include:
-
-- Where does a receipt's purchase order reference live, and who owns that schema change?
-- Which contract types change, and which API and web code consumes them?
-- What order must migrations run in if Inventory references a Purchasing table?
-- How is a component test written with the existing setup?
-
-### 1C stages and approach
+### 1B stages and approach
 
 | Stage | Task | Owner | Depends on |
 |---|---|---|---|
-| Architectural analysis | Contract changes and consumers | `contracts-steward` | 1B components |
-| Architectural analysis | API module, schema, Inventory boundary | `api-builder` | 1B components |
-| Architectural analysis | Web views, navigation, test approach | `web-builder` | 1B components |
+| Architectural analysis | Contract changes and consumers | `contracts-steward` | Brief and issues |
+| Architectural analysis | API module, schema, Inventory boundary | `api-builder` | Brief and issues |
+| Architectural analysis | Web views, navigation, test approach | `web-builder` | Brief and issues |
 | Dependency identification | Reconcile, follow up, validate | Learner, `verifier` | All three reports |
 | Implementation planning | Plan in plan mode, coverage check | Learner, `requirements-analyst` | Validated dependencies |
 
@@ -88,9 +76,9 @@ The validation commands in the guide print the lines above, and `migrations.test
 tests) on v1.0.0. The `requirements-analyst` check should find the AC4 receive action held on the
 receiving policy; any plan item that picks a receipt policy is removed.
 
-Strong reflections use the learner's own time and `/usage` figures and count which 1B questions 1C
-answered. A single agent often covers the API but misses the web display of `orderId` or the
-migration order. Specialists add breadth across three code areas, and reconciliation catches the
+Strong reflections use the learner's own time, `/usage` figures, and follow-ups as evidence. A
+single agent could restate the acceptance criteria and name affected modules, but often misses the
+web display of `orderId` or the migration order. Specialists add breadth across three code areas, and reconciliation catches the
 `order_id` shortcut. For Exercise 2, expect the contract first, then API and web in parallel, with
 the Inventory change held for its owner.
 

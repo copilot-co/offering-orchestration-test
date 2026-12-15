@@ -26,7 +26,7 @@ upstream repository.
 
 | # | Exercise | You will produce |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, single-agent and multi-agent findings, a validated root cause, a remediation recommendation, and a coordination decision |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, coordinated findings, a validated root cause, a remediation recommendation, and a coordination decision |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | A remediation plan, a tested fix, and a passing verification report |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that reports untested stock transitions |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a human-approved stock correction decision, and required checks |

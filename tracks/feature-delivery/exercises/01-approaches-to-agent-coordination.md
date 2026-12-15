@@ -2,10 +2,9 @@
 
 Purchasing staff need purchase orders that connect supplier deliveries to stock changes. Before
 anyone builds the feature, the team needs to know what it would change in MonaSupply, who owns each
-change, and which decisions block which work. Work it out with two approaches: first one agent
-analyzing the business requirements, then a coordinated team of specialists taking the analysis
-through architecture, dependencies, and an implementation plan. Then decide when each approach is
-worth it. You will not implement anything here. Exercise 2 builds from the plan you validate.
+change, and which decisions block which work. A coordinated team of specialists takes the analysis
+through architecture, dependencies, and an implementation plan. Then you decide how to coordinate the
+build. You will not implement anything here. Exercise 2 builds from the plan you validate.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -17,10 +16,9 @@ worth it. You will not implement anything here. Exercise 2 builds from the plan 
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 5 min | Inspect roles, tools, inputs, outputs, and the shared reporting contract | `team-review.md` with gaps and overlaps |
-| 1B Single agent | 6 min | Analyze the business requirements and identify affected components | `single-agent-finding.md` |
-| 1C Coordinated agents | 11 min | Coordinate architectural analysis, dependency identification, and implementation planning | `multi-agent-finding.md` with a validated implementation plan |
-| Reflection | 3 min | Compare the approaches | `decision-record.md` with a coordination choice for Exercise 2 |
+| 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | `team-review.md` |
+| 1B Coordinated agents | 15 min | Coordinate architectural analysis, dependency identification, and implementation planning | `multi-agent-finding.md` with a validated implementation plan |
+| Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
 
 ## Starting state
 
@@ -43,65 +41,46 @@ Read `.github/agents/*.agent.md` and `.github/skills/coordinate-investigation/SK
 you may ask Copilot for a first pass, then check it against the files:
 
 ```text
-Summarize the custom agents in .github/agents/ and the coordinate-investigation skill as one table:
-agent, responsibility, tools, expected inputs, expected output, and what it must not do. Then list
-gaps, overlapping responsibilities, and tool grants broader than the stated responsibility. Cite
-file lines. Do not edit files.
+Summarize the custom agents in .github/agents/ and the coordinate-investigation skill. For each
+agent, give its responsibility and any responsibilities it shares with another agent. Then, for
+taking the supplier purchase order requirements through to an implementation plan, list which tasks
+can run independently and which depend on another agent's output. Cite file lines. Do not edit
+files.
 ```
 
 Record in `docs/coordination/team-review.md`:
 
-| Agent | Responsibility | Tools and boundaries | Inputs | Output | Gap or overlap |
-|---|---|---|---|---|---|
-| | | | | | |
-
-Answer these questions in a sentence each:
-
-- Three agents are builders. What keeps them read-only during analysis and planning?
-- Who owns `packages/contracts/`? Which agent, if any, owns Inventory's tables and service?
-- Who decides the receiving policy, and which agents are told not to?
-- Where does a tool grant exceed what the role needs?
+- **Each agent's responsibility.** One line per agent.
+- **Which responsibilities overlap.** Name the agents and whether the overlap is a problem.
+- **Which tasks can run independently.** These are candidates to run at the same time.
+- **Which tasks depend on another agent's output.** Name the output each one waits for.
 
 Refine a profile only if a deficiency would block this analysis, and note the reason in
-`team-review.md`. Record tool-access problems but leave them for Exercise 4.
+`team-review.md`. If you notice a tool grant broader than an agent's role, note it and leave it for
+Exercise 4.
 
-## 1B: Single agent: analyze the requirements
+## 1B: Coordinated agents: from architecture to a plan
 
-Start a new Copilot CLI session with no custom agent selected. Record the start time, then paste:
+Your team takes the requirements through three stages: three specialists analyze the architecture in
+parallel, you validate the dependencies, and the plan is checked against the brief.
 
-```text
-Work alone. Do not delegate to subagents or custom agents.
-
-Purchasing wants supplier purchase orders in MonaSupply. Analyze the business requirements in
-docs/requirements/supplier-purchase-orders.md and the purchasing issues, and identify which
-MonaSupply components they affect. Use README.md for the architecture and module ownership. Do not
-edit files or choose the receiving policy.
-
-Return: each acceptance criterion restated as observable evidence; conflicts between the brief and
-the issues; for each criterion, the affected components (module, shared contracts, web view) and
-their owners; decisions that need a person; claims marked observed, inferred, or unverified with
-evidence; and a numbered list of unanswered questions about architecture, dependencies, or order of
-work, with what would answer each.
+```mermaid
+flowchart TD
+    A[Feature requirements] --> B[Contracts]
+    A --> C[API]
+    A --> D[Web]
+    B --> E[Validate dependencies]
+    C --> E
+    D --> E
+    E --> F[Implementation plan]
 ```
 
-When it finishes, record the end time and run `/usage`. Save the response, both times, and the usage
-figures in `docs/coordination/single-agent-finding.md`. Then add your own notes:
-
-- Which components did it name at the module level without checking the code?
-- Which questions need someone who knows a specific part of the code, such as contracts, the API
-  schema, or the web views?
-
-Exit the session so the next part starts with fresh usage totals.
-
-## 1C: Coordinated agents: from architecture to a plan
-
-Your team now takes the components and unanswered questions from 1B through three stages. Start a
-new Copilot CLI session and record the start time.
+Start a new Copilot CLI session and record the start time.
 
 ### Plan the stages
 
-In `docs/coordination/multi-agent-finding.md`, map the work before delegating. Assign each 1B
-question to a task.
+In `docs/coordination/multi-agent-finding.md`, map the work before delegating. Use the independent
+and dependent tasks you listed in 1A.
 
 | Stage | Task | Owner | Inputs | Depends on | Output |
 |---|---|---|---|---|---|
@@ -116,7 +95,6 @@ time, and which must wait? Then choose an approach and write one sentence explai
 
 | Approach | Use it when |
 |---|---|
-| One agent, step by step | Each step needs the previous result, or the work is small |
 | Parallel subagents in one session (`/fleet` naming custom agents) | Tasks use different evidence and are reconciled in one place |
 | Separate sessions (`copilot --agent=<name>` per task, or `/orchestrate` in the Copilot app) | Tasks need their own branch, long-lived context, or a different owner |
 
@@ -126,9 +104,9 @@ For parallel subagents, adapt this prompt to your plan:
 
 ```text
 /fleet Analyze how MonaSupply's architecture must change for supplier purchase orders, as described
-in docs/requirements/supplier-purchase-orders.md. Start from the components and unanswered questions
-in docs/coordination/single-agent-finding.md. Use the coordinate-investigation skill. No task edits
-files.
+in docs/requirements/supplier-purchase-orders.md and the purchasing issues. Use README.md for the
+architecture and module ownership, and the coordinate-investigation skill. No task edits files or
+chooses the receiving policy.
 Task 1, @contracts-steward: identify the packages/contracts/ types to add or change and every API and
 web consumer of each changed type.
 Task 2, @api-builder: identify the Purchasing module, its migrations, the moduleSchemas order in
@@ -172,7 +150,7 @@ npm test --workspace @monasupply/api -- migrations.test.ts
 ```
 
 Record the validated dependencies: which work blocks which, which decisions block which work, the
-rejected proposals and why, and who validated them. Mark which 1B questions are now answered.
+rejected proposals and why, and who validated them.
 
 ### Stage 3: Plan the implementation
 
@@ -206,35 +184,22 @@ end time and run `/usage`.
 
 ## Reflection
 
-Write `docs/coordination/decision-record.md`:
+Answer these questions in `docs/coordination/decision-record.md`. Use your start and end times,
+`/usage` figures, prompts, and follow-ups as evidence. If `/usage` does not show a figure for your
+account, write "not observable" rather than estimating it.
 
-| Criterion | Single agent (1B) | Coordinated agents (1C) |
-|---|---|---|
-| Quality and completeness of findings | | |
-| 1B questions answered, and how | | |
-| Execution time, start to result | | |
-| Coordination overhead: planning, prompts, follow-ups, reconciliation | | |
-| Resource consumption from `/usage` | | |
-| Confidence in the final plan, and why | | |
-
-`/usage` reports tokens per model, and AI credits on accounts with token-based billing. If a figure
-is not shown for your account, write "not observable" rather than estimating it.
-
-Then answer:
-
-1. For this feature, when would one agent have been sufficient?
-2. Where did multiple agents add value that justified their overhead, if anywhere?
-3. Which approach will you use to build the feature in Exercise 2, and why? Consider the contract
+1. Which parts of this task could a single agent have handled effectively?
+2. Where did coordinating multiple agents add value, and what overhead did it introduce?
+3. How will you coordinate the implementation in Exercise 2, and why? Consider the contract
    dependency, file ownership, and the decisions that are still open.
 
 Commit `docs/coordination/`. Exercise 2 starts from these files.
 
 ## You should now have
 
-- [ ] A team review naming gaps, overlaps, and the people who own blocking decisions
-- [ ] A single-agent finding with affected components, unanswered questions, time, and usage
+- [ ] A team review of responsibilities, overlaps, and independent and dependent tasks
 - [ ] A staged plan, reconciliation table, targeted follow-up, and validated dependencies
 - [ ] An implementation plan checked against every acceptance criterion
-- [ ] A decision record comparing the approaches and choosing one for Exercise 2
+- [ ] A decision record answering the three reflection questions
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

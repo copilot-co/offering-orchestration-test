@@ -18,7 +18,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Segment | Minutes | Facilitation focus |
 |---|---:|---|
 | Welcome and setup check | 15 | Confirm app checks, selected track, agent profiles, and access |
-| Exercise 1 | 25 | Meet the team; one agent frames the problem, then coordinated specialists carry it to a recommendation or plan |
+| Exercise 1 | 25 | Meet the team, then coordinated specialists carry the problem to a recommendation or plan |
 | Exercise 2 | 55 | Plan from Exercise 1's recommendation or plan, sequence dependent work, check handoffs, and verify |
 | Break | 10 | |
 | Exercise 3 | 35 | Observable automation output and least-privilege permissions |
@@ -60,8 +60,8 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 
 ## Cut lines
 
-- **Exercise 1:** Keep 1B, the reconciliation, and the reflection. In 1A, have the room review the
-  team together in two minutes. In 1C, Engineering Reliability already uses two specialists in stage 1;
+- **Exercise 1:** Keep the reconciliation and the reflection. In 1A, have the room review the
+  team together in two minutes. In 1B, Engineering Reliability already uses two specialists in stage 1;
   Feature Delivery can drop `web-builder` from stage 1, since `api-builder` still surfaces the
   ledger reference conflict. Validation and the stage 3 recommendation or plan are never cut.
 - **Exercise 2:** Keep the remediation or contract plan and the handoff checks. Reduce
@@ -81,7 +81,7 @@ questions, checklists, manifest-driven scenario provisioning, issue form authori
 cap, deterministic repository names, and third-party skill licensing policy.
 
 Adapt the previous launch and incident patterns to MonaSupply and align every track to common
-learning objectives. Retain the single-agent versus multi-agent comparison, parallel and ordered
+learning objectives. Retain parallel and ordered
 coordination, workflow comparison, human checkpoints, and design template. Install agents,
 instructions, and skills through overlays instead of asking learners to create them.
 

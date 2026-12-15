@@ -25,7 +25,7 @@ not add features to MonaSupply upstream.
 
 | # | Exercise | You will produce |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, single-agent and multi-agent findings, a validated implementation plan, and a coordination decision |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, coordinated findings, a validated implementation plan, and a coordination decision |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Accepted contracts, tested supplier and purchase order API, and Purchasing view |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that maps purchase order acceptance criteria to evidence |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and approved receiving behavior |

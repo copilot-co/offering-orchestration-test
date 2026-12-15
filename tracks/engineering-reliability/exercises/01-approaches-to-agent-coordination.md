@@ -1,10 +1,10 @@
 # Exercise 1: Approaches to agent coordination
 
 The warehouse needs reliable stock counts before it can safely confirm orders. A cycle count found
-MonaSupply showing more stock than the shelf for four SKUs. Look for the error with two approaches:
-first one agent investigating the initial failure, then a coordinated team of specialists taking the
-investigation through to a root cause and a remediation recommendation. Then decide when each
-approach is worth it. You will not change code here. Exercise 2 implements the recommendation.
+MonaSupply showing more stock than the shelf for four SKUs. A coordinated team of specialists takes
+the investigation from evidence through to a root cause and a remediation recommendation. Then you
+decide how to coordinate the fix. You will not change code here. Exercise 2 implements the
+recommendation.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -16,10 +16,9 @@ approach is worth it. You will not change code here. Exercise 2 implements the r
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 5 min | Inspect roles, tools, inputs, outputs, and the shared reporting contract | `team-review.md` with gaps and overlaps |
-| 1B Single agent | 6 min | Investigate the initial failure and identify unanswered questions | `single-agent-finding.md` |
-| 1C Coordinated agents | 11 min | Coordinate evidence gathering, root-cause analysis, and remediation recommendations | `multi-agent-finding.md` with a validated cause and recommendation |
-| Reflection | 3 min | Compare the approaches | `decision-record.md` with a coordination choice for Exercise 2 |
+| 1A Meet your team | 6 min | Map each agent's responsibility, overlaps, and which tasks are independent or dependent | `team-review.md` |
+| 1B Coordinated agents | 15 min | Coordinate evidence gathering, root-cause analysis, and a remediation recommendation | `multi-agent-finding.md` with a validated cause and recommendation |
+| Reflection | 4 min | Assess the coordination and choose an approach for Exercise 2 | `decision-record.md` |
 
 ## Starting state
 
@@ -51,62 +50,43 @@ Read `.github/agents/*.agent.md` and `.github/skills/coordinate-investigation/SK
 you may ask Copilot for a first pass, then check it against the files:
 
 ```text
-Summarize the custom agents in .github/agents/ and the coordinate-investigation skill as one table:
-agent, responsibility, tools, expected inputs, expected output, and what it must not do. Then list
-gaps, overlapping responsibilities, and tool grants broader than the stated responsibility. Cite
-file lines. Do not edit files.
+Summarize the custom agents in .github/agents/ and the coordinate-investigation skill. For each
+agent, give its responsibility and any responsibilities it shares with another agent. Then, for
+investigating a stock discrepancy through to a remediation recommendation, list which tasks can run
+independently and which depend on another agent's output. Cite file lines. Do not edit files.
 ```
 
 Record in `docs/coordination/team-review.md`:
 
-| Agent | Responsibility | Tools and boundaries | Inputs | Output | Gap or overlap |
-|---|---|---|---|---|---|
-| | | | | | |
-
-Answer these questions in a sentence each:
-
-- Which agent reads git history and source? Which needs a running API?
-- Which agent can recommend a fix, and what must it have before it does?
-- Which part of the incident has no agent owner and belongs to a person?
-- Where does a tool grant exceed what the role needs?
+- **Each agent's responsibility.** One line per agent.
+- **Which responsibilities overlap.** Name the agents and whether the overlap is a problem.
+- **Which tasks can run independently.** These are candidates to run at the same time.
+- **Which tasks depend on another agent's output.** Name the output each one waits for.
 
 Refine a profile only if a deficiency would block this investigation, and note the reason in
-`team-review.md`. Record tool-access problems but leave them for Exercise 4.
+`team-review.md`. If you notice a tool grant broader than an agent's role, note it and leave it for
+Exercise 4.
 
-## 1B: Single agent: investigate the initial failure
+## 1B: Coordinated agents: from evidence to recommendation
 
-Start a new Copilot CLI session with no custom agent selected. Record the start time, then paste:
+Your team takes the incident through three stages: two specialists gather evidence in parallel, you
+validate the root cause, and the remediator recommends a fix.
 
-```text
-Work alone. Do not delegate to subagents or custom agents.
-
-Warehouse staff found MonaSupply showing more stock than the shelf for four SKUs. Investigate this
-initial failure using the incident issues, the files in docs/incidents/stock-drift/, and the order
-rules in README.md. Do not edit files, start servers, or post inventory adjustments.
-
-Return: which SKUs and quantities are affected; what the cycle count, request log, and ledger
-excerpt each show; your initial hypotheses, each marked observed, inferred, or unverified with
-evidence; what the slow order reads and repeated cancels do and do not explain; and a numbered list
-of unanswered questions, with the evidence or test that would answer each.
+```mermaid
+flowchart TD
+    A[Stock discrepancy] --> B[Incident investigator]
+    A --> C[Ledger auditor]
+    B --> D[Validate root cause]
+    C --> D
+    D --> E[Remediation recommendation]
 ```
 
-When it finishes, record the end time and run `/usage`. Save the response, both times, and the usage
-figures in `docs/coordination/single-agent-finding.md`. Then add your own notes:
-
-- Which questions could this agent have answered by itself with more time or a broader prompt?
-- Which questions need a different kind of evidence, such as git history or a running API?
-
-Exit the session so the next part starts with fresh usage totals.
-
-## 1C: Coordinated agents: from evidence to recommendation
-
-Your team now takes the unanswered questions from 1B through three stages. Start a new Copilot CLI
-session and record the start time.
+Start a new Copilot CLI session and record the start time.
 
 ### Plan the stages
 
-In `docs/coordination/multi-agent-finding.md`, map the work before delegating. Assign each 1B
-question to a task.
+In `docs/coordination/multi-agent-finding.md`, map the work before delegating. Use the independent
+and dependent tasks you listed in 1A.
 
 | Stage | Task | Owner | Inputs | Depends on | Output |
 |---|---|---|---|---|---|
@@ -120,7 +100,6 @@ time, and which must wait? Then choose an approach and write one sentence explai
 
 | Approach | Use it when |
 |---|---|
-| One agent, step by step | Each step needs the previous result, or the work is small |
 | Parallel subagents in one session (`/fleet` naming custom agents) | Tasks use different evidence and are reconciled in one place |
 | Separate sessions (`copilot --agent=<name>` per task, or `/orchestrate` in the Copilot app) | Tasks need their own branch, long-lived context, or a different owner |
 
@@ -130,11 +109,12 @@ For parallel subagents, adapt this prompt to your plan:
 
 ```text
 /fleet Gather evidence on why MonaSupply shows more stock than the shelf for the four SKUs in
-docs/incidents/stock-drift/cycle-count-2026-12-11.csv. Start from the unanswered questions in
-docs/coordination/single-agent-finding.md. Use the coordinate-investigation skill. No task edits files.
+docs/incidents/stock-drift/cycle-count-2026-12-11.csv. Use the coordinate-investigation skill. No
+task edits files, starts servers, or posts inventory adjustments.
 Task 1, @incident-investigator: from the incident issues, docs/incidents/stock-drift/,
-docs/releases/, git history, and source code, rank hypotheses with supporting and disconfirming
-evidence.
+docs/releases/, git history, and source code, state which SKUs and quantities are affected and rank
+hypotheses with supporting and disconfirming evidence, including what the slow order reads and
+repeated cancels do and do not explain.
 Task 2, @ledger-auditor: run node scripts/incident/exercise-transitions.mjs against the API at
 http://127.0.0.1:3001 and compare every path with the order rules in README.md.
 Return each report separately, then one reconciliation table of agreements, contradictions, and
@@ -170,8 +150,7 @@ git log --oneline -- apps/api/src/modules/orders/service.ts
 ```
 
 Open the file and line the team cited. Compare each cycle-count difference with the ledger excerpt.
-Record the validated cause, the rejected explanations, and who validated it. Mark which 1B questions
-are now answered.
+Record the validated cause, the rejected explanations, and who validated it.
 
 ### Stage 3: Recommend the remediation
 
@@ -192,35 +171,22 @@ decisions that belong to a person. Record the end time and run `/usage`.
 
 ## Reflection
 
-Write `docs/coordination/decision-record.md`:
+Answer these questions in `docs/coordination/decision-record.md`. Use your start and end times,
+`/usage` figures, prompts, and follow-ups as evidence. If `/usage` does not show a figure for your
+account, write "not observable" rather than estimating it.
 
-| Criterion | Single agent (1B) | Coordinated agents (1C) |
-|---|---|---|
-| Quality and completeness of findings | | |
-| 1B questions answered, and how | | |
-| Execution time, start to result | | |
-| Coordination overhead: planning, prompts, follow-ups, reconciliation | | |
-| Resource consumption from `/usage` | | |
-| Confidence in the final recommendation, and why | | |
-
-`/usage` reports tokens per model, and AI credits on accounts with token-based billing. If a figure
-is not shown for your account, write "not observable" rather than estimating it.
-
-Then answer:
-
-1. For this incident, when would one agent have been sufficient?
-2. Where did multiple agents add value that justified their overhead, if anywhere?
-3. Which approach will you use for the remediation in Exercise 2, and why? Consider dependency
-   order and which files each task would change.
+1. Which parts of this task could a single agent have handled effectively?
+2. Where did coordinating multiple agents add value, and what overhead did it introduce?
+3. How will you coordinate the implementation in Exercise 2, and why? Consider dependency order and
+   which files each task would change.
 
 Commit `docs/coordination/`. Exercise 2 starts from these files.
 
 ## You should now have
 
-- [ ] A team review naming gaps, overlaps, and the person who owns stock correction
-- [ ] A single-agent finding with hypotheses, unanswered questions, time, and usage
+- [ ] A team review of responsibilities, overlaps, and independent and dependent tasks
 - [ ] A staged plan, reconciliation table, targeted follow-up, and validated root cause
 - [ ] An accepted remediation recommendation with tests, order, and scope
-- [ ] A decision record comparing the approaches and choosing one for Exercise 2
+- [ ] A decision record answering the three reflection questions
 
 Next: [Exercise 2: Coordinating multiple agents](02-coordinating-multiple-agents.md).

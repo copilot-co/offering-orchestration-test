@@ -45,7 +45,7 @@ flowchart LR
 ## Files and agent roles
 
 The setup step installs `incident-investigator`, `ledger-auditor`, `remediator`, and the shared
-read-only `verifier`. The investigator ranks hypotheses from the incident artifacts; the auditor
+`verifier` for independent, no-edit verification. The investigator ranks hypotheses from the incident artifacts; the auditor
 reproduces stock movements; the remediator fixes only the confirmed defect. Investigating agents
 report in the format defined by the shared `coordinate-investigation` skill. The agent profiles are
 starting configurations to evaluate, not unquestionable authorities.

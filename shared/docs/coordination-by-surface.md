@@ -16,9 +16,9 @@ Two separate choices decide how a session behaves:
 
 | Execution environment | Where the work runs | How you select it | Continues on other surfaces |
 |---|---|---|---|
-| This computer | Your machine and checkout, including `localhost` | Default in CLI; **This computer** in the app | No. History can sync for view-only sharing. CLI `/remote` lets you steer the local session from GitHub.com where policy allows; the work still runs locally. |
+| This computer | Your machine and checkout, including `localhost` | Default in CLI; **This computer** in the app | Does not migrate. CLI `/remote` can let you steer it remotely where policy allows; the work still runs locally. |
 | Local sandbox | Your machine, with restricted file, network, and credential access | App `/sandbox on`; project settings | No |
-| Cloud sandbox | A GitHub-hosted environment | **Cloud** in the app or GitHub.com; <kbd>Ctrl</kbd>+<kbd>E</kbd> before the first CLI message | Yes. Follow and steer the same session from the app, CLI, GitHub.com, or GitHub Mobile. |
+| Cloud sandbox | A GitHub-hosted environment | **Cloud** in the app or GitHub.com; <kbd>Ctrl</kbd>+<kbd>E</kbd> before the first CLI message | Yes, on eligible accounts. Follow and steer the same session from supported clients. |
 | Cloud agent task | GitHub-hosted, works on a branch and can open a pull request | Assign an issue or start a task on GitHub.com; CLI `/delegate` | Yes. Track it at [github.com/copilot](https://github.com/copilot) and in the CLI Sessions tab. |
 
 Practical consequences for this training:
@@ -26,6 +26,9 @@ Practical consequences for this training:
 - A cloud session's `localhost` is not your computer. It cannot reach the MonaSupply API you
   started locally. Run local-only checks in your prepared checkout and paste the command and output.
 - A cloud session needs the scenario branch, including `.github/agents/`, pushed to GitHub.
+- The [connected cloud experience](https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/)
+  is generally available with paid Copilot plans, subject to organization and enterprise policy.
+  Session continuity does not give every client the same commands.
 - Cloud sessions are not available for GitHub Enterprise Server or Azure DevOps repositories. Use
   local sessions there.
 - To continue a local session elsewhere, ask Copilot for a short handoff summary and paste it into
@@ -81,7 +84,9 @@ is in preview. CLI remote control depends on organization policy.
 1. **Select agents.** Use `/agent`, start with `copilot --agent=NAME`, or name the agent in the
    prompt, for example `Use the verifier agent to ...`.
 2. **Parallel work.** Plan first (<kbd>Shift</kbd>+<kbd>Tab</kbd> or `/plan`). Then use
-   `/fleet PROMPT` for independent tasks and name the custom agent for each.
+   `/fleet PROMPT` for independent tasks and name the custom agent for each. Check the actual
+   assignments rather than assuming Copilot delegated. Repeat critical scope constraints in each
+   brief: the CLI does not give custom subagents the session's repository instructions by default.
 3. **Sequential work.** Run one stage per prompt in the main session. Do not include a dependent
    stage in the same `/fleet` prompt as the work it waits for.
 4. **Handoffs.** Name sessions with `/rename`. Return with `/resume` or `copilot --resume=NAME`.
@@ -96,8 +101,9 @@ is in preview. CLI remote control depends on organization policy.
 1. **Select agents.** Use `/agent`, or name the agent in the prompt.
 2. **Parallel work.** Use `/fleet PROMPT` in an active session for independent tasks.
 3. **Orchestrated work.** Use `/orchestrate PROMPT` to have the session create and guide child
-   sessions. State the dependency order and the checkpoints where it must stop for your approval.
-   Open each child session from the sidebar to read its assignment, conversation, and changes.
+   sessions. State the dependency order and ask it to pause for approval. A prompt is not an
+   enforced gate. If you cannot observe the pause, assign only the current stage and issue the
+   next assignment yourself after review. Open child sessions from the sidebar to inspect them.
 4. **Sequential work.** Use **Plan** mode and approve the plan before it runs.
 5. **Handoffs.** Cloud sessions can be opened from any client. For local sessions, use a handoff
    brief or `/fork` to branch the conversation.
@@ -112,7 +118,8 @@ is in preview. CLI remote control depends on organization policy.
 2. **Select agents.** Open the agent dropdown in the prompt box and choose the named custom agent.
 3. **Parallel work.** Start one session per independent task, each with its agent and the same
    shared context.
-4. **Sequential work.** Ask for a plan without edits first. Start a dependent session only after
+4. **Sequential work.** Ask for a plan without edits first. Sessions do not automatically open
+   pull requests. Start a dependent session only after
    you accept the previous result, with the integrated branch as its base.
 5. **Handoffs.** Bring each session's result into your main session as a handoff brief, or steer a
    session with a follow-up prompt.
@@ -149,6 +156,8 @@ Whatever the surface, confirm these before you accept a result:
 - [Speeding up task completion with `/fleet`](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion)
 - [Copilot CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 - [Invoking custom agents in Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/invoke-custom-agents)
+- [About custom agents and subagents in Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-custom-agents)
+- [Allowing and denying tool use](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools)
 - [Delegating tasks to Copilot from the CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/delegate-tasks-to-cca)
 - [Working with multiple Copilot CLI sessions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions)
 - [Working with agent sessions in the Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions)

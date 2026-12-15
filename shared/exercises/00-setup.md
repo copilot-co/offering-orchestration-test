@@ -1,12 +1,12 @@
 # Exercise 0: Setup
 
-Choose a MonaSupply track and prepare a working copy at the version the scenarios target. Both
-tracks use the same five exercises and the same learning objectives.
+Complete this setup before class. Choose a MonaSupply track and prepare a working copy at the
+version the scenarios target. Both tracks use the same five exercises and learning objectives.
 
 <!-- provisioned-note -->
-> **If your trainer provisioned your repository**, the scenario, agent system, and guides are already
-> included. Check the required tools, then run the verification commands in the selected track's
-> `track.json` from the MonaSupply repository root before Exercise 1.
+> **If your trainer provisioned your repository**, follow its `training/README.md` first. The
+> scenario files and agents are included; fork and Docker attendees may still need to create the
+> scenario issues. Do not follow the personal-copy setup below.
 <!-- provisioned-note -->
 
 ## Prerequisites
@@ -19,15 +19,17 @@ tracks use the same five exercises and the same learning objectives.
 | Git and [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, issues, pull requests, CI, rulesets, and agentic workflows | `gh auth status` |
 | One Copilot surface | Every exercise | See the options below |
 
-Choose one Copilot surface and keep it for the course:
+Choose one primary Copilot surface for the course. Keep a terminal in your prepared checkout
+regardless of which client you use:
 
 | Surface | Covers | Check |
 |---|---|---|
 | GitHub Copilot app | Every exercise, including `/orchestrate`, Exercise 3B automations, and dynamic workflows | Check feature access in the app |
 | Copilot CLI (`copilot`) | Every exercise except Exercise 3B, which needs the app or its fallback | `copilot --version` |
-| [Copilot on the web](https://github.com/copilot) | Exercises 1, 2, 4, and 5, and writing the Exercise 3A workflow; Exercise 3B needs the app or its fallback | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
+| [Copilot on the web](https://github.com/copilot) | Exercises 1, 2, 4, and 5, and writing the Exercise 3A workflow; use your checkout to compile and run local checks; 3B needs the app or its fallback | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
 
-If you want to do every hands-on activity without switching clients, choose the Copilot app.
+If you want one Copilot client for every hands-on activity, choose the Copilot app and use its
+terminal or your own for `git`, `gh`, and application checks.
 GitHub CLI (`gh`) and Copilot CLI (`copilot`) are separate tools. The
 [coordination by surface guide](../docs/coordination-by-surface.md) explains the difference and
 what each Copilot surface supports.
@@ -105,9 +107,10 @@ uses `--app <path>`, then `TRAINING_APP_DIR`, then the current directory to find
    node "$TRAINING_DIR/scripts/training.mjs" setup <track>
    ```
 
-   Select `engineering-reliability` or `feature-delivery`. The command requires a clean working
-   tree. It adds overlays and commits them; with GitHub access, it also creates the track labels
-   and issues. Read the selected track README for its starting state.
+   Select `engineering-reliability` or `feature-delivery`. Confirm `git remote -v` shows your
+   learner fork as `origin`, and enable Issues and Actions in that fork. Run setup once from a
+   clean working tree. It commits and pushes the overlays and creates labels and issues in
+   `origin`. Read the selected track README for its starting state.
 
 ## MonaSupply architecture
 

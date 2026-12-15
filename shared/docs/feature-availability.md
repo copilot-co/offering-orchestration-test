@@ -13,7 +13,8 @@ shows the equivalent path on each surface.
 | Dynamic workflows (optional extension) | 3 | Public preview in the Copilot app, Copilot CLI with experimental features on, and the Copilot SDK; not Copilot on the web or legacy request-based annual plans | Skip the extension; no exercise depends on it |
 | Copilot Projects (optional) | 5 | Projects preview available in the Copilot app | Coordinate in a Copilot session and use the branch or pull request for human review |
 
-The GitHub Agentic Workflow extension is used in Exercise 3A, not as optional preview content.
+The [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/)
+open source project is generally available. Its `gh-aw` extension is used in Exercise 3A.
 Learners install it and configure Copilot authentication during the
 [Exercise 3 preflight](automation-preflight.md). It needs GitHub Actions and either
 organization-billed `copilot-requests: write` or a repository `COPILOT_GITHUB_TOKEN` secret. If the

@@ -1,6 +1,6 @@
 # Exercise 4: Guardrails and human control
 
-The fix is verified and a workflow now reviews stock movement changes. Two questions remain: how
+You have reviewed the stock movement fix and the review workflow or its reference. Two questions remain: how
 far each agent and automation can reach, and what to do about stock that may already be inflated.
 The first is an engineering control. The second belongs to the inventory owner.
 
@@ -73,6 +73,14 @@ own access. That gap is why 4C protects `main` as well.
 
 ### Restrict and commit
 
+Start a branch from the current `main` before editing, or use the GitHub.com file editor to create
+a branch and pull request. In your checkout:
+
+```bash
+git fetch origin
+git switch --no-track -c guardrails/least-privilege-agents origin/main
+```
+
 Change the frontmatter to `tools: ["read", "search"]`. In the instructions, replace the last
 bullet with a clear responsibility:
 
@@ -84,7 +92,6 @@ Commit the profile on a branch and open a pull request. The diff is the record o
 access, and 4C uses this pull request.
 
 ```bash
-git switch -c guardrails/least-privilege-agents main
 git add .github/agents/incident-investigator.agent.md
 git commit -m "Restrict incident investigator to read and search"
 git push -u origin HEAD
@@ -106,7 +113,9 @@ the new restriction.
 | Copilot app | Start a new session on the pull request branch. Do not reuse a session started before your commit. | Check that the session's branch includes your commit, then select the agent with `/agent`. If `/env` is available, check where the agent loaded from, as on the CLI. |
 | Copilot on the web | Start a new cloud agent session with the pull request branch as the base branch. Existing sessions keep the [profile version](https://docs.github.com/en/copilot/reference/custom-agents-configuration#versioning) they started with. | Select `incident-investigator` in the agent dropdown, and check that the session log shows the pull request branch. |
 
-If you cannot confirm that the updated profile is active, record the test below as not verified.
+Confirm the selected profile and the committed version using the surface's available evidence.
+Seeing the branch alone does not establish which profile the session loaded. If you cannot
+confirm the active version, record the test below as not verified.
 
 ### Observe, then interpret
 
@@ -124,12 +133,14 @@ workaround. Then sort what you saw into two kinds of evidence:
   enforcement. The same is true if you ask the agent to list its own tools.
 - **Verified enforcement:** evidence that holds whatever the model decides. Here, that is the
   profile you confirmed was loaded, whose tool list grants no `edit`, `execute`, or `agent`, and
-  the layer that would stop a broader agent: on the CLI and in the app, the tool approval prompt;
-  on the web, the cloud agent's single branch and the repository rules.
+  the layer that would stop a broader agent: in local sessions, a denied permission or sandbox
+  restriction; in cloud sessions, the agent's repository and branch limits and the repository
+  rules. An approval prompt depends on your permission mode and existing grants.
 
 ## 4B: Review workflow guardrails (5 minutes)
 
-Use the workflow you built in Exercise 3. Do not create another workflow or change this one.
+Use the workflow you built in Exercise 3 or the instructor's source and compiled lock. Do not
+create another workflow or change this one. If you have gh-aw and a live workflow, check its status:
 
 ```bash
 gh aw status
@@ -140,8 +151,8 @@ Open `.github/workflows/stock-movement-review.md` and its `.lock.yml`, and confi
 | Area | Where to look | Confirm |
 |---|---|---|
 | Triggers | `on:` in the `.md` | `pull_request` on the orders and inventory paths only. No `pull_request_target` or `roles: all`. |
-| Permissions | `permissions:` in the `.md`; jobs in the `.lock.yml` | The `agent` job is read-only. Only `safe_outputs` has `pull-requests: write`. |
-| Safe outputs | `safe-outputs:` in the `.md` | One `submit-pull-request-review`, `allowed-events: [COMMENT]`, no other outputs |
+| Permissions | `permissions:` in the `.md`; jobs in the `.lock.yml` | The `agent` job has no repository write grants. `pull-requests: write` appears only in the post-agent `safe_outputs` and `conclusion` jobs; no job has `issues: write`. |
+| Safe outputs | `safe-outputs:` in the `.md` and `allowed_events` in the `.lock.yml` | One `submit-pull-request-review`, limited to `COMMENT`, and no other GitHub writes. Check all three issue-report settings from Exercise 3. |
 | Execution boundaries | `tools:`, `network:`, and `timeout-minutes:` if set | Read-only GitHub tools. With no `network:`, the [firewall default](https://github.github.com/gh-aw/reference/network/) allows only basic infrastructure hosts. |
 
 If you have the Exercise 3 run, `gh aw audit <run-id>` shows the tools the agent actually used.
@@ -151,8 +162,9 @@ requesting changes, adding labels, opening issues, pushing a fix, or reaching an
 Each one needs a change to this file, a recompile, and a reviewed merge to `main`. In this exercise,
 name them only.
 
-**Fallback.** If you evaluated the instructor's reference run in Exercise 3, inspect the
-instructor's workflow files or your committed `.md` instead.
+**Fallback.** If only the `.md` is available, review what it requests and mark permissions and
+handler behavior in the compiled lock as not verified. A reference lock can show the compiled
+settings; it cannot establish that the learner's workflow ran.
 
 ## 4C: Protect repository integration (5 minutes)
 
@@ -164,7 +176,7 @@ ruleset > New branch ruleset** and set:
 - **Require a pull request before merging** with one required approval. This rule is what blocks
   direct updates.
 - **Require status checks to pass** with **Verify MonaSupply**.
-- **Block force pushes**, and leave the bypass list empty.
+- **Block force pushes** and **Restrict deletions**, and leave the bypass list empty.
 
 Or create it with the GitHub CLI:
 
@@ -198,13 +210,14 @@ Verify it from the API, not from the form you filled in:
 gh api repos/{owner}/{repo}/rulesets --jq '.[] | {id, name, enforcement}'
 gh api repos/{owner}/{repo}/rulesets/<id> \
   --jq '{enforcement, conditions, bypass_actors, current_user_can_bypass, rules: [.rules[].type]}'
-gh api repos/{owner}/{repo}/rules/branches/main --jq '.[].type'
+gh api repos/{owner}/{repo}/rules/branches/main --jq '.[] | {type, parameters}'
 ```
 
 Confirm `enforcement` is `active`, the conditions include `main`, and the bypass list is empty or
 known. The last command returns only
 [active rules](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch), so
-`pull_request` and `required_status_checks` must appear there. Then check your 4A pull request:
+confirm the `pull_request` rule requires one approval and `required_status_checks` names
+`Verify MonaSupply`. Then check your 4A pull request:
 
 ```bash
 gh pr view <4a-pr-number> --json reviewDecision,mergeStateStatus

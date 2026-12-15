@@ -190,7 +190,8 @@ function parseIssue(file) {
     if (key.trim()) meta[key.trim()] = rest.join(":").trim();
   }
   const labels = (meta.labels ?? "").replace(/^\[|\]$/g, "").split(",").map((s) => s.trim()).filter(Boolean);
-  return { title: meta.title, labels, body: match[2].trim() };
+  const title = meta.title?.startsWith('"') ? JSON.parse(meta.title) : meta.title;
+  return { title, labels, body: match[2].trim() };
 }
 
 // ---------- commands ----------
@@ -218,6 +219,8 @@ function cmdSetup(id, flags) {
   const remote = !flags.local;
 
   if (remote) {
+    // Keep GitHub writes and git pushes in the same learner repository, not upstream.
+    run("gh", ["repo", "set-default", "origin"], { cwd: app });
     for (const label of manifest.labels ?? []) {
       run("gh", ["label", "create", label.name, "--color", label.color, "--description", label.description ?? "", "--force"], { cwd: app });
     }

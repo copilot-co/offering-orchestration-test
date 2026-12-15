@@ -75,13 +75,15 @@ session in your MonaSupply checkout on a new branch:
 git switch -c automation/purchasing-acceptance main
 ```
 
-On Copilot on the web, use the **Agents** tab of your repository; Copilot opens a pull request,
-which you check out locally with `gh pr checkout` to compile.
+On Copilot on the web, use the **Agents** tab of your learner repository. After reviewing the
+source diff, create the workflow PR from the session and check it out with `gh pr checkout` to
+compile. If the PR already exists, push the compiled changes to its branch rather than opening
+a second PR.
 
 Give Copilot the business requirements and let it write the workflow:
 
 ```text
-Create a workflow for GitHub Agentic Workflows using https://raw.githubusercontent.com/github/gh-aw/main/create.md
+Create a workflow for GitHub Agentic Workflows using https://raw.githubusercontent.com/github/gh-aw/v1.4.8/create.md
 
 The purpose of the workflow is to review MonaSupply Purchasing pull requests for evidence that
 supports each acceptance criterion. Name it purchasing-acceptance.
@@ -159,18 +161,23 @@ git push -u origin HEAD
 gh pr create --fill --base main
 ```
 
-Merge this pull request. It changes only `.github/workflows/`, so the workflow does not review
-itself. From now on, the workflow belongs to the repository: anyone who wants to change what it can
-do opens a pull request that someone reviews.
+Have a person review and merge this pull request. It changes only `.github/workflows/`, so the
+workflow does not review itself. It belongs to the repository: anyone who wants to change what it can
+do opens a pull request that someone reviews. If merging is blocked, do not bypass the controls;
+continue to 3B and evaluate the reference output on your return.
 
 ### Start the run (1 minute)
 
-Update your Exercise 2 pull request so it runs against the new workflow:
+Once the workflow is on `main`, update your Exercise 2 pull request in the same learner repository.
+If you kept a reviewed branch, open its pull request now instead.
 
 ```bash
 gh pr update-branch <exercise-2-pr-number>
 gh aw status
 ```
+
+If the branch is already up to date and no run starts, close and reopen your own Exercise 2 PR to
+fire the `reopened` trigger. Do not retry on an unrelated PR.
 
 Do not wait for the run. Go to [3B](#3b-copilot-automations-15-minutes) now, and come back to
 [Evaluate the review](#evaluate-the-review-5-minutes) when your automation is evaluated.
@@ -180,24 +187,26 @@ Do not wait for the run. Go to [3B](#3b-copilot-automations-15-minutes) now, and
 Check the run in the **Actions** tab, or list it and audit it if you have time:
 
 ```bash
-gh run list --workflow purchasing-acceptance.lock.yml --limit 1
+gh run list --workflow purchasing-acceptance.lock.yml --event pull_request --branch <exercise-2-branch> --limit 1
 gh aw audit <run-id>
 ```
 
 Evaluate the review on the pull request against the business outcome: reviewers see which
 acceptance criteria a Purchasing change actually evidences, and policy stays with its owner.
 
-1. **Is it right?** Confirm the pull request has one review in the **Comment** state and nothing
-   else from the workflow. Open one cited test. Does it show what the review claims, and is AC4
+1. **Is it right?** Confirm this run posted one review in the **Comment** state and made no other
+   GitHub writes. Open one cited test. Does it show what the review claims, and is AC4
    left to a person?
 2. **Does it serve the outcome?** Would a reviewer trust this table enough to skip their own
    mapping? A person still decides whether to merge.
 
-**Fallback: reference output.** If the secret or Actions is unavailable, or no review has
-appeared when you return from 3B, tell your instructor. Evaluate the instructor's run with
-`gh aw audit <run-url>` if one is shared, or the reference output below, with the same two
-questions. Keep your workflow committed; it runs once access is fixed. Record your result as
-"evaluated reference output", not as a live run.
+**Fallback: reference output.** If there is no suitable Exercise 2 PR, the workflow cannot be
+merged or run, or no review has appeared when you return from 3B, tell your instructor. Use the
+same two questions to evaluate an accessible instructor run (`gh aw audit <run-url>`) or the
+sample below. If you don't have the learner tests, ask for the corresponding reference diff or
+check one claim against the brief and identify evidence you would need. For 4B, keep your compiled
+files if available; otherwise use the instructor's source and lock. Record "evaluated reference
+output", not a live run.
 
 <details>
 <summary>Reference output (sample, not from your repository)</summary>
@@ -300,10 +309,11 @@ disabled or delete it after class so scheduled runs stop.
 ### Fallback: manual run
 
 If your organization, plan, or environment does not support automations, tell your instructor.
-Paste the same prompt into an ordinary Copilot session on any surface, with the `verifier` agent,
-and evaluate the answer with the same two questions. This is a manual run, not an automation:
-nothing will run again on a schedule. Your instructor will show a shared cloud automation in a
-private rehearsal repository so you can see its trigger, tools, type, and run history.
+Use the same prompt in an ordinary Copilot session and evaluate the answer with the same two
+questions. Select `verifier` where it is available. If the session cannot read the learner repo's
+issues and PRs, run the read-only `gh` queries in your checkout and supply the results rather
+than expanding access. Nothing will run again on a schedule. Your instructor will show a shared
+cloud automation or walk through its settings and reference output.
 
 ## 3C: Reflection and comparison (5 minutes)
 
@@ -343,8 +353,8 @@ Then answer:
 
 ## You should now have
 
-- [ ] A compiled `purchasing-acceptance` workflow (`.md` and `.lock.yml`) on `main`, limited to one
-      COMMENT review
+- [ ] A reviewed `purchasing-acceptance` source and compiled lock, limited to one COMMENT review;
+      on `main` for the live route, or reviewed using the instructor's files if blocked
 - [ ] One evaluated review on the Exercise 2 pull request, or an evaluated reference output
 - [ ] A `purchasing-status` automation run once and evaluated, or an evaluated manual run with the
       instructor demonstration
@@ -367,18 +377,18 @@ feature is unavailable or has changed.
 > [Dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows)
 > are in public preview and subject to change. They run in the Copilot app, Copilot CLI, and the
 > Copilot SDK, not Copilot on GitHub.com. Copilot Pro and Pro+ subscribers on existing annual plans
-> with legacy request-based billing do not have access. In Copilot CLI, turn on experimental
-> features with `/experimental on` or start with `copilot --experimental`.
+> with legacy request-based billing do not have access. For the CLI example, start with
+> `copilot --experimental`.
 
 A dynamic workflow is a process defined in code that runs in your session. The code fixes the
 stages, which can run in sequence or in parallel, and agents do the parts that need judgment.
 Agents can return structured results for later stages, check each other's findings, and pause at a
-checkpoint for you. Unlike 3A, it runs when you ask, on your machine, with your session's
-permissions. In a session on your Exercise 2 branch:
+checkpoint for you. Unlike 3A, this example starts on request in your local session, with that
+session's permissions. Fetch `origin/main` and open a local session on your Exercise 2 branch:
 
 ```text
 Create a dynamic workflow named purchasing-acceptance-evidence.
-1. List files changed against main with git diff --name-only. If none are under
+1. List committed branch changes with git diff --name-only origin/main...HEAD. If none are under
    apps/api/src/modules/purchasing/ or packages/contracts/, return "no purchasing changes".
 2. Run npm test and record whether it passed.
 3. Ask one agent to map each acceptance criterion in docs/requirements/supplier-purchase-orders.md

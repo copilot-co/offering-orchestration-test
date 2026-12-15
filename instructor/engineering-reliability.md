@@ -44,7 +44,7 @@ summary of the cause, evidence, and recommendation. The fix belongs to Exercise 
 | `incident-investigator` | Reads artifacts, history, and source. Its `edit` tool exceeds an evidence role; learners may spot it, and Exercise 4 fixes it. |
 | `ledger-auditor` | Needs a running API, which the learner starts. Overlaps with the investigator on reading README rules, which is acceptable because their evidence differs. |
 | `remediator` | Used in 1B stage 3 in recommend-only mode. It has `edit` and `execute`, so only its instruction and the prompt keep it from changing code. Starting it before the cause is validated is a coordination error. |
-| `verifier` | Read-only. Can validate cited commands for 1B. |
+| `verifier` | No `edit` tool, but can run shell commands. In 1B, ask it to verify the evidence without editing files. |
 
 The coordinator (the learner) reconciles reports using `coordinate-investigation`. No agent owns
 production stock correction; issue 05 assigns it to the inventory owner. Only the two evidence tasks are
@@ -240,9 +240,9 @@ the personal-or-shared question moved here from 3B, so use the ownership row to 
 
 | Question | Agentic workflow (3A) | Copilot automation (3B) | Dynamic workflow (optional) |
 |---|---|---|---|
-| What initiates execution? | A pull request event matching `on:` | A schedule, a manual run, or, in the cloud, an issue or pull request event or the API | A person asks in a session, or `copilot workflow run` |
+| What initiates execution? | A pull request event matching `on:` | A schedule, a manual run, or, in the cloud, an issue or pull request event or the API | For this example, a person asks in a session or uses `copilot workflow run` |
 | Where does execution happen? | GitHub Actions runner, firewalled agent container | Local: the learner's computer. Cloud: a Copilot cloud agent session | The learner's Copilot session and subagents |
-| What permissions and tools are available? | Read-only agent token; writes only through declared safe outputs | Local: the agent's tools and session permissions. Cloud: the selected tools in one repository | The session's permission grants; new requests prompt the user |
+| What permissions and tools are available? | Read-only repository grants in the agent job; one COMMENT review through safe outputs | Local: the agent's tools and session permissions. Cloud: selected tools, with GitHub tools scoped to the repository | Session permission grants and approval mode; checkpoints defined by the workflow |
 | Who owns and maintains it? | The repository, through pull requests | The creator (personal, local) or the repository's writers (shared); stored outside Git | The session, a personal extension, or a project extension |
 | How are results validated? | `gh aw audit`, the posted review, opening a cited test | Reading the session and checking it against `gh issue list` | Its verifier stage and checkpoint, then the person |
 | When is human approval necessary? | Merging the workflow and the reviewed pull request | Saving the automation and acting on any decision it lists | At checkpoints and for new permissions |
@@ -268,7 +268,8 @@ override the repository profile. The restriction covers only that agent, which i
 ### 4B expected result
 
 Learners inspect, not change, the Exercise 3 workflow (`stock-movement-review`). Expect
-`pull_request` with path filters, a read-only `agent` job, `pull-requests: write` only on `safe_outputs`, one
+`pull_request` with path filters, no repository write grants in the `agent` job,
+`pull-requests: write` only in `safe_outputs` and `conclusion`, no `issues: write`, one
 `submit-pull-request-review` limited to `COMMENT`, and the default `network` firewall when
 `network:` is omitted. Actions that need explicit authorization include `APPROVE` or
 `REQUEST_CHANGES`, labels, issues, pushes to the pull request branch, and new network hosts. Each

@@ -1,5 +1,5 @@
 ---
-title: Inventory accuracy: on-hand stock must match the shelf
+title: "Inventory accuracy: on-hand stock must match the shelf"
 labels: [reliability]
 ---
 

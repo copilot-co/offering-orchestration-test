@@ -13,6 +13,13 @@ In this capstone, you choose how to coordinate the work and deliver one check th
 Independently design, execute, and evaluate an agent system. Apply the coordination patterns,
 automation options, guardrails, and human oversight practices from earlier exercises as useful.
 
+## Starting state
+
+Start a fresh branch from the current `main` in the prepared learner repository. You need the
+scenario and agent profiles, not a merged Exercise 2 fix or a completed Exercise 3 run. Reuse
+earlier evidence and decisions from your session or the instructor's reference; do not assume
+changes on the Exercise 4 pull request are active on this branch.
+
 ## 5A: Design your approach (5 minutes)
 
 Read [the reconciliation report issue](../scenario/issues/04-reconciliation-report.md) for the

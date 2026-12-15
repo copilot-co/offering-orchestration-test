@@ -21,7 +21,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 | Exercise 1 | 20 | Validate one decisive finding and carry it into Exercise 2 in session |
 | Exercise 2 | 35 | Build and verify the cancellation fix or the supplier-to-draft API path |
 | Break | 10 | |
-| Exercise 3 | 45 | Build, inspect, and observe a read-only review workflow; discuss alternatives |
+| Exercise 3 | 45 | 3A agentic review workflow (25), 3B project automation (15), 3C reflection (5) |
 | Exercise 4 | 30 | Restrict tools, check branch protection, and make the human decision |
 | Exercise 5 | 20 | Design the system and independently verify one focused slice |
 | Wrap | 10 | Transfer one coordination practice to participants' own work |
@@ -38,8 +38,16 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 4. Confirm Node 24, GitHub CLI, Copilot CLI for later exercises, and GitHub Actions availability.
    For Exercises 1 and 2, check learners' chosen surface: CLI, app, or web with cloud agent enabled
    on the learner repository and the scenario branch pushed.
-5. Before Exercise 3, confirm `gh aw version` works and whether the `COPILOT_GITHUB_TOKEN` repository
-   secret can be configured. Never put credentials in training issue text or commit them.
+5. Before Exercise 3, have learners complete the preflight in their track guide: `gh aw version`,
+   `gh aw init`, `gh aw doctor`, Copilot authentication, `gh repo set-default`, and
+   `gh auth refresh -s project`. Projects link only to repositories with the same owner, so for
+   organization-provisioned repositories confirm learners can create projects in that
+   organization; otherwise plan the 3B demonstration. Decide with the account owner whether workflows use
+   organization-billed `copilot-requests: write` or a `COPILOT_GITHUB_TOKEN` secret. Never put
+   credentials in training issue text or commit them.
+   Prepare the fallbacks: a rehearsal repository with a completed run of the track's workflow
+   (share the run URL for `gh aw audit`) and a project with the 3B workflows configured for a
+   demonstration. Confirm dynamic workflow access only if you plan to mention the optional challenge.
 6. Confirm the organization can create public training repositories and the provisioning token has
    the required organization permissions.
 7. Check access to optional features. Prepare the documented fallbacks; do not make previews a
@@ -59,7 +67,7 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
 - Keep policy decisions with the named human owner. Agent recommendations are not authorization.
 - Require commands and outputs as evidence, not statements that checks passed.
 - Keep Exercises 1 and 2 outcomes in the session, apart from code and tests. A Copilot summary can
-  transfer context when needed. Lead the Exercise 1 reflection and Exercise 3 comparison as
+  transfer context when needed. Lead the Exercise 1 reflection and Exercise 3C reflection as
   discussions. Use observed session activity rather than written notes; usage tracking is optional
   in Exercise 1.
 - Use the exercise cut lines below if the group falls behind. Preserve the learning objective, not
@@ -71,8 +79,10 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
   recommendation or plan, then confirm the result in the session. Keep the final discussion to two minutes.
 - **Exercise 2:** Keep the failure-before-fix or contract-before-API checkpoint. Skip all stretch
   work. Start verification before the end of the block; use flexible time for pending CI.
-- **Exercise 3:** Keep the workflow spec, compiled permission review, and observed output. Use the
-  manual verifier if credentials are unavailable or the run has not produced a comment in time.
+- **Exercise 3:** Keep the 3A definition review, compile, and one evaluated review. Use the reference
+  run and verifier fallback if credentials are unavailable or no review appears within 5 minutes.
+  In 3B, keep one triggered automation; demonstrate it if project permissions are missing. Never
+  cut 3A to fit the optional Dynamic Workflows challenge.
 - **Exercise 4:** Keep the tool refusal and the human decision. Verify the ruleset settings together
   if learners lack admin access. Feature Delivery stops at a receiving plan.
 - **Exercise 5:** Keep the design, one tested slice, and a separate verifier. Leave the branch or PR

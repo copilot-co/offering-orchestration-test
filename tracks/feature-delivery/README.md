@@ -25,7 +25,7 @@ not add features to MonaSupply upstream.
 
 | # | Exercise | You will produce |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Dependency map, decision record, and evidence comparison of a generalist and specialist team |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, single-agent and multi-agent findings, a validated impact map, and a coordination decision |
 | 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Accepted contracts, tested supplier and purchase order API, and Purchasing view |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that maps purchase order acceptance criteria to evidence |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a recorded receipt policy, and approved receiving behavior |
@@ -33,7 +33,7 @@ not add features to MonaSupply upstream.
 
 ```mermaid
 flowchart LR
-  setup[Setup: business brief and issues] --> e1[1: map requirements and dependencies]
+  setup[Setup: business brief and issues] --> e1[1: compare approaches and validate the impact map]
   e1 --> e2[2: contracts, API and web view]
   e2 --> e3[3: automate acceptance evidence]
   e2 --> e4[4: decide receipt policy and build receiving]
@@ -46,7 +46,9 @@ flowchart LR
 The setup step installs `requirements-analyst`, `contracts-steward`, `api-builder`, `web-builder`,
 and the shared read-only `verifier`. The contracts steward owns shared types; the API builder owns
 Purchasing code; the web builder consumes accepted contracts. Inventory schema changes stay with the
-Inventory owner. The agent profiles are starting configurations to evaluate and refine.
+Inventory owner. During impact assessments, agents report in the format defined by the shared
+`coordinate-investigation` skill. The agent profiles are starting configurations to evaluate and
+refine.
 
 | Path | Contents |
 |---|---|

@@ -76,9 +76,9 @@
       "title": "Approaches to agent coordination",
       "guide": "exercises/01-approaches-to-agent-coordination.md",
       "objectives": [
-        "Derive work items and dependencies from business requirements before choosing agents.",
-        "Compare one generalist agent with the provided specialist team using evidence.",
-        "Choose a coordination approach based on dependencies, shared files, and context."
+        "Evaluate a preconfigured agent team's responsibilities, tools, reporting contract, and gaps before delegating.",
+        "Investigate the same objective with one agent and with coordinated specialists, then reconcile and validate the findings.",
+        "Select a coordination approach based on task complexity, dependencies, execution cost, and outcome quality."
       ]
     },
     {
@@ -89,7 +89,7 @@
       "sharedSkills": ["web-design-guidelines"],
       "objectives": [
         "Run independent work in parallel and dependent work in order, with one owner per shared file.",
-        "Reconcile conflicting agent findings with reproducible evidence.",
+        "Hand a validated finding to implementation agents and check each handoff against evidence.",
         "Integrate changes and verify them with the app's checks."
       ]
     },

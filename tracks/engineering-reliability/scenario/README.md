@@ -28,12 +28,13 @@ release is set up to pass CI; after the fix, the full checks should pass. Do not
 apply production corrections. Exercise 4 is a decision exercise only, unless the instructor has
 approved a synthetic local correction demonstration.
 
-## Exercise 2 conflict
+## Exercise 1 conflict
 
 The incident investigator can over-weight slow reads and repeated requests. The ledger auditor
 reproduction should show a positive movement on pending cancellation, while the production evidence
 alone is incomplete. Ask learners to state which claims are observed, which are hypotheses, and which
-additional evidence would disprove the retry explanation.
+additional evidence would disprove the retry explanation. Exercise 2 starts from the validated
+finding and does not repeat this investigation.
 
 ## Exercise 5 extension
 

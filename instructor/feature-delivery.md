@@ -10,6 +10,65 @@ Inventory's tables. Inventory owns its ledger schema and stock adjustment interf
 purchase-order reference to the inventory ledger is an Inventory-owned schema change, with
 appropriate `readsTables` declarations and migration tests.
 
+## Exercise 1 reference
+
+Exercise 1 ends with a validated impact map and no code changes. Implementation belongs to
+Exercise 2.
+
+### 1A team review
+
+| Agent | Expected observation |
+|---|---|
+| `requirements-analyst` | `edit` and `execute` exceed an analysis role. Learners note it and fix it in Exercise 4. |
+| `contracts-steward`, `api-builder`, `web-builder` | Builders with `edit`. During the assessment, only the instruction and prompt keep them read-only, not their tools. |
+| `verifier` | Read-only. Can validate cited lines and the boundary test. |
+
+Gaps: no agent owns Inventory's schema and service, so the ledger reference change needs the
+Inventory owner. The purchasing owner decides the receiving policy (issue 05). No refinement is
+required.
+
+### 1C plan and approach
+
+The four specialist tasks are independent only because they are read-only. The same work becomes
+dependent in Exercise 2, where the contract gates the API and web. Parallel subagents with `/fleet`
+fit the assessment.
+
+### Expected impact map
+
+| Acceptance criterion | Work item | Owner | Files | Depends on |
+|---|---|---|---|---|
+| AC1 to AC3, AC5 | Shared supplier and purchase order types | `contracts-steward` | `packages/contracts/src/index.ts` | Approved criteria |
+| AC1 to AC3, AC5 | Purchasing module, `purchasing/001-...` migrations, service, routes | `api-builder` | New `apps/api/src/modules/purchasing/`, `apps/api/src/app.ts`, `moduleSchemas` in `apps/api/src/db.ts` | Accepted contract |
+| AC4 | Purchase order reference on inventory adjustments | Inventory owner (a person) | New `inventory/002-...` migration, `StockChange` in `apps/api/src/modules/inventory/contract.ts`, Inventory service insert, `InventoryAdjustment` in contracts | Receiving policy, Purchasing tables |
+| AC4 | Receive action | `api-builder` | Purchasing service | Receiving policy and the Inventory interface |
+| AC6 | Purchasing view, navigation, API client | `web-builder` | New view, `apps/web/src/App.tsx`, `apps/web/src/api.ts` | Accepted contract and API |
+| AC7 | Service, HTTP, and component tests | Each builder | Test files beside their code | Their work items |
+
+If Inventory's new column references `purchase_orders`, Inventory must list `purchasing` in
+`dependsOn`, and `moduleSchemas` must register Purchasing before Inventory. `validateModuleSchemas`
+rejects the reverse order.
+
+### Expected reconciliation
+
+| Claim | Evidence | Decision |
+|---|---|---|
+| Store the purchase order id in `inventory_adjustments.order_id` | `order_id INTEGER REFERENCES orders(id)` (inventory `migrations.ts` line 24); `foreign_keys = ON` (`db.ts` line 72); `Inventory.tsx` line 70 links `orderId` to `#orders/` | Reject: fails the foreign key or links the wrong record |
+| Purchasing inserts into `inventory_adjustments` | AC4, AC5, and the boundary test in `migrations.test.ts` | Reject |
+| Record the purchase order only in the reason text | Not an auditable reference under AC4 | Reject or flag |
+| An agent recommends a receiving policy | Policy belongs to the purchasing owner | Remove from findings |
+| Add a DOM testing library for the component test | AC7 asks for the existing setup; v1.0.0 has Vitest and `react-dom` only | Decision for the maintainer |
+
+Blocking decisions and owners: contract acceptance (reviewer), Inventory schema and interface
+(Inventory owner), receiving policy (purchasing owner), any new test dependency (maintainer).
+
+### Validation and reflection
+
+The validation commands in the guide print the lines above, and `migrations.test.ts` passes (8
+tests) on v1.0.0. Strong reflections use the learner's own time and `/usage` figures. A single agent
+often covers the API but misses the web display of `orderId` or the migration order. Specialists add
+breadth across four areas; reconciliation catches the `order_id` shortcut. For Exercise 2, expect
+the contract first, then API and web in parallel, with the Inventory change held for its owner.
+
 ## Policy conflict
 
 The feature brief assumes full receipt; warehouse issue 05 reports partial deliveries. There is no

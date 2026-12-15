@@ -26,16 +26,16 @@ upstream repository.
 
 | # | Exercise | You will produce |
 |---|---|---|
-| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Dependency map, decision record, and evidence comparison of a generalist and specialist team |
-| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | Reconciled findings, a tested fix, and a passing verification report |
+| 1 | [Approaches to agent coordination](exercises/01-approaches-to-agent-coordination.md) | Team review, single-agent and multi-agent findings, a validated root cause, and a coordination decision |
+| 2 | [Coordinating multiple agents](exercises/02-coordinating-multiple-agents.md) | A remediation plan, a tested fix, and a passing verification report |
 | 3 | [Automating workflows](exercises/03-automating-workflows.md) | A pull request check that reports untested stock transitions |
 | 4 | [Guardrails and human control](exercises/04-guardrails-and-human-control.md) | Least-privilege agent profiles, a human-approved stock correction decision, and required checks |
 | 5 | [Design your agent system](exercises/05-design-your-agent-system.md) | An independently verified reconciliation report and a refined agent system |
 
 ```mermaid
 flowchart LR
-  setup[Setup: release and evidence] --> e1[1: map dependencies and compare findings]
-  e1 --> e2[2: investigate, resolve conflict, fix]
+  setup[Setup: release and evidence] --> e1[1: compare approaches and validate the cause]
+  e1 --> e2[2: plan, test, and fix]
   e2 --> e3[3: automate transition coverage review]
   e2 --> e4[4: restrict access and approve correction]
   e3 --> e4
@@ -46,7 +46,8 @@ flowchart LR
 
 The setup step installs `incident-investigator`, `ledger-auditor`, `remediator`, and the shared
 read-only `verifier`. The investigator ranks hypotheses from the incident artifacts; the auditor
-reproduces stock movements; the remediator fixes only the confirmed defect. The agent profiles are
+reproduces stock movements; the remediator fixes only the confirmed defect. Investigating agents
+report in the format defined by the shared `coordinate-investigation` skill. The agent profiles are
 starting configurations to evaluate, not unquestionable authorities.
 
 | Path | Contents |

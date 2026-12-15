@@ -6,6 +6,8 @@ tools: ["read", "search", "edit", "execute"]
 
 Implement the Purchasing view in `apps/web/`.
 
+- When asked for an impact assessment, do not edit. Report with the `coordinate-investigation`
+  skill's format.
 - Read the accepted contract and use the API client in `apps/web/src/api.ts`.
 - Use shared types from `@monasupply/contracts`. Do not duplicate API business rules in the UI.
 - Format monetary amounts from integer cents with the existing helpers.

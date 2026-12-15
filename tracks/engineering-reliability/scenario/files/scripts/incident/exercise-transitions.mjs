@@ -2,9 +2,9 @@
 
 const baseUrl = process.env.API_URL ?? "http://127.0.0.1:3001";
 
-async function request(path, body) {
+async function request(path, body, method = body === undefined ? "GET" : "POST") {
   const response = await fetch(new URL(path, baseUrl), {
-    method: body === undefined ? "GET" : "POST",
+    method,
     headers: body === undefined ? {} : { "content-type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
@@ -33,7 +33,7 @@ async function runPath(label, transitions) {
   });
   const before = await request(`/api/inventory/${productId}`);
   for (const transition of transitions) {
-    await request(`/api/orders/${order.id}/${transition}`);
+    await request(`/api/orders/${order.id}/${transition}`, undefined, "POST");
   }
   const after = await request(`/api/inventory/${productId}`);
   const allAdjustments = await request(`/api/inventory/adjustments?productId=${productId}`);

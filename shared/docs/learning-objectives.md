@@ -17,5 +17,6 @@ By the end of the offering, participants can:
 6. Design and refine an agent system around a measurable outcome, clear ownership, and explicit
    escalation.
 
-Exercise 1 introduces the system that is already configured. Learners inspect and evaluate it;
-they do not build agents or skills from scratch.
+Exercise 1 introduces the system that is already configured, including the shared
+`coordinate-investigation` skill. Learners inspect and evaluate it, then investigate the same
+objective with one agent and with coordinated specialists. They do not build agents or skills.

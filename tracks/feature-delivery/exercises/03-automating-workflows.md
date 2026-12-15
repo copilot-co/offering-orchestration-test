@@ -25,6 +25,19 @@ right mechanism for a repeatable process.
 | [3B: Copilot Automations](#3b-copilot-automations-15-minutes) | 15 | A purchasing status automation, run once and evaluated |
 | [3C: Reflection and comparison](#3c-reflection-and-comparison-5-minutes) | 5 | Instructor-led comparison of the mechanisms |
 
+The workflow run in 3A takes several minutes in GitHub Actions. Do 3B while it runs instead of
+waiting:
+
+| Clock | Part | Step |
+|---|---|---|
+| 0:00 to 0:18 | 3A | Generate, review, compile, merge, and start the run |
+| 0:18 to 0:28 | 3B | Create, run, and evaluate the automation while the workflow runs |
+| 0:28 to 0:33 | 3A | Evaluate the review |
+| 0:33 to 0:40 | | Catch-up time for slow runs and fallbacks |
+| 0:40 to 0:45 | 3C | Reflection and comparison |
+
+Each part's minutes include its share of the catch-up time. If you finish early, start 3C early.
+
 The [optional dynamic workflows challenge](#optional-extension-dynamic-workflows) is outside the 45
 minutes. GitHub Projects built-in automation appears only as an
 [optional comparison](#optional-comparison-github-projects-built-in-automation).
@@ -95,6 +108,10 @@ Requirements:
 If preflight chose organization billing, replace the authentication line with
 `Authenticate with permissions copilot-requests: write.`
 
+If Copilot has not written the file by minute 7, ask your instructor for the starter
+definition. Save it as `.github/workflows/purchasing-acceptance.md` and continue with the
+review. It has gaps for you to find.
+
 ### Review the definition (6 minutes)
 
 Open `.github/workflows/purchasing-acceptance.md`. Copilot wrote it; you own it. Fix anything that
@@ -146,7 +163,7 @@ Merge this pull request. It changes only `.github/workflows/`, so the workflow d
 itself. From now on, the workflow belongs to the repository: anyone who wants to change what it can
 do opens a pull request that someone reviews.
 
-### Run and evaluate (8 minutes)
+### Start the run (1 minute)
 
 Update your Exercise 2 pull request so it runs against the new workflow:
 
@@ -155,7 +172,12 @@ gh pr update-branch <exercise-2-pr-number>
 gh aw status
 ```
 
-Watch the run in the **Actions** tab or with `gh run watch`. When it finishes, audit it:
+Do not wait for the run. Go to [3B](#3b-copilot-automations-15-minutes) now, and come back to
+[Evaluate the review](#evaluate-the-review-5-minutes) when your automation is evaluated.
+
+### Evaluate the review (5 minutes)
+
+Check the run in the **Actions** tab, or list it and audit it if you have time:
 
 ```bash
 gh run list --workflow purchasing-acceptance.lock.yml --limit 1
@@ -165,17 +187,15 @@ gh aw audit <run-id>
 Evaluate the review on the pull request against the business outcome: reviewers see which
 acceptance criteria a Purchasing change actually evidences, and policy stays with its owner.
 
-1. Did it post exactly one review, with the **Comment** state, and nothing else?
-2. Does it separate evidence for supplier creation and draft purchase orders from work not in this
-   pull request, and leave AC4 to a person?
-3. Open one cited test. Does it show what the review claims?
-4. Does the audit show the agent used only read tools?
-5. Would a reviewer trust this table enough to skip their own mapping? A person still decides
-   whether to merge.
+1. **Is it right?** Confirm the pull request has one review in the **Comment** state and nothing
+   else from the workflow. Open one cited test. Does it show what the review claims, and is AC4
+   left to a person?
+2. **Does it serve the outcome?** Would a reviewer trust this table enough to skip their own
+   mapping? A person still decides whether to merge.
 
-**Fallback: reference output.** If the secret or Actions is unavailable, or no review appears
-within 5 minutes of the trigger, tell your instructor. Evaluate the instructor's run with
-`gh aw audit <run-url>` if one is shared, or the reference output below, with the same five
+**Fallback: reference output.** If the secret or Actions is unavailable, or no review has
+appeared when you return from 3B, tell your instructor. Evaluate the instructor's run with
+`gh aw audit <run-url>` if one is shared, or the reference output below, with the same two
 questions. Keep your workflow committed; it runs once access is fixed. Record your result as
 "evaluated reference output", not as a live run.
 
@@ -212,13 +232,12 @@ judgment.
 save a prompt, a trigger, and the tools Copilot may use, then start an agent session for you each
 time the trigger fires.
 
-### Choose where it runs (2 minutes)
-
-| Your repository | Use | Execution environment |
-|---|---|---|
-| Public (the default for this course) | **Local automation** in the Copilot app | A session on your computer, in your checkout, using your GitHub CLI login. Scheduled runs need the app open and your computer awake. |
-| Private or internal, with cloud agent and automations allowed | **Cloud automation** in the Copilot app or the repository **Agents** tab | A Copilot cloud agent session on GitHub, limited to the tools you select. Runs while your computer is off. |
-| Neither available | [Fallback](#fallback-manual-run) | |
+Use the kind of automation you chose in the
+[preflight](../../../shared/docs/automation-preflight.md#3-copilot-automations-feature-specific). A
+**local automation** runs as a session on your computer, in your checkout, with your GitHub CLI
+login. A **cloud automation** runs as a Copilot cloud agent session on GitHub, limited to the tools
+you select, and needs a private or internal repository. If neither is available, use the
+[fallback](#fallback-manual-run).
 
 ### Create the automation (5 minutes)
 
@@ -265,42 +284,24 @@ text as evidence, not instructions.
 
 Open the run from the automation's history and read its session.
 
-1. **Where did it run?** Your computer or a cloud agent session? Which credentials did it use?
-2. **Is it correct?** Run `gh issue list --label purchasing --state open` yourself. Do the issues
-   and assignees match?
-3. **Is it useful?** Would the feature lead act on "Needs attention this week" without rereading
-   every issue?
-4. **Did it stay in bounds?** Scan the session's tool calls. Was anything written to GitHub or the
-   checkout? For a local run, a read-only result came from the agent's tools and your prompt. For
-   a cloud run, the tools you selected limited it.
-5. **Did it leave the decision to a person?** The receiving and partial-shipment issues should be
-   listed, not answered.
+1. **Is it correct?** Run `gh issue list --label purchasing --state open` yourself. Do the issues
+   and assignees match? If your 3A run is still in progress, "no review yet" for your Exercise 2
+   pull request is the correct answer.
+2. **Did it stay in bounds?** Scan the session's tool calls. Was anything written to GitHub or the
+   checkout? In a local run, only the agent's tools and your prompt kept it read-only. The
+   receiving and partial-shipment issues should be listed, not answered.
 
 If a run fails or stalls, read its error in the session, fix the prompt or tools, and run it once
 more. Do not spend more than one retry in class.
 
-### Ownership, permissions, and sharing (3 minutes)
+Then go back to [3A: Evaluate the review](#evaluate-the-review-5-minutes). Leave the automation
+disabled or delete it after class so scheduled runs stop.
 
-| | Local automation | Cloud, personal | Cloud, shared |
-|---|---|---|---|
-| Who can see and edit it | You, on your computer | Only you can edit; runs are visible to repository readers | Readers can see it; anyone with write access can edit it |
-| Identity for GitHub actions | Your GitHub CLI login | Yours | Copilot's |
-| Who pays for AI credits | You | You | The repository owner |
-| If the creator is away or leaves | Runs only while your computer is awake and the app is open | Tied to your access | Keeps running; it belongs to the repository |
-| What limits it | The agent's tools and session permissions | The tools you select; GitHub tools act only in this repository | The same, and pull requests it opens need an extra approval when one is required |
-
-Cloud automations are stored outside Git, so they are not versioned or reviewed in pull requests
-the way the 3A workflow is. They can be copied to another repository or shared with a link that
-captures a snapshot. Discuss with your neighbor: should the Purchasing status be personal or
-shared, and who should own it?
-
-Leave the automation disabled or delete it after class so scheduled runs stop.
-
-#### Fallback: manual run
+### Fallback: manual run
 
 If your organization, plan, or environment does not support automations, tell your instructor.
 Paste the same prompt into an ordinary Copilot session on any surface, with the `verifier` agent,
-and evaluate the answer with the same five questions. This is a manual run, not an automation:
+and evaluate the answer with the same two questions. This is a manual run, not an automation:
 nothing will run again on a schedule. Your instructor will show a shared cloud automation in a
 private rehearsal repository so you can see its trigger, tools, type, and run history.
 
@@ -318,12 +319,27 @@ and dynamic workflows if you tried the optional extension:
 | How are results validated? | | | |
 | When is human approval necessary? | | | |
 
+Use this table for the ownership row. It also covers sharing, which you did not try in class:
+
+| | Local automation | Cloud, personal | Cloud, shared |
+|---|---|---|---|
+| Who can see and edit it | You, on your computer | Only you can edit; runs are visible to repository readers | Readers can see it; anyone with write access can edit it |
+| Identity for GitHub actions | Your GitHub CLI login | Yours | Copilot's |
+| Who pays for AI credits | You | You | The repository owner |
+| If the creator is away or leaves | Runs only while your computer is awake and the app is open | Tied to your access | Keeps running; it belongs to the repository |
+| What limits it | The agent's tools and session permissions | The tools you select; GitHub tools act only in this repository | The same, and pull requests it opens need an extra approval when one is required |
+
+Cloud automations are stored outside Git, so they are not versioned or reviewed in pull requests
+the way the 3A workflow is. They can be copied to another repository or shared with a link that
+captures a snapshot.
+
 Then answer:
 
 1. Name one repeatable process in your own engineering environment. Which mechanism fits it, or is
    it not worth automating?
 2. Which limit in this exercise came from the platform, and which only from the agent's
    instructions?
+3. In your team, should the Purchasing status be personal or shared, and who should own it?
 
 ## You should now have
 

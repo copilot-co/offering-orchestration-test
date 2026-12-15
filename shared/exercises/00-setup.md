@@ -19,7 +19,7 @@ tracks use the same five exercises and the same learning objectives.
 | GitHub Copilot app | One option for Exercises 1 and 2; optional Projects later | Check feature access in the app |
 | [Copilot on the web](https://github.com/copilot) | One option for Exercises 1 and 2 | Check cloud agent access on the learner repository and confirm the scenario branch is pushed |
 | gh-aw extension and Copilot authentication | Exercise 3A agentic workflow | Complete the Exercise 3 preflight in your track guide |
-| GitHub Projects access | Exercise 3B project automation | `gh auth refresh -s project`, then `gh project list --owner "@me"` |
+| GitHub Projects access | Exercise 3B project automation | `gh auth refresh -s project`, then `gh project list --owner <repo-owner>` for the account or organization that owns the learner repository |
 | Dynamic workflows (public preview) | Optional Exercise 3 challenge | Copilot CLI with `/experimental on`, or the Copilot app |
 
 Optional capabilities have documented fallbacks in the guides and track manifest. They are not

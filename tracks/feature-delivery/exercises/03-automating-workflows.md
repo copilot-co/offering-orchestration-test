@@ -77,10 +77,14 @@ Complete these steps in your MonaSupply checkout before the exercise starts.
 
    ```bash
    gh auth refresh -s project
-   gh project list --owner "@me"
+   gh repo view --json owner --jq .owner.login
+   gh project list --owner <repo-owner>
    ```
 
-   Use the organization name instead of `@me` if your trainer provisioned the repository.
+   Replace `<repo-owner>` with the login the second command prints: your username for a personal
+   fork, or the organization name if your trainer provisioned the repository. A project can be
+   [linked only to repositories with the same owner](https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/adding-your-project-to-a-repository),
+   so 3B creates the project under that owner.
 
 ## 3A: GitHub Agentic Workflows (25 minutes)
 
@@ -210,12 +214,12 @@ that react to events with fixed rules. No agent and no Actions minutes are invol
 ### Create and connect the project (3 minutes)
 
 ```bash
-gh project create --owner "@me" --title "MonaSupply purchasing"
-gh project link <project-number> --owner "@me" --repo <owner>/<repo>
+gh project create --owner <repo-owner> --title "MonaSupply purchasing"
+gh project link <project-number> --owner <repo-owner> --repo <repo-name>
 ```
 
-Use the owner from preflight. New projects include a **Status** field with **Todo**,
-**In Progress**, and **Done**.
+Use `<repo-owner>` from preflight and your repository name without the owner. New projects
+include a **Status** field with **Todo**, **In Progress**, and **Done**.
 
 ### Configure the rules (6 minutes)
 
@@ -226,10 +230,12 @@ Open the project, select the menu, then **Workflows**. Edit and turn on:
 | **Item added to project** | Set Status to **Todo** |
 | **Item closed** | Set Status to **Done** (on by default) |
 | **Pull request merged** | Set Status to **Done** (on by default) |
-| **Auto-add to project** | Your learner repository, filter `is:issue,pr is:open label:purchasing` |
+| **Auto-add to project** | Your learner repository, filter `is:open label:purchasing` |
 
 [Auto-add](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically)
-adds only items created or updated after you turn it on. GitHub Free allows one auto-add workflow.
+adds only items created or updated after you turn it on. The filter uses only documented
+qualifiers, so it matches both open issues and open pull requests with the label. GitHub Free
+allows one auto-add workflow.
 
 ### Trigger and validate (4 minutes)
 
@@ -237,7 +243,7 @@ Add the existing scenario issues. Each should arrive with Status **Todo**:
 
 ```bash
 gh issue list --state open --json url --jq '.[].url' |
-  while read -r url; do gh project item-add <project-number> --owner "@me" --url "$url"; done
+  while read -r url; do gh project item-add <project-number> --owner <repo-owner> --url "$url"; done
 ```
 
 Then label your Exercise 2 pull request. Auto-add should place it in the project as **Todo** within

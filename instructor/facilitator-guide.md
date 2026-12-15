@@ -40,7 +40,9 @@ Both tracks use the same objectives and exercise progression. Choose one scenari
    on the learner repository and the scenario branch pushed.
 5. Before Exercise 3, have learners complete the preflight in their track guide: `gh aw version`,
    `gh aw init`, `gh aw doctor`, Copilot authentication, `gh repo set-default`, and
-   `gh auth refresh -s project`. Decide with the account owner whether workflows use
+   `gh auth refresh -s project`. Projects link only to repositories with the same owner, so for
+   organization-provisioned repositories confirm learners can create projects in that
+   organization; otherwise plan the 3B demonstration. Decide with the account owner whether workflows use
    organization-billed `copilot-requests: write` or a `COPILOT_GITHUB_TOKEN` secret. Never put
    credentials in training issue text or commit them.
    Prepare the fallbacks: a rehearsal repository with a completed run of the track's workflow

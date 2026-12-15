@@ -156,8 +156,10 @@ human decision. Learners should open a cited test rather than trust the table.
 
 Scenario issues added with `gh project item-add` arrive as **Todo** through **Item added to
 project**. Labeling the Exercise 2 pull request `purchasing` triggers **Auto-add to project**, then
-**Item added to project**. Built-in workflows are configured only in the project UI. For the
-demonstration fallback, ask learners to predict the result of labeling a pull request, closing an
+**Item added to project**. Built-in workflows are configured only in the project UI. The
+project must belong to the repository owner: a personal project cannot be linked to an
+organization repository. The auto-add filter `is:open label:purchasing` uses only documented
+qualifiers and matches issues and pull requests. For the demonstration fallback, ask learners to predict the result of labeling a pull request, closing an
 issue, and merging a pull request before you trigger each one.
 
 ### 3C discussion

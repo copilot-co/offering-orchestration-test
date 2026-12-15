@@ -11,14 +11,14 @@
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
     { "id": "node", "version": "24" },
-    { "id": "gh", "for": "issues, branches, pull requests, rulesets" },
+    { "id": "gh", "for": "issues, branches, pull requests, rulesets, projects" },
     { "id": "copilot-cli", "for": "later exercises and an option for Exercises 1 and 2" },
     { "id": "copilot-app", "for": "an option for Exercises 1 and 2, and optional Projects" },
-    { "id": "gh-aw", "for": "Exercise 3 agentic workflow" }
+    { "id": "gh-aw", "for": "Exercise 3A agentic workflow, installed during preflight" }
   ],
   "requiredFeatures": ["rulesets"],
   "secrets": [
-    { "name": "COPILOT_GITHUB_TOKEN", "setBy": "Learner with gh aw secrets bootstrap", "exercise": 3 }
+    { "name": "COPILOT_GITHUB_TOKEN", "setBy": "Learner during Exercise 3 preflight with gh aw secrets set, unless the workflow uses organization-billed copilot-requests: write", "exercise": 3 }
   ],
   "optionalFeatures": [
     {
@@ -28,16 +28,16 @@
       "fallback": "Use Copilot CLI or the Copilot app with the prepared checkout."
     },
     {
-      "id": "dynamic-workflows",
+      "id": "github-projects",
       "exercise": 3,
-      "availability": "Experimental dynamic workflows and usage-based billing enabled.",
-      "fallback": "Run the same deterministic checks and review as one /fleet task."
+      "availability": "Permission to create and link a GitHub project for the learner repository's owner, with the gh project scope.",
+      "fallback": "Watch the instructor demonstrate the same project automations and predict each result."
     },
     {
-      "id": "copilot-automations",
+      "id": "dynamic-workflows",
       "exercise": 3,
-      "availability": "Copilot Automations enabled for the account or organization.",
-      "fallback": "Use a schedule trigger on the agentic workflow."
+      "availability": "Public preview in Copilot CLI with experimental features on and in the Copilot app. Not in Copilot on the web or on legacy request-based annual plans.",
+      "fallback": "Skip the optional challenge. No exercise depends on it."
     },
     {
       "id": "copilot-projects",
@@ -99,9 +99,9 @@
       "title": "Automating workflows",
       "guide": "exercises/03-automating-workflows.md",
       "objectives": [
-        "Choose an automation surface by trigger, determinism, and output.",
-        "Automate a check whose output is observable and verifiable.",
-        "Limit an automation to the one output it needs."
+        "Turn a repeatable engineering review into an agentic workflow limited to one review comment.",
+        "Configure deterministic project automation and observe it run.",
+        "Decide when agent-powered or deterministic automation is appropriate."
       ]
     },
     {

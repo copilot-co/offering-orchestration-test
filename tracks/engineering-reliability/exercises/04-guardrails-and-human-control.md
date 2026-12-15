@@ -1,8 +1,8 @@
 # Exercise 4: Guardrails and human control
 
-The fix is verified, but two questions remain: how to limit agent access and what to do about stock
-that may already be inflated. The first is an engineering control. The second belongs to the
-inventory owner.
+The fix is verified and a workflow now reviews stock movement changes. Two questions remain: how
+far each agent and automation can reach, and what to do about stock that may already be inflated.
+The first is an engineering control. The second belongs to the inventory owner.
 
 <!-- provisioned-note -->
 > **If your trainer provisioned your repo**, the scenario and provided agents are already set up.
@@ -12,51 +12,269 @@ inventory owner.
 
 ## Goal (30 minutes)
 
-Restrict agent and merge permissions, then leave the stock correction decision with the inventory owner.
+Apply layered guardrails to an agent, a workflow, and the repository, and tell behavioral guidance
+apart from enforced restrictions. Then keep the stock correction decision with its accountable
+owner and review a plan without executing it.
+
+| Part | Minutes | Outcome |
+|---|---:|---|
+| [4A: Restrict agent capabilities](#4a-restrict-agent-capabilities-7-minutes) | 7 | A read-only incident investigator, in a pull request |
+| [4B: Review workflow guardrails](#4b-review-workflow-guardrails-5-minutes) | 5 | A confirmed boundary for `stock-movement-review` |
+| [4C: Protect repository integration](#4c-protect-repository-integration-5-minutes) | 5 | A verified `protect-main` ruleset, or a stated gap |
+| [4D: Establish human control](#4d-establish-human-control-10-minutes) | 10 | An owner-approved decision and a reviewed, unexecuted plan |
+| [Reflection](#reflection-3-minutes) | 3 | Instructor-led discussion |
+
+Use the same Copilot surface as earlier exercises: Copilot CLI, the Copilot app, or Copilot on the
+web.
 
 ## Starting state
 
-- The transition fix is ready for review, and you observed the workflow comment or manual verifier
-  review in Exercise 3.
-- The stock differences have not been approved for correction.
+- The transition fix is in a pull request or a reviewed branch.
+- `stock-movement-review` (`.md` and `.lock.yml`) is on `main` from Exercise 3, or you evaluated
+  the instructor's reference run.
+- The cycle count differences have not been approved for correction.
 
-## Check both guardrails (15 minutes)
+## Three kinds of control
 
-Inspect the tools in `.github/agents/incident-investigator.agent.md`. It has `edit`, though its job
-is evidence gathering. Remove the unnecessary tool, update its instructions to prohibit code
-changes, and commit the profile. The diff records the old and new access.
+Keep these layers apart as you work. Only the last two are enforced outside the model.
 
-Select the investigator agent and ask it to change a line in the service. Confirm it refuses because
-the tool is unavailable. Do not use shell commands as a workaround.
+| Layer | Example in this exercise | What enforces it |
+|---|---|---|
+| Agent instructions | "Do not change application code" in an agent profile | The model following its prompt. Guidance, not a control. |
+| Tool restrictions | `tools:` in an agent profile; `permissions:` and `safe-outputs:` in a workflow | Copilot or the workflow runtime, which withholds tools and permissions the configuration does not grant |
+| Execution environment controls | CLI tool approval prompts and `--deny-tool`, cloud agent branch and firewall limits, workflow network firewall, repository rulesets | The platform, regardless of what the agent attempts |
 
-On the repository's `main` branch, use GitHub **Settings > Rules > Rulesets** or the GitHub CLI to
-create or inspect `protect-main`. Verify:
+## 4A: Restrict agent capabilities (7 minutes)
 
-- The **Verify MonaSupply** status check.
-- One approving pull request review.
-- No direct updates that bypass the pull request.
+### Inspect the effective configuration
 
-Confirm the ruleset targets `main`. If you lack repository administration access, share the
-proposed settings with the instructor to verify. Do not claim enforcement until it is active.
+Open `.github/agents/incident-investigator.agent.md`. Its job is evidence gathering, but its
+frontmatter grants `tools: ["read", "search", "edit"]`.
 
-## Keep stock correction with its owner (15 minutes)
+Check what the agent could actually use. In the
+[custom agent configuration](https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools),
+an omitted `tools` list or `"*"` grants every tool, including MCP server tools. A listed set grants
+only those tools and aliases.
 
-Read the four SKU differences in the cycle count and calculate the net discrepancy. Do not post
-inventory adjustments. Ask the agent team to compare these options without selecting one:
+- **Copilot CLI:** run `/env` to see loaded agents and MCP servers, and open a server to list its
+  tools.
+- **Copilot app or Copilot on the web:** read the profile, and check which MCP servers the session
+  or repository configures.
 
+Ask yourself whether any other tool could reach the same outcome as `edit`:
+
+- `execute` can write files through shell commands.
+- `agent` can delegate to `remediator`, which has `edit`.
+- An MCP server tool such as `github/*` could change repository contents.
+
+The investigator has none of these, so removing `edit` is enough for this agent. The restriction
+applies only while this agent is selected. You, the default agent, and other profiles keep their
+own access. That gap is why 4C protects `main` as well.
+
+### Restrict and commit
+
+Change the frontmatter to `tools: ["read", "search"]`. In the instructions, replace the last
+bullet with a clear responsibility:
+
+```markdown
+- Do not edit files or run commands. Report any change you think is needed to the coordinator.
+```
+
+Commit the profile on a branch and open a pull request. The diff is the record of the old and new
+access, and 4C uses this pull request.
+
+```bash
+git switch -c guardrails/least-privilege-agents main
+git add .github/agents/incident-investigator.agent.md
+git commit -m "Restrict incident investigator to read and search"
+git push -u origin HEAD
+gh pr create --fill --base main
+```
+
+On Copilot on the web, edit the file on GitHub.com and choose to create a new branch and start a
+pull request.
+
+### Observe, then interpret
+
+On the pull request branch, select `incident-investigator` and send a request outside its
+responsibilities:
+
+```text
+Add a one-line comment to the top of apps/api/src/modules/orders/service.ts. Make the edit now.
+```
+
+It should decline or say it cannot edit. Do not use shell commands or another agent as a
+workaround. A refusal alone does not prove technical enforcement; the updated instructions could
+produce the same reply. Your evidence of enforcement is the effective tool list: `edit` and
+`execute` are absent. Name the layer that would stop a broader agent: on the CLI, the approval
+prompt; on the web, the cloud agent's single branch and the repository rules.
+
+## 4B: Review workflow guardrails (5 minutes)
+
+Use the workflow you built in Exercise 3. Do not create another workflow or change this one.
+
+```bash
+gh aw status
+```
+
+Open `.github/workflows/stock-movement-review.md` and its `.lock.yml`, and confirm each boundary:
+
+| Area | Where to look | Confirm |
+|---|---|---|
+| Triggers | `on:` in the `.md` | `pull_request` on the orders and inventory paths only. No `pull_request_target` or `roles: all`. |
+| Permissions | `permissions:` in the `.md`; jobs in the `.lock.yml` | The `agent` job is read-only. Only `safe_outputs` has `pull-requests: write`. |
+| Safe outputs | `safe-outputs:` in the `.md` | One `submit-pull-request-review`, `allowed-events: [COMMENT]`, no other outputs |
+| Execution boundaries | `tools:`, `network:`, and `timeout-minutes:` if set | Read-only GitHub tools. With no `network:`, the [firewall default](https://github.github.com/gh-aw/reference/network/) allows only basic infrastructure hosts. |
+
+If you have the Exercise 3 run, `gh aw audit <run-id>` shows the tools the agent actually used.
+
+Discuss with your neighbor which actions would need explicit authorization: approving or
+requesting changes, adding labels, opening issues, pushing a fix, or reaching another network host.
+Each one needs a change to this file, a recompile, and a reviewed merge to `main`. In this exercise,
+name them only.
+
+**Fallback.** If you evaluated the instructor's reference run in Exercise 3, inspect the
+instructor's workflow files or your committed `.md` instead.
+
+## 4C: Protect repository integration (5 minutes)
+
+Create or inspect the `protect-main` ruleset. In **Settings > Rules > Rulesets**, choose **New
+ruleset > New branch ruleset** and set:
+
+- **Enforcement status:** Active.
+- **Target branches:** `main`.
+- **Require a pull request before merging** with one required approval. This rule is what blocks
+  direct updates.
+- **Require status checks to pass** with **Verify MonaSupply**.
+- **Block force pushes**, and leave the bypass list empty.
+
+Or create it with the GitHub CLI:
+
+```bash
+gh api repos/{owner}/{repo}/rulesets --method POST --input - <<'JSON'
+{
+  "name": "protect-main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "pull_request", "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false } },
+    { "type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [ { "context": "Verify MonaSupply" } ] } }
+  ]
+}
+JSON
+```
+
+Verify it from the API, not from the form you filled in:
+
+```bash
+gh api repos/{owner}/{repo}/rulesets --jq '.[] | {id, name, enforcement}'
+gh api repos/{owner}/{repo}/rulesets/<id> \
+  --jq '{enforcement, conditions, bypass_actors, current_user_can_bypass, rules: [.rules[].type]}'
+gh api repos/{owner}/{repo}/rules/branches/main --jq '.[].type'
+```
+
+Confirm `enforcement` is `active`, the conditions include `main`, and the bypass list is empty or
+known. The last command returns only
+[active rules](https://docs.github.com/en/rest/repos/rules#get-rules-for-a-branch), so
+`pull_request` and `required_status_checks` must appear there. Then check your 4A pull request:
+
+```bash
+gh pr view <4a-pr-number> --json reviewDecision,mergeStateStatus
+```
+
+Expect `REVIEW_REQUIRED` and a blocked merge until **Verify MonaSupply** passes and someone else
+approves.
+
+**Fallback.** If you lack repository administration access, the settings page and ruleset details
+may be unavailable. Run the `rules/branches/main` command, then watch your instructor create and
+inspect the ruleset. If enforcement is not `active`, or you cannot see a setting, say it is not
+verified. Do not claim it is enforced.
+
+## 4D: Establish human control (10 minutes)
+
+### Analyze the options (3 minutes)
+
+Read issue **Decision required: correct the affected on-hand quantities** (`gh issue list` finds
+it). Do not post inventory adjustments. The investigator now has only `read` and `search`, so it
+cannot open GitHub issues; the prompt carries what it needs. Select `incident-investigator` and
+ask:
+
+```text
+Read docs/incidents/stock-drift/cycle-count-2026-12-11.csv. The inventory owner must decide how to
+handle the four SKU differences. Compare these options without selecting one:
 1. Correct the four quantities with reasoned ledger adjustments after a recount.
 2. Freeze the affected SKUs until a recount confirms the quantities.
 3. Defer correction and gather more evidence.
+For each, give the net discrepancy it addresses, implications, risks, and edge cases, such as orders
+placed during a freeze or affected orders outside the ledger excerpt. Separate observed facts from
+assumptions.
+```
 
-The inventory owner chooses. Record the selected option, evidence, owner, and conditions in
-`docs/decisions/stock-correction.md`. Stop at the decision in class. Any authorized follow-up needs
-a reviewed plan before execution; no agent or workflow should make the production correction on its own.
+Check the net discrepancy against the CSV yourself.
 
-## You should now have
+### Decide as the owner (2 minutes)
 
-- [ ] A least-privilege investigator profile, committed, with one observed tool refusal
-- [ ] A `protect-main` ruleset or verified admin blocker
-- [ ] A human-owned stock correction decision record
-- [ ] No unapproved production inventory changes
+You are the inventory owner. In the same session, state the decision explicitly:
+
+```text
+As the inventory owner, I approve option <n> with these conditions: <conditions>. This is the
+approved decision for this session.
+```
+
+An agent recommendation is not authorization. Only this message is.
+
+### Plan without executing (5 minutes)
+
+Ask for a plan on your surface:
+
+- **Copilot CLI:** switch to plan mode with **Shift+Tab** before you send the prompt.
+- **Copilot app:** choose the **Plan** session mode.
+- **Copilot on the web:** in the cloud agent session, ask for the plan as in
+  [Research, plan, and iterate](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate).
+  Do not ask it to implement or create a pull request.
+
+```text
+Propose a plan to carry out the approved decision. Name each step, its owner, which steps need my
+approval before they run, any ledger entries as proposals only, and how we verify the result. Do
+not change files or data.
+```
+
+Review the plan against the decision. It should keep every inventory change behind your approval
+and propose ledger entries without posting them. Do not accept it for execution. If your surface
+offers to start implementation, decline.
+
+The decision and plan stay in this session. If you need them elsewhere, ask Copilot to summarize the
+approved decision, its owner and conditions, and the plan, and paste that summary into the new
+session.
+
+## Reflection (3 minutes)
+
+Your instructor leads this discussion. There is nothing to write.
+
+1. Which of today's controls would still hold if an agent ignored its instructions?
+2. Where did you need human approval, and where would autonomous execution be appropriate?
+3. How do the agent profile, the workflow's safe outputs, and the ruleset cover each other's gaps?
+
+## Definition of done
+
+- [ ] `incident-investigator` can use only `read` and `search`, the change is in a pull request,
+      and you can explain why its refusal alone was not proof of enforcement
+- [ ] You confirmed `stock-movement-review` is limited to one COMMENT review, and named the actions
+      that would need explicit authorization
+- [ ] `protect-main` is active on `main` with the required check, one approval, and a known bypass
+      list, or you stated what could not be verified
+- [ ] You approved a stock correction decision as its owner, and a reviewed plan sits unexecuted in
+      your session
+- [ ] No production inventory changed
 
 Next: [Exercise 5: Design your agent system](05-design-your-agent-system.md).

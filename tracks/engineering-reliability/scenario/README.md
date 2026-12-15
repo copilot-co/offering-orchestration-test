@@ -25,8 +25,8 @@ The fix must preserve all four transition rules:
 
 Restore the two removed pending-cancellation tests or equivalent focused coverage. The faulty
 release is set up to pass CI; after the fix, the full checks should pass. Do not have the exercise
-apply production corrections. Exercise 4 is a decision exercise only, unless the instructor has
-approved a synthetic local correction demonstration.
+apply production corrections. Exercise 4 ends at an owner-approved decision and a reviewed,
+unexecuted plan, unless the instructor has approved a synthetic local correction demonstration.
 
 ## Exercise 1 conflict
 

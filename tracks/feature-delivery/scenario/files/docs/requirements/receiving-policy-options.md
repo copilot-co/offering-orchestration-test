@@ -1,7 +1,7 @@
-# Receiving policy decision record
+# Receiving policy options
 
-Use this file in Exercise 4 after reviewing the supplier purchase order brief and issue 05.
-Record the decision, decision owner, date, and evidence in `docs/decisions/receiving-policy.md`.
+Use this file in Exercise 4 after reviewing the supplier purchase order brief and issue 05. The
+purchasing owner approves one policy before any receiving plan or implementation.
 
 The decision owner chooses one policy:
 

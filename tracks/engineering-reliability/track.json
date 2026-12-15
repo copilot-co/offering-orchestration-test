@@ -114,9 +114,9 @@
       "title": "Guardrails and human control",
       "guide": "exercises/04-guardrails-and-human-control.md",
       "objectives": [
-        "Restrict agent access and demonstrate a disallowed action is refused.",
-        "Place a human checkpoint before irreversible or policy decisions.",
-        "Record a human decision with evidence and rationale."
+        "Apply layered guardrails to agents, workflows, and repositories, distinguishing agent instructions from tool restrictions and execution environment controls.",
+        "Verify that workflow permissions, safe outputs, and repository rulesets are actually enforced before relying on them.",
+        "Keep consequential decisions with an accountable human owner and review an agent's plan before any execution."
       ]
     },
     {

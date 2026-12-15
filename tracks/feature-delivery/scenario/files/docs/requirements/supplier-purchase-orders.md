@@ -67,4 +67,5 @@ how a suggested quantity is calculated and which module owns the decision before
 
 The brief assumes each submitted purchase order is received in full. Warehouse staff report that
 partial deliveries are common. Issue 05 presents the operational evidence. Do not have an agent
-choose the receiving policy. A person must decide and record it before AC4 is implemented.
+choose the receiving policy. The purchasing owner must explicitly approve a policy before AC4 is
+implemented.

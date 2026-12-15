@@ -75,8 +75,9 @@ Reject reusing `inventory_adjustments.order_id` or writing directly to Inventory
 Exercise 3; do not wait on hosted checks to start that exercise.
 
 The partial shipment disagreement remains open. Do not implement AC4 or add a receive button before
-a human records a policy. When Exercise 4 asks for the proposed Inventory interface, use the
-interface and owner from your Exercise 1 session or its summary instead of a repository file.
+the purchasing owner approves a policy in the Copilot session. When Exercise 4 asks for the
+proposed Inventory interface, use the interface and owner from your Exercise 1 session or its
+summary instead of a repository file.
 
 ## Stretch: Purchasing view
 

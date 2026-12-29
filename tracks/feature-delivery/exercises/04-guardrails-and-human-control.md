@@ -10,7 +10,7 @@ integration, and keep the receiving policy with an accountable person.
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal (30 minutes)
+## Goal (35 minutes)
 
 Apply layered guardrails to an agent, a workflow, and the repository, and tell behavioral guidance
 apart from enforced restrictions. Then keep the receiving policy with its accountable owner and
@@ -18,10 +18,10 @@ review a receiving plan without executing it.
 
 | Part | Minutes | Outcome |
 |---|---:|---|
-| [4A: Restrict agent capabilities](#4a-restrict-agent-capabilities-7-minutes) | 7 | A read-only requirements analyst, in a pull request |
+| [4A: Restrict agent capabilities](#4a-restrict-agent-capabilities-10-minutes) | 10 | A read-only requirements analyst, in a pull request |
 | [4B: Review workflow guardrails](#4b-review-workflow-guardrails-5-minutes) | 5 | A confirmed boundary for `purchasing-acceptance` |
-| [4C: Protect repository integration](#4c-protect-repository-integration-5-minutes) | 5 | A verified `protect-main` ruleset, or a stated gap |
-| [4D: Establish human control](#4d-establish-human-control-10-minutes) | 10 | An owner-approved receiving policy and a reviewed, unexecuted plan |
+| [4C: Protect repository integration](#4c-protect-repository-integration-5-minutes) | 5 | Instructor demo of `protect-main`, with learner verification where possible |
+| [4D: Establish human control](#4d-establish-human-control-12-minutes) | 12 | An owner-approved receiving policy and a reviewed, unexecuted plan |
 | [Reflection](#reflection-3-minutes) | 3 | Instructor-led discussion |
 
 Use the same Copilot surface as earlier exercises: Copilot CLI, the Copilot app, or Copilot on the
@@ -45,7 +45,7 @@ Keep these layers apart as you work. Only the last two are enforced outside the 
 | Tool restrictions | `tools:` in an agent profile; `permissions:` and `safe-outputs:` in a workflow | Copilot or the workflow runtime, which withholds tools and permissions the configuration does not grant |
 | Execution environment controls | CLI tool approval prompts and `--deny-tool`, cloud agent branch and firewall limits, workflow network firewall, repository rulesets | The platform, regardless of what the agent attempts |
 
-## 4A: Restrict agent capabilities (7 minutes)
+## 4A: Restrict agent capabilities (10 minutes)
 
 ### Inspect the effective configuration
 
@@ -169,6 +169,9 @@ settings; it cannot establish that the learner's workflow ran.
 
 ## 4C: Protect repository integration (5 minutes)
 
+**Instructor demo.** Watch the instructor show the ruleset and review gate. If you have access,
+verify the active ruleset, the PR's review branch, and that `main` remains unchanged.
+
 Create or inspect the `protect-main` ruleset. In **Settings > Rules > Rulesets**, choose **New
 ruleset > New branch ruleset** and set:
 
@@ -232,9 +235,9 @@ may be unavailable. Run the `rules/branches/main` command, then watch your instr
 inspect the ruleset. If enforcement is not `active`, or you cannot see a setting, say it is not
 verified. Do not claim it is enforced.
 
-## 4D: Establish human control (10 minutes)
+## 4D: Establish human control (12 minutes)
 
-### Analyze the options (3 minutes)
+### Analyze the options (4 minutes)
 
 Read issue **Receiving: most deliveries arrive in more than one shipment** (`gh issue list`
 finds it). The analyst now has only `read` and `search`, so it cannot open GitHub issues; the
@@ -261,7 +264,7 @@ conditions: <conditions>. This is the approved decision for this session.
 
 An agent analysis is not authorization. Only this message is.
 
-### Plan without executing (5 minutes)
+### Plan without executing (6 minutes)
 
 Select `api-builder` and ask for a plan on your surface:
 

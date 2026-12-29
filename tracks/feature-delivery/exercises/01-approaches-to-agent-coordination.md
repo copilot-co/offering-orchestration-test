@@ -12,13 +12,13 @@ build. You will not implement anything here. Exercise 2 builds from the plan you
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal (20 minutes)
+## Goal (35 minutes)
 
 | Part | Time | You will | Evidence |
 |---|---:|---|---|
-| 1A Meet your team | 3 min | Map each agent's responsibility, overlaps, which tasks are independent or dependent, and where results need checking | A summary you checked against the files |
-| 1B Coordinated agents | 15 min | Map dependencies and checkpoints, choose an approach per stage, then coordinate architectural analysis, dependency identification, and implementation planning | Validated dependencies and a scoped plan in the session |
-| 1C Reflection | 2 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
+| 1A Meet your team | 7 min | Map each agent's responsibility, overlaps, which tasks are independent or dependent, and where results need checking | A summary you checked against the files |
+| 1B Coordinated agents | 23 min | Map dependencies and checkpoints, choose an approach per stage, then coordinate architectural analysis, dependency identification, and implementation planning | Validated dependencies and a scoped plan in the session |
+| 1C Reflection | 5 min | Discuss the coordination and choose an approach for Exercise 2 | Instructor-led discussion |
 
 ## Three approaches to coordination
 

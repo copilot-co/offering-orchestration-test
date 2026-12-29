@@ -8,7 +8,7 @@ Exercise 1 produced a validated root cause and a remediation recommendation. Now
 > repository root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal (35 minutes)
+## Goal (50 minutes)
 
 Use the validated recommendation to run two independent tests, gate the fix on their failures, and review the fix
 with independent verification. Choose a coordination route and keep every handoff and checkpoint
@@ -21,7 +21,7 @@ visible.
 - The planted release has no test for pending cancellation. Keep your training API available for the
   final reproduction.
 
-## Plan from the recommendation (5 minutes)
+## Plan from the recommendation (8 minutes)
 
 ### Coordination map
 
@@ -79,7 +79,7 @@ Approve the plan before starting edits. Check it against the coordination map: e
 owner, the fix waits for both tests, and verification comes last. Remove any task aimed at latency
 or retries.
 
-## Coordinate the tests and fix (22 minutes)
+## Coordinate the tests and fix (32 minutes)
 
 This section has two steps. The tests run first, in parallel. The fix waits until you have checked
 both failures.
@@ -128,7 +128,7 @@ statuses. Preserve zero movement on pending -> cancelled and one restoration on
 confirmed -> cancelled. Run both tests and report the output.
 ```
 
-## Verify and review (8 minutes)
+## Verify and review (10 minutes)
 
 Verification is independent: `verifier` did not write the change. Give it the integrated fix
 branch and both regression test paths. Ask it to run lint, typecheck, tests, and build and report

@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: '24.15'
       - name: Validate track manifests
         run: node scripts/training.mjs validate
       - name: Test scripts
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: '24.15'
       - name: Clone the pinned app
         env:
           GH_TOKEN: ${{ github.token }}

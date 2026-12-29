@@ -8,7 +8,7 @@ work and deliver one rule the operator will rely on.
 > This guide is in `training/tracks/feature-delivery/exercises/`.
 <!-- provisioned-note -->
 
-## Goal (20 minutes)
+## Goal (30 minutes)
 
 Independently design, execute, and evaluate an agent system. Apply the coordination patterns,
 automation options, guardrails, and human oversight practices from earlier exercises as useful.
@@ -20,7 +20,7 @@ scenario and agent profiles, not a merged supplier-to-draft path or a completed 
 Reuse earlier evidence and decisions from your session or the instructor's reference; do not
 assume changes on the Exercise 4 pull request are active on this branch.
 
-## 5A: Design your approach (5 minutes)
+## 5A: Design your approach (8 minutes)
 
 Read [the low-stock reorder issue](../scenario/issues/06-reorder-from-low-stock.md) for the full
 request. For this exercise, build only the reorder quantity rule:
@@ -57,7 +57,7 @@ Keep decisions in your Copilot session. Reuse earlier context if helpful, or pas
 Copilot summary into a new session. The [agent system template](../../../shared/docs/AGENT-SYSTEM.md)
 is an optional reference; no design document or handoff file is required.
 
-## 5B: Execute your agent system (10 minutes)
+## 5B: Execute your agent system (12 minutes)
 
 Run the approach you designed. Reuse existing agents, workflows, and controls when they fit. If
 you change the pattern mid-run, say why in the session. Watch the work, pass relevant evidence at each handoff, and adjust if
@@ -77,9 +77,9 @@ commands for each surface.
 Integrating the suggestion with the draft purchase order API from Exercise 2 is optional
 follow-up. No new workflow or preview feature is required.
 
-## 5C: Validate and reflect (5 minutes)
+## 5C: Validate and reflect (10 minutes)
 
-At minute 15, switch from building to reviewing. Have someone other than the implementer run the
+At minute 20, switch from building to reviewing. Have someone other than the implementer run the
 focused tests and inspect the diff: use a separate agent that can run tests without editing code,
 or a peer verifier. Check the agreed rule, module ownership, and that no draft is created or
 operator confirmation bypassed. Confirm that the tool or workflow limits you relied on were in

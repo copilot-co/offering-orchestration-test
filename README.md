@@ -1,8 +1,9 @@
 # Orchestrating Agents & Agentic Workflows
 
-An advanced, four-hour instructor-led GitHub Copilot offering for experienced developers. It focuses
-on engineering decisions: how to divide work, coordinate agents, evaluate evidence, protect
-decisions, and verify outcomes.
+An advanced, instructor-led GitHub Copilot offering for experienced developers. The recommended
+format is two three-hour days, with a condensed four-hour option. It focuses on engineering
+decisions: how to divide work, coordinate agents, evaluate evidence, protect decisions, and verify
+outcomes.
 
 The application is [MonaSupply](https://github.com/copilot-co/MonaSupply-test-repo), an internal operations
 app for products, inventory, and orders. Choose one of two tracks. Both use the same five exercises
@@ -31,11 +32,11 @@ See [shared learning objectives](shared/docs/learning-objectives.md) and [Exerci
 | # | Exercise | Minutes | Deck section |
 |---|---|---:|---|
 | 0 | [Setup](shared/exercises/00-setup.md) | Before class | |
-| 1 | Approaches to agent coordination | 20 | Approaches to agent coordination |
-| 2 | Coordinating multiple agents | 35 | Coordinating multiple agents |
-| 3 | Automating workflows | 45 | Automating workflows |
-| 4 | Guardrails and human control | 30 | Guardrails and human control |
-| 5 | Design your agent system | 20 | Design your agent system |
+| 1 | Approaches to agent coordination | 35 | Approaches to agent coordination |
+| 2 | Coordinating multiple agents | 50 | Coordinating multiple agents |
+| 3 | Automating workflows | 55 | Automating workflows |
+| 4 | Guardrails and human control | 35 | Guardrails and human control |
+| 5 | Design your agent system | 30 | Design your agent system |
 
 Autonomy increases across the exercises. Exercise 1 provides ready-to-use prompts; Exercise 5
 provides a business brief and leaves system design to participants.
@@ -44,8 +45,8 @@ provides a business brief and leaves system design to participants.
 
 Use the **Request a training environment** issue form to provision learner repositories. Read the
 [provisioning guide](shared/docs/training-provisioning.md) for permissions, preflight checks, and
-attendee setup. The [facilitator guide](instructor/facilitator-guide.md) has the four-hour run of
-show, rehearsal checklist, and presentation handoff. Instructor materials stay out of learner repos.
+attendee setup. The [facilitator guide](instructor/facilitator-guide.md) has both schedules, the
+rehearsal checklist, and the presentation handoff. Instructor materials stay out of learner repos.
 
 ## Repository layout
 

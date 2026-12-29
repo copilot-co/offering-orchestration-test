@@ -10,7 +10,7 @@ exercise builds just enough of the Purchasing API to create a supplier and a dra
 > root and use `$PWD/training` instead of `$TRAINING_DIR` in paths below.
 <!-- provisioned-note -->
 
-## Goal (35 minutes)
+## Goal (50 minutes)
 
 Approve a shared contract, deliver the supplier-to-draft path, and verify it without writing to
 Inventory. The full Purchasing brief is not the in-class build scope. Choose a coordination route
@@ -23,7 +23,7 @@ and keep every handoff and checkpoint visible.
 - The latest MonaSupply release is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
 
-## Plan the work and approve the contract (6 minutes)
+## Plan the work and approve the contract (8 minutes)
 
 ### Coordination map
 
@@ -105,7 +105,7 @@ checkpoint.
 into the feature branch before any API work starts. Send changes back to `contracts-steward` if
 needed.
 
-## Build the API path (21 minutes)
+## Build the API path (22 minutes)
 
 After approving the contract, give `api-builder` its location and this single-agent task. If you
 use `/orchestrate`, ask the coordinator to start just this API child on the updated branch:
@@ -121,6 +121,8 @@ in the session so I can brief the test tasks.
 **Checkpoint: API accepted.** Review the API changes and routes before releasing the two test
 tasks.
 
+## Coordinate the tests (10 minutes)
+
 Pass the approved routes and contract to both test tasks: one `api-builder` task owns the service
 test for draft validation or totals, and another owns the HTTP test that creates a supplier and then
 a draft. Use `/fleet` in CLI or app, assign just this parallel stage to your coordinator, or start
@@ -129,7 +131,7 @@ the child sessions, or the session logs. Confirm which
 agent took each test, that neither waited on the other, and that neither touched production code.
 Review both results before integrating them.
 
-## Verify and review (8 minutes)
+## Verify and review (10 minutes)
 
 Verification is independent: `verifier` did not write the change. Give it the integrated branch
 and test paths. Ask it to run lint, typecheck, tests (including the migration-boundary tests), and

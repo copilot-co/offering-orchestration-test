@@ -77,7 +77,7 @@ the scenario branch.
     "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
   },
   "environments": ["codespaces", "docker", "fork"],
-  "requiredTools": [{ "id": "node", "version": "24" }, { "id": "gh-aw", "for": "Exercise 3" }],
+  "requiredTools": [{ "id": "node", "version": "24.15+" }, { "id": "gh-aw", "for": "Exercise 3" }],
   "scenario": [
     { "type": "overlay", "from": "scenario/release", "commit": "Order lifecycle cleanup (#118)" },
     { "type": "overlay", "from": "scenario/files", "commit": "Add stock drift evidence" },

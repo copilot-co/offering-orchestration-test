@@ -9,9 +9,11 @@
 // No dependencies beyond Node 20, git, and (for setup without --local) the GitHub CLI.
 
 import { execFileSync } from "node:child_process";
+import console from "node:console";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

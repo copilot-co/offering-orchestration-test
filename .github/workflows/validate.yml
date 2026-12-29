@@ -27,7 +27,7 @@ jobs:
         id: tracks
         run: echo "tracks=$(node -p 'JSON.stringify(require("./tracks/index.json").tracks.map((t) => t.id))')" >> "$GITHUB_OUTPUT"
 
-  # Each scenario must apply cleanly to its pinned app and leave the app's own checks passing.
+  # Each scenario must apply cleanly and pass the pinned app's checks with the learner bundle.
   scenarios:
     needs: scripts
     runs-on: ubuntu-latest
@@ -57,6 +57,16 @@ jobs:
           git config --global user.email "orchestration-training@users.noreply.github.com"
           node scripts/training.mjs setup "$TRACK" --local --app "$RUNNER_TEMP/app"
           git -C "$RUNNER_TEMP/app" switch --quiet main
+      - name: Add the issue-provisioned training bundle
+        env:
+          TRACK: ${{ matrix.track }}
+        run: |
+          # Stage the bundle separately so provisioning does not reapply the overlays.
+          node --input-type=module <<'JS'
+          import { writeTraining } from "./scripts/provision-training.mjs";
+          writeTraining(`${process.env.RUNNER_TEMP}/provisioned`, { track: process.env.TRACK, environment: "fork" });
+          JS
+          mv "$RUNNER_TEMP/provisioned/training" "$RUNNER_TEMP/app/"
       - name: Run the app's checks
         env:
           TRACK: ${{ matrix.track }}

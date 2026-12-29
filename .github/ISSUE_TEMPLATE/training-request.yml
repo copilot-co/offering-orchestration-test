@@ -38,5 +38,6 @@ body:
         - fork
         - docker
         - codespaces
+      default: 0
     validations:
       required: true

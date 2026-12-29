@@ -7,8 +7,8 @@ body:
       value: |
         This issue is public when the exercises repository is public. Do not include
         attendee names, GitHub usernames, credentials, or other private information.
-        After "Training request:", add a public workshop or customer name and date.
-        Example: "Training request: Customer XYZ workshop, 2027-01-15".
+        - After "Training request:", add a public workshop or customer name and date.
+        - Example: "Training request: Customer XYZ workshop, 2027-01-15".
         Provisioning starts automatically when a trainer with repository write access opens this issue.
   - type: dropdown
     id: track
@@ -25,8 +25,6 @@ body:
       label: Number of attendees
       description: Enter a whole number from 1 to 30. Larger requests are rejected before repositories are created.
       placeholder: "10"
-    validations:
-      required: true
   - type: dropdown
     id: environment
     attributes:

@@ -1,7 +1,7 @@
 # Provision training repositories
 
 Trainers can request a MonaSupply training environment without putting attendee names in a public
-issue. The workflow copies the public MonaSupply v1.0.0 release into new public repositories in the
+issue. The workflow copies the latest public MonaSupply release into new public repositories in the
 organization that owns this exercises repository.
 
 ## One-time administrator setup
@@ -69,7 +69,7 @@ Attendees must configure their own authentication, Copilot access, and any exerc
 
 The **Validate** workflow (`.github/workflows/validate.yml`) runs on every pull request, on
 pushes to `main`, and on demand. It validates every manifest, runs the script tests, and for each
-track clones the shared `appRepo` at `app.ref`, applies the scenario with `training.mjs setup --local`, and
+track clones the shared `appRepo` at `appRef`, applies the scenario with `training.mjs setup --local`, and
 runs the track's `app.verify` commands. Run it manually before a class if the app or a track
 changed since its last green run.
 

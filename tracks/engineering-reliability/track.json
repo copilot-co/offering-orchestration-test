@@ -4,7 +4,6 @@
   "title": "Engineering Reliability",
   "summary": "Investigate an inventory accuracy incident, correct the cause, and prevent it from recurring.",
   "app": {
-    "ref": "v1.0.0",
     "checkoutMarker": "apps/api/src/app.ts",
     "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
   },

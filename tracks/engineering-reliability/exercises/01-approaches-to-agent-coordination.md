@@ -28,7 +28,7 @@ The choice follows from the dependencies, not from the tool. Map those first.
 
 ## Starting state
 
-- The scenario is applied to MonaSupply v1.0.0. The order lifecycle release, incident evidence in
+- The scenario is applied to the latest MonaSupply release. The order lifecycle release, incident evidence in
   `docs/incidents/stock-drift/`, and the incident issues are present.
 - `.github/agents/` contains `incident-investigator`, `ledger-auditor`, `remediator`, and `verifier`.
   `.github/skills/` contains the shared `coordinate-investigation`, `verify-change`, and

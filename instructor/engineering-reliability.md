@@ -75,7 +75,7 @@ cause. Accept any reason that names the dependency, not the tool.
 ### Expected reconciliation
 
 Learners reconcile this in their session; they do not copy it into a file. Observed with the
-fixed repro on v1.0.0 plus the scenario:
+fixed repro on the latest MonaSupply release plus the scenario:
 
 ```text
 pending-confirmed-fulfilled  stock 10 -> 7   rows: -3 confirmed

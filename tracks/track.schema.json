@@ -14,11 +14,11 @@
     "readme": { "type": "string", "description": "Track overview guide.", "default": "README.md" },
     "app": {
       "type": "object",
-      "required": ["ref", "checkoutMarker", "verify"],
+      "required": ["checkoutMarker", "verify"],
       "additionalProperties": false,
       "properties": {
         "repo": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$", "description": "Inherited from appRepo in tracks/index.json." },
-        "ref": { "type": "string", "description": "Tag, branch or commit to copy. Prefer a release tag so scenarios stay reproducible." },
+        "ref": { "type": "string", "description": "Inherited from appRef in tracks/index.json." },
         "checkoutMarker": { "type": "string", "description": "Path, relative to the app root, that only exists in a checkout of this app. Tooling uses it to refuse other directories." },
         "verify": {
           "type": "array",

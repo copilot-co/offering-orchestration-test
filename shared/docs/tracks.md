@@ -34,7 +34,7 @@ and third-party skills (`shared/skills/`).
 | `title`, `summary` | yes | Picker label and one sentence for the picker. |
 | `readme` | no | Track overview guide. Defaults to `README.md`. |
 | `appRepo` in `tracks/index.json` | yes | Shared app repository owner/name. Change this one value if the source app moves. |
-| `app.ref` | yes | Tag, branch or commit to copy. Prefer a release tag so scenarios stay reproducible. |
+| `appRef` in `tracks/index.json` | yes | Release tag of `appRepo` that every track copies. Change this one value to move all tracks to a new release. |
 | `app.checkoutMarker` | yes | A path that only exists in a checkout of this app. Setup refuses any other directory. |
 | `app.verify` | yes | Commands, run from the app root in order, that prove a fresh copy installs and passes its checks. The provisioned start guide lists them. |
 | `environments` | yes | Any of `codespaces`, `docker`, `fork`. |
@@ -73,7 +73,6 @@ the scenario branch.
   "title": "Engineering Reliability",
   "summary": "Investigate an inventory accuracy incident, correct the cause, and prevent it from recurring.",
   "app": {
-    "ref": "v1.0.0",
     "checkoutMarker": "apps/api/src/app.ts",
     "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
   },
@@ -95,8 +94,8 @@ the scenario branch.
 }
 ```
 
-The example is shortened. `appRepo` is defined once in `tracks/index.json`, not in a track
-manifest. A real manifest lists all five exercises and may include optional capabilities with
+The example is shortened. `appRepo` and `appRef` are defined once in `tracks/index.json`, not in a
+track manifest. A real manifest lists all five exercises and may include optional capabilities with
 availability requirements and fallbacks.
 
 ## Commands
@@ -105,6 +104,7 @@ availability requirements and fallbacks.
 node scripts/training.mjs list                                  # tracks and summaries
 node scripts/training.mjs validate [track]                      # schema, paths, index.json
 node scripts/training.mjs setup <track> [--local] [--app path] [--branch name]  # apply the scenario
+node scripts/training.mjs pin [--app path]                      # fast-forward main to appRef
 ```
 
 For tracks that open a pull request, `--branch <name>` overrides the manifest's scenario branch.
@@ -114,7 +114,7 @@ or script.
 ## Provisioning order for the bootstrap
 
 1. Read `tracks/index.json` and the chosen `tracks/<id>/track.json`.
-2. Resolve the app repository from `tracks/index.json`'s `appRepo` and clone it at `app.ref`.
+2. Resolve the app repository from `tracks/index.json`'s `appRepo` and clone it at `appRef`.
    Apply `repoSettings`.
 3. Check `app.checkoutMarker` and `requiredTools` for the chosen environment.
 4. Run `training.mjs setup <id> --app <checkout>` with the learner's credentials, or replay the

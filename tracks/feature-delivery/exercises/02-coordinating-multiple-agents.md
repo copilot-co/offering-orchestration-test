@@ -20,7 +20,7 @@ and keep every handoff and checkpoint visible.
 
 - Continue in your Exercise 1 session with the validated dependencies and scoped plan, or bring a
   Copilot-generated summary with the dependency order, owners, rejected proposal, and deferred work.
-- MonaSupply v1.0.0 is the baseline. The brief and issue 05 disagree about partial receipts.
+- The latest MonaSupply release is the baseline. The brief and issue 05 disagree about partial receipts.
 - No one has authority to decide receipt policy through an agent prompt.
 
 ## Plan the work and approve the contract (6 minutes)

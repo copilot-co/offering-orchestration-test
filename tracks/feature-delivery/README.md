@@ -17,7 +17,7 @@ scenario:
 node "$TRAINING_DIR/scripts/training.mjs" setup feature-delivery
 ```
 
-The scenario pins [MonaSupply v1.0.0](https://github.com/vfm2/MonaSupply-test-repo/releases/tag/v1.0.0),
+The scenario pins [the latest MonaSupply release](https://github.com/copilot-co/MonaSupply-test-repo/releases),
 adds the business brief and preconfigured agent system, and creates the purchasing issues. It does
 not add features to MonaSupply upstream.
 

@@ -2,8 +2,8 @@
 
 This repository contains instructor-led training materials and scenarios for MonaSupply. Application
 code belongs in the learner's copy of
-[vfm2/MonaSupply-test-repo](https://github.com/vfm2/MonaSupply-test-repo), not in this repository.
-Tracks target the public `v1.0.0` release.
+[copilot-co/MonaSupply-test-repo](https://github.com/copilot-co/MonaSupply-test-repo), not in this repository.
+Tracks target the latest MonaSupply release, set once as `appRef` in `tracks/index.json`.
 
 ## Layout
 

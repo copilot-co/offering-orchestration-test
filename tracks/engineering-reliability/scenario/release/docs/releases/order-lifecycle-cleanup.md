@@ -1,6 +1,6 @@
 # Order lifecycle cleanup
 
-Release 1.0.0 consolidated order status handling and stock movement logic. The order service now
+The latest release consolidated order status handling and stock movement logic. The order service now
 uses a shared stock-direction helper for status transitions. The API behavior and response shapes
 remain unchanged.
 

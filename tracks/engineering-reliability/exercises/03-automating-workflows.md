@@ -207,7 +207,7 @@ otherwise use the instructor's source and lock. Record "evaluated reference outp
 <summary>Reference output (sample, not from your repository)</summary>
 
 This is what a passing review looks like. The pending to cancelled tests are your own from
-Exercise 2; the other test names are from MonaSupply v1.0.0.
+Exercise 2; the other test names are from the latest MonaSupply release.
 
 > **Stock movement coverage review**
 >

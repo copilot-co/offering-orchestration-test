@@ -76,7 +76,8 @@ export function writeTraining(app, request) {
   fs.copyFileSync(path.join(ROOT, "tracks", "track.schema.json"), path.join(training, "tracks", "track.schema.json"));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, "tracks", "index.json"), "utf8"));
   const selected = index.tracks.find((track) => track.id === request.track);
-  fs.writeFileSync(path.join(training, "tracks", "index.json"), `${JSON.stringify({ appRepo: index.appRepo, tracks: [selected] }, null, 2)}\n`);
+  fs.writeFileSync(path.join(training, "tracks", "index.json"),
+    `${JSON.stringify({ appRepo: index.appRepo, appRef: index.appRef, tracks: [selected] }, null, 2)}\n`);
   fs.cpSync(path.join(ROOT, "shared"), path.join(training, "shared"), { recursive: true });
   fs.mkdirSync(path.join(training, "scripts"));
   for (const file of ["training.mjs"]) {

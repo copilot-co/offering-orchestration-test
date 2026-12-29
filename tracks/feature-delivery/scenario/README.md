@@ -38,7 +38,7 @@ the Copilot session; no decision document is required.
 
 ## Component testing
 
-The app's v1.0.0 web package has Vitest and `react-dom/server` but no DOM testing library. The
+The latest MonaSupply release's web package has Vitest and `react-dom/server` but no DOM testing library. The
 expected low-dependency option is a focused `renderToStaticMarkup` component test. If the class
 environment can install packages and the instructor chooses to add a DOM test library, update the
 lockfile and app dependency only in the learner's fork.

@@ -46,7 +46,7 @@ billing/credential approvals. None belongs in the 240 minutes. `instructor/` and
 
 ### Instructor rehearsal checklist
 
-- [ ] Confirm MonaSupply v1.0.0 and both scenario jobs in **Validate**; run the manifest and
+- [ ] Confirm the latest MonaSupply release and both scenario jobs in **Validate**; run the manifest and
       provisioning tests (`node scripts/training.mjs validate` and `node --test scripts/*.test.mjs`).
       On the class account type, pilot one disposable learner repository through the actual
       provisioning route; check the issues, branch, learner access, and **Verify MonaSupply** check.

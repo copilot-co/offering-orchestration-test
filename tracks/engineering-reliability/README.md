@@ -17,7 +17,7 @@ scenario:
 node "$TRAINING_DIR/scripts/training.mjs" setup engineering-reliability
 ```
 
-The scenario pins [MonaSupply v1.0.0](https://github.com/vfm2/MonaSupply-test-repo/releases/tag/v1.0.0),
+The scenario pins [the latest MonaSupply release](https://github.com/copilot-co/MonaSupply-test-repo/releases),
 adds the release regression and incident evidence, installs the preconfigured agent system, and
 creates issues for the incident and follow-up work. The scenario copy does not change MonaSupply's
 upstream repository.

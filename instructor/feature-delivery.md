@@ -60,7 +60,7 @@ context so learners can check the Exercise 2 plan against them.
 | Purchasing inserts into `inventory_adjustments` | AC4, AC5, and the boundary test in `migrations.test.ts` | Reject |
 | Record the purchase order only in the reason text | Not an auditable reference under AC4 | Reject or flag |
 | An agent recommends a receiving policy | Policy belongs to the purchasing owner | Remove from findings |
-| Add a DOM testing library for the component test | AC7 asks for the existing setup; v1.0.0 has Vitest and `react-dom` only | Decision for the maintainer |
+| Add a DOM testing library for the component test | AC7 asks for the existing setup; the latest MonaSupply release has Vitest and `react-dom` only | Decision for the maintainer |
 
 Blocking decisions and owners: contract acceptance (reviewer), Inventory schema and interface
 (Inventory owner), receiving policy (purchasing owner), any new test dependency (maintainer).
@@ -87,7 +87,7 @@ rejects the reverse order.
 ### Validation
 
 The source checks in Exercise 1 establish the dependency. Exercise 2 runs the migration-boundary
-tests, which pass on v1.0.0. Check that the plan does not pick a receiving policy or assign
+tests, which pass on the latest MonaSupply release. Check that the plan does not pick a receiving policy or assign
 Inventory's schema to Purchasing.
 
 ### 1C discussion
@@ -282,8 +282,8 @@ the workflow limits one automation, and the ruleset covers every path to `main`.
 ## Verification
 
 Expect focused service and HTTP tests for the supplier-to-draft path, including totals or input
-validation. For the optional web follow-up, expect a Purchasing component test. The v1.0.0 web
-package has Vitest and `react-dom/server` but no DOM
+validation. For the optional web follow-up, expect a Purchasing component test. The latest
+MonaSupply release's web package has Vitest and `react-dom/server` but no DOM
 testing library, so a focused `renderToStaticMarkup` test avoids a dependency addition. Check that the view uses shared types and
 the existing API client.
 

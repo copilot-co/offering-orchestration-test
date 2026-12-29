@@ -32,8 +32,8 @@ The choice follows from the dependencies, not from the tool. Map those first.
 
 ## Starting state
 
-- The supplier purchase order brief in `docs/requirements/`, the purchasing issues, and MonaSupply
-  v1.0.0 are present. No Purchasing code exists yet.
+- The supplier purchase order brief in `docs/requirements/`, the purchasing issues, and the latest
+  MonaSupply release are present. No Purchasing code exists yet.
 - `.github/agents/` contains `requirements-analyst`, `contracts-steward`, `api-builder`,
   `web-builder`, and `verifier`. `.github/skills/` contains the shared `coordinate-investigation`,
   `verify-change`, and `module-boundaries` skills.

@@ -4,7 +4,7 @@ An advanced, four-hour instructor-led GitHub Copilot offering for experienced de
 on engineering decisions: how to divide work, coordinate agents, evaluate evidence, protect
 decisions, and verify outcomes.
 
-The application is [MonaSupply](https://github.com/vfm2/MonaSupply-test-repo), an internal operations
+The application is [MonaSupply](https://github.com/copilot-co/MonaSupply-test-repo), an internal operations
 app for products, inventory, and orders. Choose one of two tracks. Both use the same five exercises
 and learning objectives; the business scenario changes.
 
@@ -15,7 +15,7 @@ and learning objectives; the business scenario changes.
 | [Engineering Reliability](tracks/engineering-reliability/README.md) | Investigate an inventory accuracy incident, fix the cause, and prevent recurrence | Reliability, quality, and operations teams |
 | [Feature Delivery](tracks/feature-delivery/README.md) | Coordinate supplier purchase orders across contracts, API, inventory, and web | Product engineering teams delivering across components |
 
-Both tracks target MonaSupply release [v1.0.0](https://github.com/vfm2/MonaSupply-test-repo/releases/tag/v1.0.0).
+Both tracks target [the latest MonaSupply release](https://github.com/copilot-co/MonaSupply-test-repo/releases).
 The app remains unchanged upstream. Track scenarios add overlays to each learner's copy.
 
 ## Audience and prerequisites
@@ -67,11 +67,11 @@ show, rehearsal checklist, and presentation handoff. Instructor materials stay o
 ```bash
 gh repo clone copilot-co/offering-orchestration-test training
 export TRAINING_DIR="$PWD/training"
-gh repo fork vfm2/MonaSupply-test-repo --clone --remote
+gh repo fork copilot-co/MonaSupply-test-repo --clone --remote
 ```
 
-See the [setup guide](shared/exercises/00-setup.md) for pinning your working copy to v1.0.0,
-installing dependencies, and applying a track.
+See the [setup guide](shared/exercises/00-setup.md) for pinning your working copy to the latest
+MonaSupply release, installing dependencies, and applying a track.
 
 ## Capability references
 

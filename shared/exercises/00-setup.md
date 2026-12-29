@@ -1,7 +1,8 @@
 # Exercise 0: Setup
 
 Complete setup before class. Use the track and environment your trainer assigned. Both tracks
-start from MonaSupply v1.0.0. Run commands from the MonaSupply repository root unless noted.
+start from the latest MonaSupply release. Run commands from the MonaSupply repository root
+unless noted.
 
 ## Start with your trainer's link
 
@@ -68,24 +69,23 @@ materials read-only and make all exercise changes in your own MonaSupply fork.
 2. From the same parent directory, fork MonaSupply and enter the new clone:
 
    ```bash
-   gh repo fork vfm2/MonaSupply-test-repo --clone --remote
+   gh repo fork copilot-co/MonaSupply-test-repo --clone --remote
    cd MonaSupply-test-repo
    git remote -v
    git status -sb
    ```
 
-3. Confirm `origin` is your fork and `upstream` is `vfm2/MonaSupply-test-repo`. Use a clean,
-   dedicated training clone. If `main` has work beyond v1.0.0, stop and ask your trainer for
-   a prepared repository rather than resetting the branch or force-pushing.
+3. Confirm `origin` is your fork and `upstream` is `copilot-co/MonaSupply-test-repo`. Use a
+   clean, dedicated training clone. Pin `main` to the latest MonaSupply release:
 
    ```bash
-   git fetch upstream --tags
    git switch main
-   git merge --ff-only v1.0.0
-   git describe --tags --exact-match --match v1.0.0 HEAD
+   node "$TRAINING_DIR/scripts/training.mjs" pin --app .
    ```
 
-   Continue only if the last command prints `v1.0.0`.
+   The command fetches upstream tags, fast-forwards `main` to the release the training uses, and
+   confirms `HEAD` matches it. If it reports that `main` has diverged, stop and ask your trainer
+   for a prepared repository rather than resetting the branch or force-pushing.
 
 4. Run the [app checks](#verify-the-app) on the unmodified release. Enable Issues and Actions
    in your fork and confirm `git status --short` shows no changes.

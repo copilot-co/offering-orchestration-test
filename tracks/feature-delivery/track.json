@@ -4,7 +4,6 @@
   "title": "Feature Delivery",
   "summary": "Coordinate supplier purchase orders across contracts, API, inventory, and the web app.",
   "app": {
-    "ref": "v1.0.0",
     "checkoutMarker": "apps/api/src/app.ts",
     "verify": ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build"]
   },

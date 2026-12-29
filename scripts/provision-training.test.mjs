@@ -10,6 +10,7 @@ import { parseRequest, writeTraining } from "./provision-training.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_TRACK = "engineering-reliability";
+const { repo: APP_REPO, ref: APP_REF } = loadTrack(DEFAULT_TRACK).manifest.app;
 
 function issue(track = DEFAULT_TRACK, environment = "codespaces", count = "2") {
   return {
@@ -60,6 +61,8 @@ test("bundles both tracks, excludes facilitator notes, and lists app verificatio
     const start = fs.readFileSync(path.join(app, "training", "README.md"), "utf8");
     const training = path.join(app, "training");
     const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks", track, "track.json"), "utf8"));
+    const index = JSON.parse(fs.readFileSync(path.join(training, "tracks", "index.json"), "utf8"));
+    assert.deepEqual([index.appRepo, index.appRef], [APP_REPO, APP_REF]);
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "solutions")), false);
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "README.md")), false);
     assert.equal(fs.existsSync(path.join(training, "instructor")), false);
@@ -77,7 +80,7 @@ test("refuses legacy commands and unknown tracks", () => {
       () => execFileSync(process.execPath, [path.join(ROOT, "scripts/training.mjs"), command, DEFAULT_TRACK, "1"]),
       (error) => {
         assert.equal(error.status, 1);
-        assert.match(error.stderr.toString(), /Usage: training\.mjs <list \| validate \| setup>/);
+        assert.match(error.stderr.toString(), /Usage: training\.mjs <list \| validate \| setup \| pin>/);
         return true;
       },
     );
@@ -136,7 +139,7 @@ function fixture(t) {
   git("init", "--quiet", "-b", "main", source);
   git("-C", source, "add", ".");
   git("-C", source, "commit", "--quiet", "-m", "baseline");
-  git("-C", source, "tag", "v1.0.0");
+  git("-C", source, "tag", APP_REF);
 
   const fakeGh = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -200,7 +203,7 @@ test("creates separate Codespaces repositories from the pinned tag", (t) => {
     .filter(([command, subcommand]) => command === "issue" && subcommand === "create");
   assert.ok(issues.some((args) => args[args.indexOf("--title") + 1] ===
     "Inventory accuracy: on-hand stock must match the shelf"));
-  assert.match(calls, /v1\.0\.0/);
+  assert.ok(calls.includes(JSON.stringify(APP_REF)));
 });
 
 test("refuses a checkout that does not contain the app marker", (t) => {
@@ -209,7 +212,7 @@ test("refuses a checkout that does not contain the app marker", (t) => {
   f.git("init", "--quiet", "-b", "main", other);
   assert.throws(() => execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", DEFAULT_TRACK,
     "--local", "--app", other], { env: f.env, stdio: "pipe" }), (error) => {
-    assert.match(error.stderr.toString(), /is not a vfm2\/MonaSupply-test-repo checkout/);
+    assert.ok(error.stderr.toString().includes(`is not a ${APP_REPO} checkout`));
     return true;
   });
 });
@@ -260,4 +263,44 @@ test("refuses a request changed after trainer confirmation", (t) => {
   const f = fixture(t);
   assert.throws(() => execute(f, issue(), { attendees: "3" }), /approved track, environment, and attendee count/);
   assert.equal(fs.existsSync(f.env.FAKE_LOG), false);
+});
+
+function pin(f, app) {
+  return execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "pin", "--app", app], {
+    env: f.env, encoding: "utf8", stdio: "pipe",
+  });
+}
+
+function learnerBehindRelease(t) {
+  const f = fixture(t);
+  const app = path.join(f.root, "learner");
+  f.git("clone", "--quiet", f.source, app);
+  f.git("-C", app, "remote", "rename", "origin", "upstream");
+  f.git("-C", app, "tag", "-d", APP_REF);
+  fs.writeFileSync(path.join(f.source, "RELEASE.md"), "next\n");
+  f.git("-C", f.source, "add", ".");
+  f.git("-C", f.source, "commit", "--quiet", "-m", "next release");
+  f.git("-C", f.source, "tag", "-f", APP_REF);
+  const release = f.git("-C", f.source, "rev-parse", "HEAD").toString().trim();
+  return { f, app, release };
+}
+
+test("pin fast-forwards main to the pinned release tag from upstream", (t) => {
+  const { f, app, release } = learnerBehindRelease(t);
+  assert.match(pin(f, app), new RegExp(`main is at ${APP_REPO} ${APP_REF.replaceAll(".", "\\.")}`));
+  assert.equal(f.git("-C", app, "rev-parse", "HEAD").toString().trim(), release);
+  assert.match(pin(f, app), /main is at/);
+});
+
+test("pin stops without rewriting main when it has diverged from the release", (t) => {
+  const { f, app } = learnerBehindRelease(t);
+  fs.writeFileSync(path.join(app, "local.md"), "local work\n");
+  f.git("-C", app, "add", ".");
+  f.git("-C", app, "commit", "--quiet", "-m", "local work");
+  const before = f.git("-C", app, "rev-parse", "HEAD").toString().trim();
+  assert.throws(() => pin(f, app), (error) => {
+    assert.match(error.stderr, new RegExp(`main has commits that are not in ${APP_REF.replaceAll(".", "\\.")}`));
+    return true;
+  });
+  assert.equal(f.git("-C", app, "rev-parse", "HEAD").toString().trim(), before);
 });

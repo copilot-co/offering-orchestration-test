@@ -4,14 +4,18 @@
 //   node scripts/training.mjs list
 //   node scripts/training.mjs validate [track]
 //   node scripts/training.mjs setup <track> [--local] [--app <path>] [--branch <name>]
+//   node scripts/training.mjs pin [--app <path>]
 //
 // The app checkout is found from --app, then TRAINING_APP_DIR, then the current directory.
+// The app repository and release tag come from appRepo and appRef in tracks/index.json.
 // No dependencies beyond Node 20, git, and (for setup without --local) the GitHub CLI.
 
 import { execFileSync } from "node:child_process";
+import console from "node:console";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,15 +51,19 @@ function parseArgs(argv) {
 // ---------- manifests ----------
 
 export function trackIds() {
-  return JSON.parse(fs.readFileSync(path.join(TRACKS, "index.json"), "utf8")).tracks.map((t) => t.id);
+  return readIndex().tracks.map((t) => t.id);
+}
+
+function readIndex() {
+  return JSON.parse(fs.readFileSync(path.join(TRACKS, "index.json"), "utf8"));
 }
 
 export function loadTrack(id) {
   const file = path.join(TRACKS, id, "track.json");
   if (!fs.existsSync(file)) fail(`Unknown track "${id}". Tracks: ${trackIds().join(", ")}`);
   const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-  const index = JSON.parse(fs.readFileSync(path.join(TRACKS, "index.json"), "utf8"));
-  manifest.app = { ...manifest.app, repo: index.appRepo };
+  const index = readIndex();
+  manifest.app = { ...manifest.app, repo: index.appRepo, ref: index.appRef };
   return { manifest, dir: path.dirname(file) };
 }
 
@@ -103,6 +111,7 @@ export function validateTrack(id) {
   const { manifest, dir } = loadTrack(id);
   const schema = JSON.parse(fs.readFileSync(path.join(TRACKS, "track.schema.json"), "utf8"));
   if (!manifest.app.repo) errors.push(`${id}: tracks/index.json must define appRepo`);
+  if (!manifest.app.ref) errors.push(`${id}: tracks/index.json must define appRef`);
   checkSchema(manifest, schema, id, errors);
   if (errors.length) return errors;
 
@@ -279,6 +288,47 @@ function cmdSetup(id, flags) {
   console.log(`\nThe ${manifest.title} track is set up in ${app}. Next: ${manifest.exercises[0].guide}`);
 }
 
+function isAncestor(app, commit, target) {
+  try {
+    execFileSync("git", ["-C", app, "merge-base", "--is-ancestor", commit, target], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Fast-forwards a clean main to the pinned release tag. Never resets or rewrites history.
+function cmdPin(flags) {
+  const index = readIndex();
+  const { manifest } = loadTrack((index.tracks.find((t) => t.default) ?? index.tracks[0]).id);
+  const { repo, ref } = manifest.app;
+  const app = resolveApp(flags.app, manifest);
+  if (run("git", ["-C", app, "branch", "--show-current"]) !== "main") {
+    fail("Switch to main first: git switch main");
+  }
+  assertClean(app);
+  const remote = run("git", ["-C", app, "remote"]).split("\n").includes("upstream") ? "upstream" : "origin";
+  try {
+    run("git", ["-C", app, "fetch", "--quiet", "--tags", remote]);
+  } catch {
+    fail(`Could not fetch tags from ${remote}. Check that it points to ${repo}.`);
+  }
+  let target;
+  try {
+    target = run("git", ["-C", app, "rev-parse", "--verify", "--quiet", `refs/tags/${ref}^{commit}`]);
+  } catch {
+    fail(`${remote} has no ${ref} tag. Check that it points to ${repo}.`);
+  }
+  if (!isAncestor(app, "HEAD", target)) {
+    fail(`main has commits that are not in ${ref}. Stop here and ask your trainer for a prepared repository.\n` +
+      "Do not reset main or force-push.");
+  }
+  run("git", ["-C", app, "merge", "--ff-only", "--quiet", target]);
+  const head = run("git", ["-C", app, "rev-parse", "HEAD"]);
+  if (head !== target) fail(`main is at ${head.slice(0, 7)}, not ${ref}.`);
+  console.log(`main is at ${repo} ${ref} (${head.slice(0, 7)}).`);
+}
+
 const isMain = process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const [command, ...rest] = process.argv.slice(2);
@@ -294,7 +344,10 @@ if (isMain) {
       if (!positional[0]) fail("Usage: training.mjs setup <track> [--local] [--app <path>] [--branch <name>]");
       cmdSetup(positional[0], flags);
       break;
+    case "pin":
+      cmdPin(flags);
+      break;
     default:
-      fail("Usage: training.mjs <list | validate | setup> ...\nSee the comment at the top of scripts/training.mjs.");
+      fail("Usage: training.mjs <list | validate | setup | pin> ...\nSee the comment at the top of scripts/training.mjs.");
   }
 }

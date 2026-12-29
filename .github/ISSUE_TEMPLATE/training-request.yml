@@ -7,8 +7,8 @@ body:
       value: |
         This issue is public when the exercises repository is public. Do not include
         attendee names, GitHub usernames, credentials, or other private information.
-        After "Training request:", add a public workshop name and date.
-        Example: "Training request: MonaSupply workshop, 2027-01-15".
+        After "Training request:", add a public workshop or customer name and date.
+        Example: "Training request: Customer XYZ workshop, 2027-01-15".
         Provisioning starts automatically when a trainer with repository write access opens this issue.
   - type: dropdown
     id: track
@@ -32,12 +32,11 @@ body:
     attributes:
       label: Environment
       description: >-
-        Use Fork unless your instructor tells you otherwise. Fork and Docker create one shared
+        Fork is recommendedunless your customer prefers otherwise. Fork and Docker create one shared
         repository to fork. Codespaces creates one repository per attendee.
       options:
         - fork
         - docker
         - codespaces
-      default: 0
     validations:
       required: true

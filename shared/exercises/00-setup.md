@@ -24,7 +24,7 @@ follow [Prepare a personal copy](#prepare-a-personal-copy).
 
 | Tool or access | Needed for | Check |
 |---|---|---|
-| Node.js 24 and npm 10+ | MonaSupply uses a Node 24 native SQLite dependency | `node --version` and `npm --version` |
+| Node.js 24.15 or later and npm 10+ | MonaSupply uses the built-in `node:sqlite` module | `node --version` and `npm --version` |
 | Git and [GitHub CLI](https://cli.github.com/) (`gh`) | Branches, issues, pull requests, CI, rulesets, and agentic workflows | `git --version` and `gh auth status`; use `gh auth login` if needed |
 | One Copilot surface | Every exercise | See the options below |
 

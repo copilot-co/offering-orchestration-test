@@ -9,7 +9,7 @@
   },
   "environments": ["codespaces", "docker", "fork"],
   "requiredTools": [
-    { "id": "node", "version": "24" },
+    { "id": "node", "version": "24.15+" },
     { "id": "gh", "for": "issues, branches, pull requests, rulesets, and agentic workflows" },
     { "id": "copilot-cli", "for": "later exercises and an option for Exercises 1 and 2" },
     { "id": "copilot-app", "for": "an option for every exercise, local automations in Exercise 3B, and optional Copilot Projects" },

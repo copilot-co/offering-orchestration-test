@@ -27,8 +27,8 @@ Teach the slides before starting each exercise. Complete Exercise 0 before class
 
 | Elapsed | Activity | Minutes |
 |---|---|---:|
-| 0:00 to 0:15 | Welcome and introduction | 15 |
-| 0:15 to 0:25 | Readiness check: fork cloned (or prepared checkout open), setup run, and issues present. Reliability: start the API with `npm run dev` and check `/api/health`. | 10 |
+| 0:00 to 0:10 | Welcome and introduction | 10 |
+| 0:10 to 0:25 | Readiness check: fork cloned (or prepared checkout open), setup run, and issues present. Reliability: start the API with `npm run dev` and check `/api/health`. | 15 |
 | 0:25 to 0:40 | Approaches to agent coordination slides | 15 |
 | 0:40 to 1:15 | Exercise 1: Approaches to agent coordination | 35 |
 | 1:15 to 1:25 | Break | 10 |
@@ -37,6 +37,8 @@ Teach the slides before starting each exercise. Complete Exercise 0 before class
 | 2:35 to 2:50 | Exercise 3 preflight and wrap-up: enable Actions, add the approved `COPILOT_GITHUB_TOKEN` secret, confirm `gh-aw`, and save a Copilot session summary for Day 2. | 15 |
 | 2:50 to 3:00 | Buffer | 10 |
 | **Total** | | **180** |
+
+If the readiness check finishes early, move straight into the coordination slides so Exercise 1 can start sooner.
 
 #### Day 2: Automation and control
 
@@ -54,7 +56,7 @@ Teach the slides before starting each exercise. Complete Exercise 0 before class
 | 2:55 to 3:00 | Buffer | 5 |
 | **Total** | | **180** |
 
-Total: 360 minutes (87 presentation, 205 exercises, 33 readiness/recap/preflight, 20 breaks,
+Total: 360 minutes (82 presentation, 205 exercises, 38 readiness/recap/preflight, 20 breaks,
 15 buffer). Day 2 is the tighter day. If Exercise 3 runs long, make Exercise 5 design-only:
 do 5A and briefly verify the design against the brief, then assign 5B as follow-up.
 
@@ -173,14 +175,14 @@ checkpoint, exact output, branch, and task boundary. Recover through a session s
 evidence, or the reference path, not a catch-up script. In reflection, distinguish what the
 learner observed, what the group verified in a demonstration, and what remains unverified.
 
-## Presentation handoff (87 minutes)
+## Presentation handoff (82 minutes)
 
 Cover these concepts in the deck or demo, not as additional lab steps. Product references
 checked December 15, 2026; recheck preview, plan, and policy access before teaching.
 
 | Block | Teach and demonstrate |
 |---|---|
-| Introduction (15 min) | Introduce the track's business problem. Keep tool installation outside class. |
+| Introduction (10 min) | Introduce the track's business problem. Keep tool installation outside class. |
 | Coordination (15 min) | Choose a **single agent** for cohesive work, **parallel** agents for independent tasks, **sequential** stages when an accepted output gates the next task, and **event-triggered** execution for recurring repository work. Distinguish **agent orchestration** (who owns each task and handoff), **workflow orchestration** (what starts and controls the process), and **model orchestration** (which models handle inference). [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) is a generally available model-picker option that routes and can orchestrate models at runtime. It does not assign file owners or replace verification. Check the client and model policy. |
 | Sessions and handoffs (20 min) | Show one handoff on the class surface: `/fleet` for independent subagents in app/CLI, `/orchestrate` for coordinated child sessions where available in the app, or separate sessions on GitHub.com. The [connected cloud experience](https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/) follows the same GitHub-hosted session across supported clients on paid plans, subject to policy; it does not move a local checkout or its `localhost` to another machine. |
 | Workflow choice (15 min) | Use [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) (GA) for a versioned Actions workflow with a repository trigger and declared safe outputs. Use [Copilot Automations](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations) for recurring prompt-driven work: local in an app checkout, or cloud on eligible private/internal repositories. Use [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows) (public preview) for a coded sequence of deterministic steps, agent tasks, and checkpoints. Compare trigger, environment, ownership, permissions, and evidence. |

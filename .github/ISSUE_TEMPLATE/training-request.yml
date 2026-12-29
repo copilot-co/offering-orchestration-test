@@ -25,6 +25,8 @@ body:
       label: Number of attendees
       description: Enter a whole number from 1 to 30. Larger requests are rejected before repositories are created.
       placeholder: "10"
+    validations:
+      required: true
   - type: dropdown
     id: environment
     attributes:

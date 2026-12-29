@@ -32,7 +32,7 @@ body:
     attributes:
       label: Environment
       description: >-
-        Fork is recommendedunless your customer prefers otherwise. Fork and Docker create one shared
+        Fork is recommended unless your customer prefers otherwise. Fork and Docker create one shared
         repository to fork. Codespaces creates one repository per attendee.
       options:
         - fork

@@ -285,7 +285,8 @@ function cmdSetup(id, flags) {
     }
   }
   pushMain();
-  console.log(`\nThe ${manifest.title} track is set up in ${app}. Next: ${manifest.exercises[0].guide}`);
+  console.log(`\nThe ${manifest.title} track is set up in ${app}.`);
+  console.log(`Next: start Exercise 1. Open ${path.join(dir, manifest.exercises[0].guide)}`);
 }
 
 function isAncestor(app, commit, target) {

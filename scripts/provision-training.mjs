@@ -99,33 +99,47 @@ export function writeTraining(app, request) {
   }
 
   const remainingScenarioSteps = manifest.scenario.filter((step) => !FILE_SCENARIO_TYPES.has(step.type));
-  const scenarioInstructions = request.environment === "codespaces"
-    ? "Your trainer already applied the complete scenario to this repository. Do not run setup again."
-    : remainingScenarioSteps.length
-      ? `Any file-based scenario changes are already included in this repository.
-After forking and cloning, enable Issues and GitHub Actions in your fork's settings. Then run this
+  const codespaces = request.environment === "codespaces";
+  const needsSetup = !codespaces && remainingScenarioSteps.length > 0;
+  const scenarioStatus = needsSetup
+    ? "The scenario files and agents are included."
+    : "The complete scenario is already applied to this repository.";
+  const scenarioInstructions = needsSetup
+    ? `Enable Issues and GitHub Actions in your fork's settings. Then run this
 command from the repository root to create the remaining issues or pull requests:
 
 \`\`\`bash
 node training/scripts/training.mjs setup ${request.track}
 \`\`\``
-      : "The complete scenario is already included in this repository. Do not run setup again.";
-  const environmentInstructions = request.environment === "codespaces"
+    : "Do not run scenario setup again.";
+  const instructorInstructions = codespaces
+    ? "Assign one repository to each attendee and grant them write access."
+    : "Share this repository's link with the class. Attendees can fork it without extra access.";
+  const environmentInstructions = codespaces
     ? "Open this repository in your own Codespace. The dev container installs the app dependencies."
-    : request.environment === "docker"
-      ? "Fork and clone this repository, then open the clone in a Dev Container with Docker running."
-      : "Fork and clone this repository to your computer.";
+    : `This shared repository is the class starting point. Create your own fork on GitHub, then
+clone **your fork** to your computer. Do the exercises in your own copy, not in the shared repository.${request.environment === "docker"
+      ? "\nStart Docker and open your clone in a Dev Container."
+      : ""}`;
   const firstGuide = manifest.exercises[0].guide;
   const nodeVersion = manifest.requiredTools.find((tool) => tool.id === "node")?.version ?? ">=20";
   const verify = manifest.app.verify.map((command) => `\`${command}\``).join(", then ");
   const start = `# Start the ${manifest.title} exercises
 
+## Done for you
+
+Provisioning created this public repository from the latest MonaSupply release and added the
+training guides. ${scenarioStatus}
+
+## For instructors
+
+${instructorInstructions} The
+[instructor guides](https://github.com/copilot-co/offering-orchestration-test/tree/main/instructor),
+including the facilitator guide and track-specific notes, are kept in the source training repository.
+
+## Attendee setup
+
 ${environmentInstructions}
-
-This repository is public. Codespaces attendees need write access to their assigned repository,
-which the trainer grants. Fork and Docker attendees can fork it without extra access.
-
-## Set up
 
 Before class, check that Node.js \`${nodeVersion}\`, Git, GitHub CLI, and your chosen Copilot
 surface are available. Copilot CLI is needed only if you choose it as your surface. Sign in with
@@ -137,14 +151,16 @@ ${scenarioInstructions}
 On \`main\`, run the app verification commands from the manifest: ${verify}. Each command should
 succeed before you start.
 
-## Exercises
-
-Start with [Exercise 1](tracks/${request.track}/${firstGuide}). All five guides and their
-scenario files are in \`training/tracks/${request.track}/\`. Run commands from the repository root.
-
 Complete the [Exercise 3 preflight](shared/docs/automation-preflight.md) before class. Provisioning
 does not configure Copilot inference or enable restricted features. If you cannot configure an
 approved credential or merge a workflow PR into this repository, use the reference-run fallback.
+
+## Next: start Exercise 1
+
+Open [Exercise 1](tracks/${request.track}/${firstGuide}) to begin. The guide tells you which
+scenario issues to use and what to do with them. See the
+[full exercise list](tracks/${request.track}/${manifest.readme ?? "README.md"}#exercises) for the
+remaining guides. Run commands from the repository root.
 `;
   fs.writeFileSync(path.join(training, "README.md"), start);
   fs.writeFileSync(path.join(training, "shared", "exercises", "00-setup.md"),
@@ -210,6 +226,14 @@ export function provision(issue, options) {
       run("git", ["clone", "--quiet", source, app]);
       run("git", ["switch", "--quiet", "-C", "main"], app);
       writeTraining(app, request);
+      const readme = path.join(app, "README.md");
+      const startHere = `## Start here
+
+Open the [training start guide](training/README.md) to set up your learner copy.
+Find the workshop guides in the [exercise list](training/tracks/${request.track}/${manifest.readme ?? "README.md"}#exercises).
+
+`;
+      fs.writeFileSync(readme, Buffer.concat([Buffer.from(startHere), fs.readFileSync(readme)]));
       run("git", ["add", "-A"], app);
       run("git", ["commit", "--quiet", "-m", "Add training guides", "-m",
         "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"], app);

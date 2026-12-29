@@ -67,6 +67,15 @@ test("bundles both tracks, excludes facilitator notes, and lists app verificatio
     assert.equal(fs.existsSync(path.join(training, "tracks", track, "scenario", "README.md")), false);
     assert.equal(fs.existsSync(path.join(training, "instructor")), false);
     assert.doesNotMatch(start, /catch-up|GOAT/);
+    assert.match(start, /## Done for you\n[\s\S]+## For instructors\n[\s\S]+## Attendee setup\n/);
+    assert.ok(start.includes("https://github.com/copilot-co/offering-orchestration-test/tree/main/instructor"));
+    assert.match(start, /class starting point\. Create your own fork on GitHub/);
+    assert.match(start, /clone \*\*your fork\*\*/);
+    assert.match(start, /Enable Issues and GitHub Actions in your fork's settings/);
+    assert.ok(start.includes(`node training/scripts/training.mjs setup ${track}`));
+    const firstGuide = `tracks/${track}/${manifest.exercises[0].guide}`;
+    assert.ok(start.includes(`## Next: start Exercise 1\n\nOpen [Exercise 1](${firstGuide})`));
+    assert.ok(fs.existsSync(path.join(training, firstGuide)));
     for (const command of manifest.app.verify) {
       assert.ok(start.includes(`\`${command}\``), `${track}: start guide lists ${command}`);
     }
@@ -100,7 +109,7 @@ test("prepares MonaSupply overlays, bundles working guide paths, and requires a 
   const manifest = JSON.parse(fs.readFileSync(path.join(training, "tracks/feature-delivery/track.json"), "utf8"));
   assert.deepEqual(manifest.scenario, [{ type: "issues", from: "scenario/issues" }]);
   const start = fs.readFileSync(path.join(training, "README.md"), "utf8");
-  assert.match(start, /file-based scenario changes are already included/);
+  assert.match(start, /Start Docker and open your clone in a Dev Container/);
   assert.match(start, /setup feature-delivery/);
   const guide = fs.readFileSync(path.join(training, "tracks/feature-delivery/exercises/02-coordinating-multiple-agents.md"), "utf8");
   assert.match(guide, /\$PWD\/training\/shared\/skills\/web-design-guidelines/);
@@ -121,6 +130,7 @@ function fixture(t) {
   fs.writeFileSync(path.join(source, "apps", "api", "src", "app.ts"), "// MonaSupply marker\n");
   fs.writeFileSync(path.join(source, ".devcontainer", "devcontainer.json"), "{}");
   fs.writeFileSync(path.join(source, "package.json"), '{"name":"monasupply","scripts":{"test":"node --test"}}');
+  fs.writeFileSync(path.join(source, "README.md"), "# MonaSupply\n\n```mermaid\nflowchart LR\n  Web --> API\n```\n");
 
   const config = path.join(root, "gitconfig");
   const env = {
@@ -189,6 +199,9 @@ test("creates separate Codespaces repositories from the pinned tag", (t) => {
     const repo = path.join(f.remote, `orchestration-training-31-${suffix}.git`);
     const main = f.git("--git-dir", repo, "show", "main:training/README.md").toString();
     assert.match(main, /already applied/);
+    assert.match(main, /grant them write access/);
+    assert.match(main, /Do not run scenario setup again/);
+    assert.doesNotMatch(main, /node training\/scripts\/training\.mjs setup|Create your own fork/);
     const appMarker = f.git("--git-dir", repo, "show", "main:apps/api/src/app.ts").toString();
     assert.match(appMarker, /MonaSupply marker/);
     const incident = f.git("--git-dir", repo, "show", "main:docs/incidents/stock-drift/cycle-count-2026-12-11.csv").toString();
@@ -215,6 +228,16 @@ test("refuses a checkout that does not contain the app marker", (t) => {
     assert.ok(error.stderr.toString().includes(`is not a ${APP_REPO} checkout`));
     return true;
   });
+});
+
+test("prints the Exercise 1 guide path when setup uses a separate training checkout", (t) => {
+  const f = fixture(t);
+  const output = execFileSync("node", [path.join(ROOT, "scripts/training.mjs"), "setup", DEFAULT_TRACK,
+    "--local", "--app", f.source], { env: f.env, encoding: "utf8" });
+  const { manifest, dir } = loadTrack(DEFAULT_TRACK);
+  const guide = path.join(dir, manifest.exercises[0].guide);
+  assert.equal(output.trimEnd().split("\n").at(-1), `Next: start Exercise 1. Open ${guide}`);
+  assert.ok(fs.existsSync(guide));
 });
 
 test("rejects a branch option without a name before running setup", (t) => {
@@ -246,12 +269,23 @@ test("creates one shared repository and lets fork attendees create scenario issu
   assert.doesNotMatch(calls, /\["issue","create"/);
   const fork = path.join(f.root, "fork");
   f.git("clone", "--quiet", path.join(f.remote, "orchestration-training-31.git"), fork);
+  const readme = fs.readFileSync(path.join(fork, "README.md"));
+  const original = f.git("-C", f.source, "show", `${APP_REF}:README.md`);
+  assert.deepEqual(readme.subarray(-original.length), original);
+  const header = readme.subarray(0, -original.length).toString();
+  assert.match(header, /^## Start here\n/);
+  assert.ok(header.includes("[training start guide](training/README.md)"));
+  assert.ok(header.includes("[exercise list](training/tracks/feature-delivery/README.md#exercises)"));
+  assert.match(fs.readFileSync(path.join(fork, "training/tracks/feature-delivery/README.md"), "utf8"), /^## Exercises$/m);
   assert.ok(fs.existsSync(path.join(fork, "docs/requirements/supplier-purchase-orders.md")));
   assert.ok(fs.existsSync(path.join(fork, ".github/agents/contracts-steward.agent.md")));
   const commitsBeforeSetup = f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim();
-  execFileSync("node", [path.join(fork, "training/scripts/training.mjs"), "setup", "feature-delivery", "--app", fork], {
-    env: f.env, stdio: "pipe",
+  const output = execFileSync("node", [path.join(fork, "training/scripts/training.mjs"), "setup", "feature-delivery", "--app", fork], {
+    env: f.env, encoding: "utf8",
   });
+  const { manifest } = loadTrack("feature-delivery");
+  const guide = fs.realpathSync(path.join(fork, "training/tracks/feature-delivery", manifest.exercises[0].guide));
+  assert.equal(output.trimEnd().split("\n").at(-1), `Next: start Exercise 1. Open ${guide}`);
   assert.equal(f.git("-C", fork, "rev-list", "--count", "HEAD").toString().trim(), commitsBeforeSetup);
   calls = fs.readFileSync(f.env.FAKE_LOG, "utf8").slice(calls.length);
   const setupCalls = calls.trim().split("\n").map((line) => JSON.parse(line));

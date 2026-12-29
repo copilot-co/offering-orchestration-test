@@ -29,10 +29,10 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Codespaces creates one repository per attendee. Fork and Docker create one shared repository to fork.
+      description: Fork and Docker create one shared repository to fork. Codespaces creates one repository per attendee.
       options:
-        - codespaces
-        - docker
         - fork
+        - docker
+        - codespaces
     validations:
       required: true
